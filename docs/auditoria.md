@@ -2,6 +2,12 @@
 
 A v0.2 auditou os 37 repositórios pedidos; o resultado completo e classificado está em [catalogo.md](catalogo.md) (gerado de `catalog/repertorio.json`). A tabela abaixo é a auditoria da v0.1, mantida como histórico.
 
+## v0.3 · acabamento (27/12/2026)
+
+- **Instalado:** `@react-three/postprocessing` 3.2.2 (MIT) e `postprocessing` 6.39.6 (Zlib), com as dependências `maath` (MIT) e `n8ao` (CC0). Nenhum tem script de instalação.
+- **Rebaixado:** `three` de 0.188 para 0.187.0, porque o `postprocessing` aceita só `three` abaixo de 0.188. `@types/three` acompanhou.
+- **Achado no render:** o compositor de pós-produção sai opaco; a luz do palco do `ProductStage` passou a ser somada por cima (modo `opaco`).
+
 ## v0.2 · 37 repositórios (27/12/2026)
 
 - **Método:** clone sem blobs de cada repositório; leitura de README, LICENSE, `package.json`, skills e scripts de instalação. Nenhum instalador foi executado.

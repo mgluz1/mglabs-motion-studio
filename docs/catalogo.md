@@ -122,3 +122,5 @@ Modos: **instalado** (no package.json e no render), **sob demanda** (instala só
 
 - [FFmpeg](https://github.com/FFmpeg/FFmpeg) (LGPL-2.1+ (GPL em algumas builds)): Binário do sistema: WebM, GIF, pôster, QA, mixagem de áudio.
 - [Playwright](https://github.com/microsoft/playwright) (Apache-2.0): playwright-core para capturar sites (capture/capture.mjs).
+- [postprocessing (pmndrs)](https://github.com/pmndrs/postprocessing) (Zlib): Bloom, profundidade de campo, tom de filme e vinheta no 3D (components/three/Efeitos.tsx). Exige three abaixo de 0.188.
+- [@react-three/postprocessing](https://github.com/pmndrs/react-postprocessing) (MIT): Camada React do postprocessing dentro do ThreeCanvas.

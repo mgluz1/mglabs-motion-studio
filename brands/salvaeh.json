@@ -66,5 +66,15 @@
     "Verde #01c77c só como ação e destaque; texto em verde usa #017f4f.",
     "Mascote e turma de massinha vêm do repositório (assets/private/salvaeh, fora do git); não redesenhar.",
     "Capturas do app ficam fora do repositório público."
-  ]
+  ],
+  "acabamento": {
+    "contraste": 1.05,
+    "saturacao": 1.08,
+    "brilho": 1.01,
+    "temperatura": 0.08,
+    "vinheta": 0.06,
+    "grao": 0.035,
+    "luz": "#c8ffe4",
+    "aberracao": 0
+  }
 }

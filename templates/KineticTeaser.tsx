@@ -1,6 +1,7 @@
 import React from 'react';
 import {AbsoluteFill, Sequence, useVideoConfig, useCurrentFrame, interpolate} from 'remotion';
 import {z} from 'zod';
+import {Acabamento} from '../components/Acabamento';
 import {getBrand} from '../brands';
 import {useBrandFonts} from '../components/BrandFonts';
 import {BrandBackground} from '../components/BrandBackground';
@@ -28,21 +29,23 @@ export const KineticTeaser: React.FC<KineticTeaserProps> = (p) => {
   const base = Math.min(width, height);
   const vertical = height > width * 1.2;
   return (
-    <AbsoluteFill>
-      {p.frases.map((f, i) => (
-        <Sequence key={i} from={i * POR_FRASE} durationInFrames={POR_FRASE}>
-          <Tela brand={brand} base={base} vertical={vertical} rotulo={`${p.rotulo} · ${String(i + 1).padStart(2, '0')}`} frase={f} />
+    <Acabamento brand={brand}>
+      <AbsoluteFill>
+        {p.frases.map((f, i) => (
+          <Sequence key={i} from={i * POR_FRASE} durationInFrames={POR_FRASE}>
+            <Tela brand={brand} base={base} vertical={vertical} rotulo={`${p.rotulo} · ${String(i + 1).padStart(2, '0')}`} frase={f} />
+          </Sequence>
+        ))}
+        <Sequence from={p.frases.length * POR_FRASE} durationInFrames={FECHO}>
+          <BrandBackground brand={brand} escuro />
+          <AbsoluteFill style={{justifyContent: 'center', alignItems: 'center', padding: base * 0.1}}>
+            <KineticTitle brand={brand} texto={p.fecho} tamanho={base * 0.085} cor={brand.cores.noEscuro} escuro alinhamento="center" />
+            <div style={{height: base * 0.04}} />
+            <Surge brand={brand} start={24}><Label brand={brand} cor={brand.cores.destaque} tamanho={base * 0.026}>{brand.assinatura}</Label></Surge>
+          </AbsoluteFill>
         </Sequence>
-      ))}
-      <Sequence from={p.frases.length * POR_FRASE} durationInFrames={FECHO}>
-        <BrandBackground brand={brand} escuro />
-        <AbsoluteFill style={{justifyContent: 'center', alignItems: 'center', padding: base * 0.1}}>
-          <KineticTitle brand={brand} texto={p.fecho} tamanho={base * 0.085} cor={brand.cores.noEscuro} escuro alinhamento="center" />
-          <div style={{height: base * 0.04}} />
-          <Surge brand={brand} start={24}><Label brand={brand} cor={brand.cores.destaque} tamanho={base * 0.026}>{brand.assinatura}</Label></Surge>
-        </AbsoluteFill>
-      </Sequence>
-    </AbsoluteFill>
+      </AbsoluteFill>
+    </Acabamento>
   );
 };
 

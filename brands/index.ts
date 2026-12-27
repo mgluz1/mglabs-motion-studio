@@ -3,6 +3,7 @@ import salvaeh from './salvaeh.json';
 import vida from './vida-em-rascunho.json';
 import adv from './adv-controller.json';
 import orvalho from './demo-orvalho.json';
+import type {AcabamentoMarca} from '../components/Acabamento';
 
 export type Bezier = [number, number, number, number];
 
@@ -21,6 +22,7 @@ export type Brand = {
   marca: string | null;
   assinatura: string;
   regras: string[];
+  acabamento?: AcabamentoMarca;
 };
 
 export const BRANDS: Record<string, Brand> = {

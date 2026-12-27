@@ -65,5 +65,15 @@
   "regras": [
     "Movimento lento e luxuoso; luz dourada rasante; nada de corte seco.",
     "Aviso de marca fictícia visível no fim."
-  ]
+  ],
+  "acabamento": {
+    "contraste": 1.12,
+    "saturacao": 0.95,
+    "brilho": 1,
+    "temperatura": 0.35,
+    "vinheta": 0.25,
+    "grao": 0.08,
+    "luz": "#ffcf8a",
+    "aberracao": 1.2
+  }
 }

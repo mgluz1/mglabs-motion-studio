@@ -5,16 +5,23 @@ import {AbsoluteFill, useCurrentFrame, interpolate} from 'remotion';
  * Palco de produto: fundo com luz de recorte, chão com reflexo e vinheta.
  * O produto entra como children (imagem, SVG ou cena 3D) e ganha um reflexo espelhado.
  */
-export const ProductStage: React.FC<{fundo: string; luz: string; children: React.ReactNode; reflexo?: boolean; luzX?: number; horizonte?: number}> = ({
-  fundo, luz, children, reflexo = true, luzX = 50, horizonte = 0.68,
+export const ProductStage: React.FC<{fundo: string; luz: string; children: React.ReactNode; reflexo?: boolean; luzX?: number; horizonte?: number; opaco?: boolean}> = ({
+  fundo, luz, children, reflexo = true, luzX = 50, horizonte = 0.68, opaco = false,
 }) => {
   const frame = useCurrentFrame();
   const respira = 0.9 + 0.1 * Math.sin(frame * 0.03);
+  // Com pós-produção 3D o canvas sai opaco e cobriria o fundo: a luz do palco passa a ser somada por cima (screen).
+  const luzes = (
+    <>
+      <AbsoluteFill style={{background: `radial-gradient(ellipse 60% 45% at ${luzX}% ${horizonte * 70}%, ${luz} 0%, transparent 70%)`, opacity: (opaco ? 0.32 : 0.55) * respira, mixBlendMode: opaco ? 'screen' : undefined}} />
+      <AbsoluteFill style={{top: `${horizonte * 100}%`, background: `linear-gradient(${luz}22, transparent 60%)`, opacity: 0.6, mixBlendMode: opaco ? 'screen' : undefined}} />
+    </>
+  );
   return (
     <AbsoluteFill style={{background: fundo, overflow: 'hidden'}}>
-      <AbsoluteFill style={{background: `radial-gradient(ellipse 60% 45% at ${luzX}% ${horizonte * 70}%, ${luz} 0%, transparent 70%)`, opacity: 0.55 * respira}} />
-      <AbsoluteFill style={{top: `${horizonte * 100}%`, background: `linear-gradient(${luz}22, transparent 60%)`, opacity: 0.6}} />
+      {!opaco && luzes}
       <AbsoluteFill>{children}</AbsoluteFill>
+      {opaco && luzes}
       {reflexo && (
         <AbsoluteFill style={{top: `${horizonte * 100}%`, overflow: 'hidden', opacity: 0.22, maskImage: 'linear-gradient(black, transparent 45%)', WebkitMaskImage: 'linear-gradient(black, transparent 45%)'}}>
           <AbsoluteFill style={{top: `-${horizonte * 100}%`, transform: `scaleY(-1)`, transformOrigin: `50% ${horizonte * 100}%`, filter: 'blur(3px)'}}>{children}</AbsoluteFill>

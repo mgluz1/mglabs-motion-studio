@@ -45,7 +45,8 @@ Composições: `<Template>-vertical`, `-quadrado`, `-horizontal`. Peças soltas 
 - Sem cara de IA: nada de gradiente roxo genérico, emoji decorativo, texto de enchimento ou partícula sem motivo.
 - Uma cor de destaque por vídeo; contraste mínimo 4,5:1.
 - Render determinístico: tudo depende de `useCurrentFrame()`; aleatório só com semente (`animations/random.ts`). No 3D, nada de `useFrame`.
-- 3D: `REMOTION_GL=angle`. O vidro é feito por reflexo aditivo, porque a transmissão do three não funciona no render headless.
+- Acabamento: todo template passa por `Acabamento` (cor e lente da marca, em `brands/<marca>.json` → `acabamento`). Movimento rápido leva motion blur (`Borrado`; `Transicao` já faz nas transições).
+- 3D: `REMOTION_GL=angle`, com `Efeitos3D` (bloom, foco, tom de filme). O vidro é feito por reflexo aditivo, porque a transmissão do three não funciona no render headless.
 
 ## Regras que não mudam
 

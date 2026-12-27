@@ -16,6 +16,7 @@ Tudo aqui é código nosso, determinístico (depende só de `useCurrentFrame()`)
 | `transitions.tsx` | `Saida`, `Transicao`, `LightSweep` | Cortina, empurrar, fade; íris, zoom, chicote, diagonal, luz, desfoque; faixa de luz |
 | `sequencer.tsx` | `Sequenciador`, `inicios`, `duracaoTotal` | Cenas em ordem com sobreposição, sem somar quadros à mão |
 | `tremor.tsx` | `Tremor` | Linha de rabisco que nunca para (Vida em Rascunho) |
+| `borrao.tsx` | `Borrado` | Motion blur de câmera real (amostras entre quadros), ligado só nas janelas de movimento rápido. `Transicao` já usa nas transições chicote, zoom e diagonal |
 
 ## Componentes (`components/`)
 
@@ -40,6 +41,8 @@ Tudo aqui é código nosso, determinístico (depende só de `useCurrentFrame()`)
 | `three/Frasco.tsx` | `Frasco` | Frasco de perfume 3D genérico (torno + tampa facetada) |
 | `three/Ambiente.tsx` | `Ambiente` | Reflexos de estúdio gerados localmente, sem HDRI baixado |
 | `audio/Trilha.tsx` | `Trilha` | Trilha com fade de entrada e saída |
+| `Acabamento.tsx` | `Acabamento` | Correção de cor e lente por marca: contraste, saturação, temperatura, vinheta, grão, vazamento de luz, aberração cromática. Todos os templates passam por ele |
+| `three/Efeitos.tsx` | `Efeitos3D` | Bloom, profundidade de campo, tom de filme (ACES) e vinheta na cena 3D |
 
 ## Templates (`templates/`)
 
@@ -65,10 +68,15 @@ Trilhas e efeitos sintetizados em Node, sem amostras de terceiros, com semente (
 - Efeitos: `whoosh`, `impacto`, `riser`, `clique`, `pop`, `brilho`, marcados em segundos: `--sfx "whoosh@2.7,impacto@11"`.
 - Saída em `assets/audio/gerado/` (fora do git). Música de terceiros só com licença registrada em `projects/<p>/licencas.md`.
 
+## Acabamento por marca
+
+Cada `brands/<marca>.json` tem um bloco `acabamento` (contraste, saturação, brilho, temperatura, vinheta, grão, luz, aberração). Em marca de fundo claro, vinheta fraca (até 0,1): em branco ela vira sujeira. Marca escura e de luxo aguenta vinheta, grão e luz quente mais fortes.
+
 ## Padrões de movimento
 
 - Hierarquia parada primeiro: o quadro tem que funcionar congelado. Anime só para esclarecer.
 - Entradas com a curva `entrada` da marca; saídas mais rápidas que entradas.
+- Movimento rápido sempre com motion blur (`Borrado`); sem ele, o corte parece de apresentação de slides.
 - Um destaque de cor por vídeo. Texto com contraste de 4,5:1.
 - Cortes na batida em vídeo com música (`beat.ts`); planos parados e corte seco no Vida em Rascunho.
 - Receitas de plano em `catalog/planos.json`.

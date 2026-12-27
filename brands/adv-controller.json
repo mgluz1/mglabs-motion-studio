@@ -16,14 +16,62 @@
     "noEscuro": "#ffffff"
   },
   "fontes": {
-    "corpo": {"familia": "Inter", "arquivo": null, "licenca": "OFL-1.1"},
-    "titulo": {"familia": "Newsreader", "arquivo": null, "licenca": "OFL-1.1"},
-    "mono": {"familia": "IBM Plex Mono", "arquivo": null, "licenca": "OFL-1.1"}
+    "corpo": {
+      "familia": "Inter",
+      "arquivo": null,
+      "licenca": "OFL-1.1"
+    },
+    "titulo": {
+      "familia": "Newsreader",
+      "arquivo": null,
+      "licenca": "OFL-1.1"
+    },
+    "mono": {
+      "familia": "IBM Plex Mono",
+      "arquivo": null,
+      "licenca": "OFL-1.1"
+    }
   },
-  "movimento": {"ritmo": [0.2, 0.75, 0.23, 1], "entrada": [0.16, 1, 0.3, 1], "flip": [0.45, 0.04, 0.15, 1], "atrasoPorItemMs": 50, "saidaMs": [400, 600]},
+  "movimento": {
+    "ritmo": [
+      0.2,
+      0.75,
+      0.23,
+      1
+    ],
+    "entrada": [
+      0.16,
+      1,
+      0.3,
+      1
+    ],
+    "flip": [
+      0.45,
+      0.04,
+      0.15,
+      1
+    ],
+    "atrasoPorItemMs": 50,
+    "saidaMs": [
+      400,
+      600
+    ]
+  },
   "textura": "halftone",
   "logo": null,
   "marca": null,
   "assinatura": "Adv Controller",
-  "regras": ["Neutro, cartões finos, rótulos em mono caixa-alta; verde só para estado positivo."]
+  "regras": [
+    "Neutro, cartões finos, rótulos em mono caixa-alta; verde só para estado positivo."
+  ],
+  "acabamento": {
+    "contraste": 1.04,
+    "saturacao": 1,
+    "brilho": 1,
+    "temperatura": 0,
+    "vinheta": 0.08,
+    "grao": 0.03,
+    "luz": null,
+    "aberracao": 0
+  }
 }

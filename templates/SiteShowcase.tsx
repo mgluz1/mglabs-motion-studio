@@ -1,6 +1,7 @@
 import React from 'react';
 import {AbsoluteFill, Sequence, useVideoConfig, useCurrentFrame, interpolate, Img, staticFile} from 'remotion';
 import {z} from 'zod';
+import {Acabamento} from '../components/Acabamento';
 import {getBrand} from '../brands';
 import {useBrandFonts, familia} from '../components/BrandFonts';
 import {BrandBackground} from '../components/BrandBackground';
@@ -41,42 +42,44 @@ export const SiteShowcase: React.FC<SiteShowcaseProps> = (props) => {
   const base = Math.min(width, height);
 
   return (
-    <AbsoluteFill style={{background: brand.cores.fundo}}>
-      {/* 1. Gancho */}
-      <Sequence durationInFrames={96}>
-        <Saida tipo="cortina" fim={96} dur={14} cor={brand.cores.primaria}>
-          <BrandBackground brand={brand} />
-          <AbsoluteFill style={{justifyContent: 'center', padding: base * 0.09}}>
-            <Label brand={brand} tamanho={base * 0.026}>{props.rotulo}</Label>
-            <div style={{height: base * 0.03}} />
-            <KineticTitle brand={brand} texto={props.titulo} start={8} tamanho={base * (vertical ? 0.105 : quadrado ? 0.09 : 0.11)} />
-          </AbsoluteFill>
-        </Saida>
-      </Sequence>
+    <Acabamento brand={brand}>
+      <AbsoluteFill style={{background: brand.cores.fundo}}>
+        {/* 1. Gancho */}
+        <Sequence durationInFrames={96}>
+          <Saida tipo="cortina" fim={96} dur={14} cor={brand.cores.primaria}>
+            <BrandBackground brand={brand} />
+            <AbsoluteFill style={{justifyContent: 'center', padding: base * 0.09}}>
+              <Label brand={brand} tamanho={base * 0.026}>{props.rotulo}</Label>
+              <div style={{height: base * 0.03}} />
+              <KineticTitle brand={brand} texto={props.titulo} start={8} tamanho={base * (vertical ? 0.105 : quadrado ? 0.09 : 0.11)} />
+            </AbsoluteFill>
+          </Saida>
+        </Sequence>
 
-      {/* 2. Site no notebook, rolando */}
-      <Sequence from={96} durationInFrames={150}>
-        <CenaDesktop {...props} vertical={vertical} quadrado={quadrado} base={base} />
-      </Sequence>
+        {/* 2. Site no notebook, rolando */}
+        <Sequence from={96} durationInFrames={150}>
+          <CenaDesktop {...props} vertical={vertical} quadrado={quadrado} base={base} />
+        </Sequence>
 
-      {/* 3. Versão mobile com parallax */}
-      <Sequence from={246} durationInFrames={110}>
-        <CenaMobile {...props} vertical={vertical} base={base} />
-      </Sequence>
+        {/* 3. Versão mobile com parallax */}
+        <Sequence from={246} durationInFrames={110}>
+          <CenaMobile {...props} vertical={vertical} base={base} />
+        </Sequence>
 
-      {/* 4. Destaques */}
-      <Sequence from={356} durationInFrames={58}>
-        <Saida tipo="cortina" fim={58} dur={12} cor={brand.cores.escuro}>
-          <BrandBackground brand={brand} />
-          <CenaDestaques {...props} vertical={vertical} quadrado={quadrado} base={base} />
-        </Saida>
-      </Sequence>
+        {/* 4. Destaques */}
+        <Sequence from={356} durationInFrames={58}>
+          <Saida tipo="cortina" fim={58} dur={12} cor={brand.cores.escuro}>
+            <BrandBackground brand={brand} />
+            <CenaDestaques {...props} vertical={vertical} quadrado={quadrado} base={base} />
+          </Saida>
+        </Sequence>
 
-      {/* 5. Chamada */}
-      <Sequence from={414} durationInFrames={66}>
-        <CenaChamada {...props} vertical={vertical} base={base} />
-      </Sequence>
-    </AbsoluteFill>
+        {/* 5. Chamada */}
+        <Sequence from={414} durationInFrames={66}>
+          <CenaChamada {...props} vertical={vertical} base={base} />
+        </Sequence>
+      </AbsoluteFill>
+    </Acabamento>
   );
 };
 
