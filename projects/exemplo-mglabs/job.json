@@ -1,0 +1,8 @@
+{
+  "projeto": "exemplo-mglabs",
+  "captura": {"url": "https://mglabss.dev/", "slug": "mglabs"},
+  "videos": [
+    {"template": "SiteShowcase", "props": "site-showcase.props.json", "formatos": ["vertical", "quadrado", "horizontal"], "exportar": ["mp4", "webm", "gif", "poster"]},
+    {"template": "KineticTeaser", "props": "teaser.props.json", "formatos": ["vertical"], "exportar": ["mp4", "poster"]}
+  ]
+}

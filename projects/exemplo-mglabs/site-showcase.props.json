@@ -1,0 +1,17 @@
+{
+  "marca": "mglabs",
+  "rotulo": "Estúdio independente em Goiânia",
+  "titulo": "Design e tecnologia para *negócios* *reais.*",
+  "url": "mglabss.dev",
+  "capturaDesktop": "captures/mglabs/desktop-full.png",
+  "capturaMobile": "captures/mglabs/mobile-full.png",
+  "alturaDesktop": 4.554,
+  "alturaMobile": 6,
+  "destaques": [
+    {"titulo": "MGLabs Web", "texto": "Sites e landing pages que mostram o que você faz."},
+    {"titulo": "MGLabs Design", "texto": "Carrosséis, criativos, vídeos e motion design."},
+    {"titulo": "MGLabs Software", "texto": "Sistemas, automações e apps que reduzem tarefas manuais."}
+  ],
+  "chamada": "Por onde a gente *começa?*",
+  "assinatura": "mglabss.dev"
+}

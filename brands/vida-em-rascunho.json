@@ -1,0 +1,33 @@
+{
+  "id": "vida-em-rascunho",
+  "nome": "Vida em Rascunho",
+  "fonte": "brand/identidade/IDENTIDADE.md e engine/biblioteca/estilos/rabisco/GUIA.md em mgluz1/vidaemrascunho.",
+  "status": "confirmado; episódios continuam no motor do kit (engines/vida-em-rascunho)",
+  "cores": {
+    "fundo": "#f8f1e1",
+    "superficie": "#ffffff",
+    "texto": "#000000",
+    "secundario": "#b3b4b2",
+    "primaria": "#1557e6",
+    "primaria2": "#1557e6",
+    "destaque": "#1557e6",
+    "fio": "rgba(0,0,0,0.85)",
+    "escuro": "#000000",
+    "noEscuro": "#f8f1e1"
+  },
+  "fontes": {
+    "corpo": {"familia": "Permanent Marker", "arquivo": null, "licenca": "Apache-2.0"},
+    "titulo": {"familia": "Permanent Marker", "arquivo": null, "licenca": "Apache-2.0"},
+    "mono": {"familia": "DM Mono", "arquivo": "fonts/mglabs/dm-mono.woff2", "licenca": "OFL-1.1"}
+  },
+  "movimento": {"ritmo": [0, 0, 1, 1], "entrada": [0, 0, 1, 1], "flip": [0, 0, 1, 1], "atrasoPorItemMs": 0, "saidaMs": [0, 0], "tremor": {"desenhosPorSegundo": 10, "versoes": 3, "forca": 5}},
+  "textura": "papel-aquarelado",
+  "logo": null,
+  "marca": null,
+  "assinatura": "Vida em Rascunho",
+  "regras": [
+    "Só contorno preto tremido; azul #1557e6 é a única cor de destaque.",
+    "Câmera parada, corte seco, sem easing nem interpolação suave.",
+    "Parado, parado, explosão: planos de 1,5 a 4 s, um golpe de 1 s, pose congelada."
+  ]
+}

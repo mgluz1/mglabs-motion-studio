@@ -1,0 +1,29 @@
+{
+  "id": "salvaeh",
+  "nome": "Salvaeh",
+  "fonte": "Paleta e fontes usadas no carrossel de lançamento (dez/2026), tiradas da landing e do repositório mgluz1/salvaeh.",
+  "status": "conferir no repositório antes do primeiro vídeo",
+  "cores": {
+    "fundo": "#f4efe4",
+    "superficie": "#ffffff",
+    "texto": "#16140f",
+    "secundario": "#5a554a",
+    "primaria": "#01c77c",
+    "primaria2": "#019a60",
+    "destaque": "#01c77c",
+    "fio": "rgba(22,20,15,0.18)",
+    "escuro": "#16140f",
+    "noEscuro": "#f4efe4"
+  },
+  "fontes": {
+    "corpo": {"familia": "Geist", "arquivo": null, "licenca": "OFL-1.1"},
+    "titulo": {"familia": "EB Garamond", "arquivo": null, "licenca": "OFL-1.1"},
+    "mono": {"familia": "Geist Mono", "arquivo": null, "licenca": "OFL-1.1"}
+  },
+  "movimento": {"ritmo": [0.2, 0.75, 0.23, 1], "entrada": [0.16, 1, 0.3, 1], "flip": [0.45, 0.04, 0.15, 1], "atrasoPorItemMs": 70, "saidaMs": [500, 700]},
+  "textura": "liso",
+  "logo": null,
+  "marca": null,
+  "assinatura": "@salvaeh.app",
+  "regras": ["Mascote e turma de massinha vêm de public/landing no repositório; não redesenhar o mascote."]
+}

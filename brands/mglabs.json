@@ -1,0 +1,39 @@
+{
+  "id": "mglabs",
+  "nome": "MGLabs",
+  "fonte": "Tokens de :root em mgluz1/mglabs/style.css (site oficial mglabss.dev) e DNA MGLabs no Notion.",
+  "status": "confirmado",
+  "cores": {
+    "fundo": "#f6f4eb",
+    "superficie": "#ffffff",
+    "texto": "#151917",
+    "secundario": "#46534d",
+    "primaria": "#10372f",
+    "primaria2": "#174c38",
+    "destaque": "#bdd0c1",
+    "fio": "rgba(16,55,47,0.23)",
+    "escuro": "#10372f",
+    "noEscuro": "#f6f4eb"
+  },
+  "fontes": {
+    "corpo": {"familia": "DM Sans", "arquivo": "fonts/mglabs/dm-sans.woff2", "licenca": "OFL-1.1"},
+    "titulo": {"familia": "Bodoni Moda", "arquivo": "fonts/mglabs/bodoni-moda-italic.woff2", "estilo": "italic", "licenca": "OFL-1.1"},
+    "mono": {"familia": "DM Mono", "arquivo": "fonts/mglabs/dm-mono.woff2", "licenca": "OFL-1.1"}
+  },
+  "movimento": {
+    "ritmo": [0.2, 0.75, 0.23, 1],
+    "entrada": [0.16, 1, 0.3, 1],
+    "flip": [0.45, 0.04, 0.15, 1],
+    "atrasoPorItemMs": 60,
+    "saidaMs": [600, 800]
+  },
+  "textura": "grade-pontilhada",
+  "logo": "brands/mglabs/logo-mglabs.png",
+  "marca": "brands/mglabs/mark-mglabs.png",
+  "assinatura": "mglabss.dev",
+  "regras": [
+    "Papel claro com petróleo; uma mudança forte de cor por peça.",
+    "Títulos em Bodoni Moda itálico, corpo em DM Sans, rótulos em DM Mono.",
+    "Reveals por item com ~60 ms de atraso; nada de bounce genérico."
+  ]
+}

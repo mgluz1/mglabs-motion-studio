@@ -1,0 +1,29 @@
+{
+  "id": "adv-controller",
+  "nome": "Adv Controller",
+  "fonte": "Tokens da skill painel-halftone aplicada ao Adv Controller (dez/2026).",
+  "status": "conferir no repositório mgluz1/adv-controller antes do primeiro vídeo",
+  "cores": {
+    "fundo": "#f6f5f1",
+    "superficie": "#ffffff",
+    "texto": "#18191c",
+    "secundario": "#64656a",
+    "primaria": "#202123",
+    "primaria2": "#3a7253",
+    "destaque": "#3a7253",
+    "fio": "#e5e5e5",
+    "escuro": "#191a1e",
+    "noEscuro": "#ffffff"
+  },
+  "fontes": {
+    "corpo": {"familia": "Inter", "arquivo": null, "licenca": "OFL-1.1"},
+    "titulo": {"familia": "Newsreader", "arquivo": null, "licenca": "OFL-1.1"},
+    "mono": {"familia": "IBM Plex Mono", "arquivo": null, "licenca": "OFL-1.1"}
+  },
+  "movimento": {"ritmo": [0.2, 0.75, 0.23, 1], "entrada": [0.16, 1, 0.3, 1], "flip": [0.45, 0.04, 0.15, 1], "atrasoPorItemMs": 50, "saidaMs": [400, 600]},
+  "textura": "halftone",
+  "logo": null,
+  "marca": null,
+  "assinatura": "Adv Controller",
+  "regras": ["Neutro, cartões finos, rótulos em mono caixa-alta; verde só para estado positivo."]
+}

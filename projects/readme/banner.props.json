@@ -1,0 +1,7 @@
+{
+  "marca": "mglabs",
+  "rotulo": "MGLabs · Motion Studio",
+  "titulo": "Vídeos feitos por *código*, com a cara de cada marca.",
+  "subtitulo": "Uma URL, um repositório, um roteiro ou uma ideia viram Reels, Shorts, anúncios e vídeos de lançamento, em vertical, quadrado e horizontal.",
+  "quadros": ["readme/quadro-vertical.jpg", "readme/quadro-quadrado.jpg", "readme/quadro-horizontal.jpg"]
+}

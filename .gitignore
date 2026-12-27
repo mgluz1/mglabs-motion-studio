@@ -1,0 +1,10 @@
+node_modules/
+renders/*
+!renders/.gitkeep
+assets/captures/*
+!assets/captures/.gitkeep
+.env
+*.log
+.DS_Store
+__pycache__/
+media/
