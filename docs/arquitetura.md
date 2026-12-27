@@ -1,53 +1,63 @@
-# Arquitetura
+# Arquitetura (v0.2)
 
 ```
-URL / repositório / roteiro / ideia
+URL · repositório · prints · imagens de produto · marca · roteiro · ideia · vídeo de referência
         │
         ▼
- capture/  ──► assets/captures/<slug>/  (telas desktop e mobile + identidade lida do site)
+ projects/<p>/briefing.json ──► scripts/selecionar.mjs ──► plano.json (motor, template, peças, referências, avisos)
+        │                              ▲
+        │                       catalog/repertorio.json (37 repositórios) + catalog/planos.json (receitas de plano)
+        ▼
+ capture/  ──► assets/captures/<slug>/          scripts/privados.mjs ──► assets/private/<marca>/ (fora do git)
         │
         ▼
- brands/<marca>.json  ◄── identidade aprovada (cores, fontes, curvas de movimento, regras)
+ brands/<marca>.json  (cores, fontes, curvas, regras, fonte de cada valor)
         │
         ▼
- projects/<projeto>/  (props.json por vídeo + job.json com formatos e exportações)
+ projects/<p>/props.json (roteiro e textos reais)  ──► portão: roteiro aprovado
         │
         ▼
- templates/  ◄── components/ + animations/
+ scripts/storyboard.mjs (stills)  ──► portão: storyboard aprovado
         │
         ▼
- engines/remotion  (uma composição por template × formato)
+ scripts/som.mjs (trilha + efeitos sintetizados, na batida)
         │
         ▼
- scripts/render → scripts/export → scripts/qa  ──►  renders/<projeto>/
+ templates/ ◄── components/ + animations/      engines/remotion (template × formato)
+        │
+        ▼
+ scripts/render → scripts/qa (folha de contato) → scripts/export  ──►  renders/<p>/
 ```
+
+`scripts/produzir.mjs` amarra tudo isso, para um ou vários projetos, com variações e `--ate <etapa>`.
 
 ## Pastas
 
 | Pasta | Conteúdo |
 |---|---|
-| `engines/` | Remotion (núcleo), Manim e HyperFrames sob demanda, ponte para o kit do Vida em Rascunho |
-| `components/` | Peças visuais: molduras de aparelho, rolagem de página, título cinético, rótulo, cartão, cursor, legenda, fundo da marca, fontes |
-| `animations/` | Curvas e atrasos da marca, entradas, câmera (zoom, pan, parallax), transições, tremor de rabisco |
-| `templates/` | Vídeos completos e parametrizados (`SiteShowcase`, `KineticTeaser`) |
-| `brands/` | Uma identidade por projeto, com a fonte de onde cada valor saiu |
-| `assets/` | Pasta pública do Remotion: fontes, logos, capturas (capturas ficam fora do git) |
-| `capture/` | Captura automática de interfaces com Playwright |
-| `scripts/` | Render, exportação, revisão visual, lote e utilitários |
+| `catalog/` | `repertorio.json` (os 37 repositórios classificados) e `planos.json` (receitas de plano) |
+| `engines/` | Remotion (núcleo, com `@remotion/three` e `@remotion/motion-blur`), Manim e HyperFrames sob demanda, ponte para o kit do Vida em Rascunho |
+| `components/` | Molduras, interface (`ui/`), 3D (`three/`), áudio (`audio/`), partículas, palco de produto, logo, personagem |
+| `animations/` | Curvas, entradas, texto, batida, aleatório com semente, câmera 2D e 3D, transições, sequenciador, tremor |
+| `templates/` | 8 vídeos completos e parametrizados + `Banner` (still) |
+| `brands/` | Uma identidade por marca, com a fonte de cada valor. `demo-orvalho` é fictícia |
+| `assets/` | Pasta pública do Remotion: fontes, logos, capturas de cases. `private/`, `captures/` e `audio/gerado/` ficam fora do git |
+| `capture/` | Captura de interfaces com Playwright |
+| `scripts/` | Seleção, produção, storyboard, som, render, revisão, exportação, lote, catálogo, privados |
 | `skills/` | Skill `mglabs-motion-studio` (fonte única; cópias em `.claude/skills` e `.agents/skills`) |
-| `projects/` | Um diretório por vídeo ou campanha |
-| `references/` | Referências criativas e técnicas, sempre com licença |
+| `projects/` | Um diretório por vídeo: `briefing.json`, `props.json`, `plano.json`, `storyboard/`. `privado/` fica fora do git |
+| `references/` | Referências e licenças |
 | `renders/` | Saídas (fora do git) |
-| `tests/` | Validação de marcas, projetos e scripts |
-| `docs/` | Inventário, auditoria, matriz de decisão, roteiro de fases |
+| `tests/` | Marcas, projetos, scripts, catálogo, seletor, som e segurança do repositório público |
+| `docs/` | Inventário, auditoria, catálogo, matriz, biblioteca, arquitetura, roteiro |
 
 ## Como crescer
 
-- **Nova marca:** copie `brands/mglabs.json`, preencha a partir do site real (o `captura.json` traz as variáveis CSS e as fontes usadas) e registre em `brands/index.ts`.
-- **Novo template:** crie em `templates/`, exporte o schema zod e a duração, registre em `engines/remotion/Root.tsx`. Ele ganha os três formatos.
+- **Nova marca:** copie `brands/mglabs.json`, preencha a partir da fonte real e registre em `brands/index.ts`.
+- **Novo template:** crie em `templates/`, exporte schema zod e duração, registre em `engines/remotion/Root.tsx` e acrescente a regra em `scripts/lib/selecionar.mjs`. Ele ganha os três formatos. Os testes conferem o registro.
+- **Novo repositório no repertório:** audite (licença, último commit, instaladores) e acrescente em `catalog/repertorio.json`; rode `node scripts/catalogo.mjs`.
 - **Novo formato:** some em `engines/remotion/formats.ts`.
 
 ## Portabilidade
 
-Node 22+ e FFmpeg no PATH em macOS, Windows e nuvem. O Chrome é achado sozinho (`scripts/lib/chrome.mjs`) ou por `REMOTION_CHROME`.
-Sem caminhos fixos de sistema, sem links simbólicos (as cópias da skill são arquivos normais).
+Node 22+ e FFmpeg no PATH em macOS, Windows e nuvem. O Chrome é achado sozinho (`scripts/lib/chrome.mjs`) ou por `REMOTION_CHROME`. 3D com `REMOTION_GL=angle` (Windows e macOS também aceitam `angle`). Sem caminhos fixos, sem links simbólicos, áudio sintetizado em JavaScript puro.

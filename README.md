@@ -2,7 +2,7 @@
 
 # MGLabs Motion Studio
 
-Fábrica de vídeos por código da MGLabs. Uma URL, um repositório, um roteiro ou uma ideia viram vídeo pronto para publicar, em vertical, quadrado e horizontal, com a identidade de cada projeto.
+Estúdio audiovisual por código da MGLabs. Uma URL, um repositório, prints, imagens de produto, um roteiro, uma ideia ou um vídeo de referência viram vídeo pronto para publicar, em vertical, quadrado e horizontal, com a identidade de cada projeto: promos de app, site e SaaS, comerciais de produto em 3D, demos, motion graphics, tipografia cinética, Reels, Shorts, anúncios, histórias animadas e vinhetas de logo.
 
 Atende MGLabs, Salvaeh, Adv Controller, Vida em Rascunho, Além do Olympus e sites e apps de clientes.
 
@@ -11,26 +11,31 @@ Atende MGLabs, Salvaeh, Adv Controller, Vida em Rascunho, Além do Olympus e sit
 ```bash
 npm install
 npm run studio          # prévia ao vivo no Remotion Studio
-npm run batch -- projects/exemplo-mglabs/job.json
+node scripts/selecionar.mjs --texto "comercial de um perfume"   # qual motor e template usar
+node scripts/produzir.mjs projects/case-hm2 --sem-portoes      # do briefing ao vídeo revisado
 ```
 
 Precisa de Node 22+ e FFmpeg no PATH. O Chrome é achado sozinho; se não houver, defina `REMOTION_CHROME`.
 
 ## Do pedido ao vídeo
 
-1. `node capture/capture.mjs https://site.com meu-slug` captura telas desktop e mobile e lê a identidade do site.
-2. Crie `projects/<projeto>/<video>.props.json` e `job.json` (copie de `projects/exemplo-mglabs`).
-3. `node scripts/batch.mjs projects/<projeto>/job.json` renderiza os formatos, exporta MP4, WebM, GIF e pôster e gera a folha de revisão.
+Briefing → pesquisa → direção criativa → roteiro → storyboard → seleção de ferramentas → implementação → prévia → render → revisão → exportação.
+
+1. Escreva `projects/<projeto>/briefing.json` (modelo em `projects/case-hm2`). O seletor escolhe motor, template e peças.
+2. `node capture/capture.mjs https://site.com meu-slug` captura telas e lê a identidade do site.
+3. Escreva os textos reais em `projects/<projeto>/props.json` e aprove o storyboard que `scripts/storyboard.mjs` gera.
+4. `node scripts/produzir.mjs projects/<projeto>` gera a trilha, renderiza os formatos e variações, revisa e exporta. Aceita vários projetos de uma vez.
 
 ## O que tem aqui
 
 | | |
 |---|---|
-| Motores | Remotion (núcleo), Manim e HyperFrames sob demanda, ponte para o kit do Vida em Rascunho |
-| Templates | `SiteShowcase` (site no notebook e no celular, destaques e chamada), `KineticTeaser` (tipografia cinética) e `Banner` (imagem estática, como a deste README) |
-| Componentes | Molduras de notebook, celular e navegador, rolagem de página, título cinético, rótulo, cartão, cursor, legenda, fundo da marca |
-| Animações | Curvas da marca, entradas por máscara, câmera com zoom e parallax, transições, tremor de rabisco |
-| Marcas | MGLabs (confirmada), Vida em Rascunho (confirmada), Salvaeh e Adv Controller (conferir) |
+| Motores | Remotion (núcleo, com Three.js), Manim e HyperFrames sob demanda, ponte para o kit do Vida em Rascunho |
+| Templates | `AppLaunch`, `SitePremium`, `SaasDemo`, `ProdutoCinematico`, `Narrativa2D`, `LogoReveal`, `SiteShowcase`, `KineticTeaser`, `Banner` |
+| Biblioteca | Texto animado, grade de batidas, câmera 2D e 3D, transições cinematográficas, mockups, UI animada, gráficos, partículas, palco de produto, frasco 3D, personagem de rabisco ([biblioteca](docs/biblioteca.md)) |
+| Som | Trilhas e efeitos sintetizados no próprio estúdio, sem licença de terceiros |
+| Repertório | 37 repositórios auditados e classificados ([catálogo](docs/catalogo.md)) |
+| Marcas | MGLabs, Vida em Rascunho e Salvaeh (confirmadas), Adv Controller (conferir), Orvalho Nº 7 (fictícia, para testes) |
 
 ## Banner
 
@@ -45,10 +50,11 @@ Texto e imagens em `projects/readme/banner.props.json`.
 ## Documentos
 
 - [Inventário](docs/inventario.md) · [Auditoria das ferramentas](docs/auditoria.md)
+- [Catálogo dos 37 repositórios](docs/catalogo.md) · [Biblioteca](docs/biblioteca.md)
 - [Arquitetura](docs/arquitetura.md) · [Matriz de decisão](docs/matriz-de-decisao.md) · [Fases](docs/roadmap.md)
 - Agentes: [AGENTS.md](AGENTS.md), [CLAUDE.md](CLAUDE.md), [skill](skills/mglabs-motion-studio/SKILL.md)
 
 ## Licenças
 
 O código deste repositório é da MGLabs. O Remotion é gratuito para pessoa física e empresas de até 3 funcionários ([licença](https://www.remotion.dev/license)).
-Fontes DM Sans, DM Mono e Bodoni Moda sob SIL OFL 1.1 (arquivos em `assets/fonts/mglabs`). Veja `docs/auditoria.md`.
+Fontes DM Sans, DM Mono, Bodoni Moda, Geist, Geist Mono e EB Garamond sob SIL OFL 1.1 e Permanent Marker sob Apache-2.0 (arquivos e licenças em `assets/fonts/`). Veja `docs/auditoria.md`.

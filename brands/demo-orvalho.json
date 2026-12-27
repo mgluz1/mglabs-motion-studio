@@ -1,0 +1,69 @@
+{
+  "id": "demo-orvalho",
+  "nome": "Orvalho Nº 7 (marca fictícia)",
+  "fonte": "Marca fictícia criada para testar o template de comercial de produto físico. Não representa nenhuma marca real.",
+  "status": "fictícia, só para demonstração",
+  "cores": {
+    "fundo": "#0e0d0b",
+    "superficie": "#1a1814",
+    "texto": "#f3ede2",
+    "secundario": "#a39a8b",
+    "primaria": "#c9a86a",
+    "primaria2": "#e8d3a5",
+    "destaque": "#e8d3a5",
+    "fio": "rgba(232,211,165,0.25)",
+    "escuro": "#0e0d0b",
+    "noEscuro": "#f3ede2"
+  },
+  "fontes": {
+    "corpo": {
+      "familia": "DM Sans",
+      "arquivo": "fonts/mglabs/dm-sans.woff2",
+      "licenca": "OFL-1.1"
+    },
+    "titulo": {
+      "familia": "Bodoni Moda",
+      "arquivo": "fonts/mglabs/bodoni-moda-italic.woff2",
+      "estilo": "italic",
+      "licenca": "OFL-1.1"
+    },
+    "mono": {
+      "familia": "DM Mono",
+      "arquivo": "fonts/mglabs/dm-mono.woff2",
+      "licenca": "OFL-1.1"
+    }
+  },
+  "movimento": {
+    "ritmo": [
+      0.33,
+      0,
+      0.15,
+      1
+    ],
+    "entrada": [
+      0.22,
+      1,
+      0.36,
+      1
+    ],
+    "flip": [
+      0.65,
+      0,
+      0.35,
+      1
+    ],
+    "atrasoPorItemMs": 120,
+    "saidaMs": [
+      900,
+      1300
+    ]
+  },
+  "textura": "liso",
+  "logo": null,
+  "marca": null,
+  "assinatura": "Orvalho Nº 7 · marca fictícia",
+  "regras": [
+    "Movimento lento e luxuoso; luz dourada rasante; nada de corte seco.",
+    "Aviso de marca fictícia visível no fim."
+  ]
+}

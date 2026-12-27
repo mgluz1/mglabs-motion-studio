@@ -23,6 +23,7 @@ for (const f of formatos) {
   console.log(`▶ ${id} → ${out}`);
   const args = ['remotion', 'render', 'engines/remotion/index.ts', id, out, `--props=${resolve(propsArq)}`, `--crf=${crf}`, '--codec=h264', '--log=error'];
   if (process.env.REMOTION_CHROME) args.push(`--browser-executable=${process.env.REMOTION_CHROME}`);
+  if (process.env.REMOTION_GL) args.push(`--gl=${process.env.REMOTION_GL}`);
   if (process.env.REMOTION_CONCURRENCY) args.push(`--concurrency=${process.env.REMOTION_CONCURRENCY}`);
   execFileSync('npx', args, {stdio: 'inherit'});
   arquivos.push(out);

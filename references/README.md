@@ -12,8 +12,10 @@ Use como estudo de ritmo, composição e técnica. Nunca copie identidade visual
 | [Herk Edit Kit](https://github.com/nateherkai/herk-edit-kit) | Edição de gravação, regras de legenda e B-roll | MIT |
 | [Affect UI](https://github.com/flohoeller/affectui) | Interfaces de agentes para vídeos de SaaS | MIT (núcleo grátis) |
 | [Manim Community](https://github.com/ManimCommunity/manim) | Explicativos matemáticos | MIT |
+| Os 37 repositórios da v0.2 | Ideias de fluxo, câmera, batida, revisão e storyboard | ver [docs/catalogo.md](../docs/catalogo.md) |
+| MGLib (biblioteca de conhecimento do Miguel) | Lista de ferramentas de vídeo, design e 3D consultada na v0.2 | interna; não versionada aqui |
 
 ## Áudio
 
-Nenhuma trilha ou efeito entra num vídeo publicado sem licença registrada aqui, com fonte e termos. Os áudios do kit do Vida em
+O padrão é a trilha sintetizada por `scripts/som.mjs` (código nosso, sem amostras). Nenhuma trilha ou efeito de terceiros entra num vídeo publicado sem licença registrada aqui, com fonte e termos. Os áudios do kit do Vida em
 Rascunho ainda não têm a origem comprovada para redistribuição.

@@ -2,18 +2,18 @@
 
 | Fase | Estado em 27/12/2026 | O que foi feito ou falta |
 |---|---|---|
-| 1. Levantamento e auditoria | feita | `docs/inventario.md`, `docs/auditoria.md` |
-| 2. Arquitetura e catálogo | feita | `docs/arquitetura.md`, `docs/matriz-de-decisao.md` |
-| 3. Motores | feita para o núcleo | Remotion instalado e testado; Manim e HyperFrames documentados sob demanda; ponte para o kit |
-| 4. Biblioteca de componentes | começada | 10 componentes, 5 módulos de animação, 2 templates. Falta `ProductDemo`, gráficos e notificações animadas, 3D |
-| 5. Captura de sites | feita (v1) | Telas desktop e mobile + identidade. Falta gravar interação (clique, rolagem real) como vídeo |
-| 6. Skills e documentação | feita (v1) | Skill, `CLAUDE.md`, `AGENTS.md`, `README.md` |
-| 7. Vídeos experimentais | feita para a MGLabs | `SiteShowcase` nos 3 formatos e `KineticTeaser`, revisados quadro a quadro |
-| 8. Lote | feita (v1) | `scripts/batch.mjs` com `job.json`; `--todos` roda todos os projetos |
+| v0.1 · Levantamento, arquitetura, motores, captura, skill, lote | feita | `docs/inventario.md`, `docs/arquitetura.md`, `SiteShowcase`, `KineticTeaser`, `Banner` |
+| v0.2 · Fase 1: análise dos 37 repositórios | feita | `catalog/repertorio.json`, `docs/catalogo.md`, `docs/auditoria.md` |
+| v0.2 · Fase 2: seleção automática | feita | `scripts/selecionar.mjs` (briefing → motor, template, peças, referências, avisos) |
+| v0.2 · Fase 3: biblioteca | feita (v2) | Texto, batida, aleatório, câmera 3D, transições, sequenciador, UI, partículas, palco, logo, personagem, 3D, trilha sintetizada; 6 templates novos |
+| v0.2 · Fase 4: fluxo de produção | feita (v1) | `scripts/produzir.mjs` com portões, variações e vários projetos; `storyboard.mjs`; `privados.mjs` |
+| v0.2 · Fase 5: conhecimento no projeto | feita | AGENTS, CLAUDE, skill, matriz, biblioteca, arquitetura, catálogo |
+| v0.2 · Fase 6: 5 vídeos experimentais | feita | App (Salvaeh), site (HM2), produto 3D (perfume fictício), SaaS (Controller), narrativa 2D (Vida em Rascunho), revisados por folha de contato |
 
 ## Próximos passos sugeridos
 
-1. Vídeo do Salvaeh com as telas reais (conferir a paleta no repositório antes).
-2. `ProductDemo`: cursor clicando em interface real gravada pelo `capture/`.
-3. Narração e trilha: ligar ElevenLabs só com autorização, e música só com licença registrada em `references/licencas-de-audio.md`.
-4. Vídeos de portfólio dos clientes a partir das capturas que já existem em `mglabs/public/projetos/capturas`.
+1. Gravar interação real como vídeo (rolagem e cliques no navegador) para demos mais longas que capturas paradas.
+2. Modelos 3D de produtos reais (GLB do cliente) no `ProdutoCinematico`, com carregador local.
+3. Voz: ligar narração só com autorização e legenda sincronizada por `Captions`.
+4. Lottie e HyperFrames quando o primeiro pedido real precisar.
+5. Rodar os 5 testes nos formatos quadrado e horizontal e ajustar o que o vertical não mostrou.

@@ -1,0 +1,10 @@
+{
+  "marca": "demo-orvalho",
+  "nome": "Orvalho Nº 7",
+  "linhas": ["A primeira luz da manhã.", "Guardada em vidro.", "Para quem acorda cedo."],
+  "assinatura": "eau de parfum",
+  "aviso": "Marca fictícia criada para demonstração do MGLabs Motion Studio",
+  "corLiquido": "#a8661c",
+  "corTampa": "#c9a86a",
+  "trilha": "audio/gerado/teste-perfume.wav"
+}

@@ -7,6 +7,18 @@ import exemploSite from '../../projects/exemplo-mglabs/site-showcase.props.json'
 import exemploTeaser from '../../projects/exemplo-mglabs/teaser.props.json';
 import {Banner, bannerSchema} from '../../templates/Banner';
 import bannerReadme from '../../projects/readme/banner.props.json';
+import {ProdutoCinematico, produtoCinematicoSchema, PRODUTO_FRAMES} from '../../templates/ProdutoCinematico';
+import perfume from '../../projects/teste-perfume/props.json';
+import {AppLaunch, appLaunchSchema, appLaunchFrames} from '../../templates/AppLaunch';
+import exemploApp from '../../projects/exemplo-app/props.json';
+import {Narrativa2D, narrativa2DSchema, narrativaFrames} from '../../templates/Narrativa2D';
+import narrativa from '../../projects/teste-narrativa/props.json';
+import {SitePremium, sitePremiumSchema, SITE_PREMIUM_FRAMES} from '../../templates/SitePremium';
+import caseHm2 from '../../projects/case-hm2/props.json';
+import {SaasDemo, saasDemoSchema, saasDemoFrames} from '../../templates/SaasDemo';
+import demoController from '../../projects/demo-controller/props.json';
+import {LogoRevealTemplate, logoRevealSchema, LOGO_REVEAL_FRAMES} from '../../templates/LogoRevealTemplate';
+import exemploLogo from '../../projects/exemplo-logo/props.json';
 
 /** Cada template é registrado em todos os formatos: <Template>-<formato>. */
 export const Root: React.FC = () => (
@@ -35,6 +47,21 @@ export const Root: React.FC = () => (
           width={f.width}
           height={f.height}
         />
+        <Composition id={`ProdutoCinematico-${nome}`} component={ProdutoCinematico} schema={produtoCinematicoSchema} defaultProps={perfume}
+          durationInFrames={PRODUTO_FRAMES} fps={FPS} width={f.width} height={f.height} />
+        <Composition id={`AppLaunch-${nome}`} component={AppLaunch} schema={appLaunchSchema} defaultProps={exemploApp as never}
+          calculateMetadata={({props}) => ({durationInFrames: appLaunchFrames(props.bpm)})}
+          durationInFrames={appLaunchFrames(120)} fps={FPS} width={f.width} height={f.height} />
+        <Composition id={`Narrativa2D-${nome}`} component={Narrativa2D} schema={narrativa2DSchema} defaultProps={narrativa as never}
+          calculateMetadata={({props}) => ({durationInFrames: narrativaFrames(props)})}
+          durationInFrames={narrativaFrames(narrativa as never)} fps={FPS} width={f.width} height={f.height} />
+        <Composition id={`SitePremium-${nome}`} component={SitePremium} schema={sitePremiumSchema} defaultProps={caseHm2}
+          durationInFrames={SITE_PREMIUM_FRAMES} fps={FPS} width={f.width} height={f.height} />
+        <Composition id={`SaasDemo-${nome}`} component={SaasDemo} schema={saasDemoSchema} defaultProps={demoController as never}
+          calculateMetadata={({props}) => ({durationInFrames: saasDemoFrames(props)})}
+          durationInFrames={saasDemoFrames(demoController as never)} fps={FPS} width={f.width} height={f.height} />
+        <Composition id={`LogoReveal-${nome}`} component={LogoRevealTemplate} schema={logoRevealSchema} defaultProps={exemploLogo}
+          durationInFrames={LOGO_REVEAL_FRAMES} fps={FPS} width={f.width} height={f.height} />
       </React.Fragment>
     ))}
   </>

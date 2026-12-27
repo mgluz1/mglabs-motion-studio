@@ -1,0 +1,12 @@
+{
+  "projeto": "case-hm2",
+  "objetivo": "Apresentar o site da HM2 Aviation como case da MGLabs no portfólio e nas redes",
+  "tipo": "promo-site",
+  "marca": "mglabs",
+  "entradas": {"repo": "mgluz1/mglabs (capturas em public/projetos/capturas)"},
+  "formatos": ["vertical", "horizontal"],
+  "props": "props.json",
+  "trilha": {"estilo": "suave", "bpm": 96, "seg": 16, "sfx": "whoosh@2.6,whoosh@8.4,whoosh@12.6,brilho@13", "saida": "audio/gerado/case-hm2.wav"},
+  "exportar": ["poster"],
+  "aprovado": {"roteiro": true, "storyboard": false}
+}

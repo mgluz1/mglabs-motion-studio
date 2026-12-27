@@ -1,0 +1,9 @@
+{
+  "projeto": "demo-controller",
+  "objetivo": "Demo do painel do Controller (SaaS jurídico) para o portfólio",
+  "tipo": "saas-demo",
+  "marca": "mglabs",
+  "formatos": ["vertical", "horizontal"],
+  "trilha": {"estilo": "suave", "bpm": 100, "seg": 19.2, "sfx": "clique@4.13,whoosh@7.1,clique@8.53,whoosh@11.5,clique@12.93,whoosh@15.9", "saida": "audio/gerado/demo-controller.wav"},
+  "aprovado": {"roteiro": true, "storyboard": false}
+}

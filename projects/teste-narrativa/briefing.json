@@ -1,0 +1,9 @@
+{
+  "projeto": "teste-narrativa",
+  "objetivo": "História curta com personagem em rabisco, estilo Vida em Rascunho",
+  "tipo": "2d-narrativa",
+  "marca": "vida-em-rascunho",
+  "formatos": ["vertical"],
+  "trilha": {"estilo": "rascunho", "bpm": 72, "seg": 19, "saida": "audio/gerado/teste-narrativa.wav"},
+  "aprovado": {"roteiro": true, "storyboard": false}
+}
