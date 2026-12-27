@@ -16,11 +16,52 @@
     "noEscuro": "#f8f1e1"
   },
   "fontes": {
-    "corpo": {"familia": "Permanent Marker", "arquivo": null, "licenca": "Apache-2.0"},
-    "titulo": {"familia": "Permanent Marker", "arquivo": null, "licenca": "Apache-2.0"},
-    "mono": {"familia": "DM Mono", "arquivo": "fonts/mglabs/dm-mono.woff2", "licenca": "OFL-1.1"}
+    "corpo": {
+      "familia": "Permanent Marker",
+      "arquivo": "fonts/vida/permanent-marker.ttf",
+      "licenca": "Apache-2.0"
+    },
+    "titulo": {
+      "familia": "Permanent Marker",
+      "arquivo": "fonts/vida/permanent-marker.ttf",
+      "licenca": "Apache-2.0"
+    },
+    "mono": {
+      "familia": "DM Mono",
+      "arquivo": "fonts/mglabs/dm-mono.woff2",
+      "licenca": "OFL-1.1"
+    }
   },
-  "movimento": {"ritmo": [0, 0, 1, 1], "entrada": [0, 0, 1, 1], "flip": [0, 0, 1, 1], "atrasoPorItemMs": 0, "saidaMs": [0, 0], "tremor": {"desenhosPorSegundo": 10, "versoes": 3, "forca": 5}},
+  "movimento": {
+    "ritmo": [
+      0,
+      0,
+      1,
+      1
+    ],
+    "entrada": [
+      0,
+      0,
+      1,
+      1
+    ],
+    "flip": [
+      0,
+      0,
+      1,
+      1
+    ],
+    "atrasoPorItemMs": 0,
+    "saidaMs": [
+      0,
+      0
+    ],
+    "tremor": {
+      "desenhosPorSegundo": 10,
+      "versoes": 3,
+      "forca": 5
+    }
+  },
   "textura": "papel-aquarelado",
   "logo": null,
   "marca": null,

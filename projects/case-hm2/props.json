@@ -1,0 +1,14 @@
+{
+  "marca": "mglabs",
+  "cliente": "HM2 Aviation",
+  "categoria": "Aviação executiva · Site publicado",
+  "desafio": "Quem avalia uma aeronave precisa ver o estado do avião, comparar especificações e chegar ao responsável pelo anúncio.",
+  "solucao": "Abrimos o site com uma cena no hangar. A vitrine reúne a galeria de fotos, a ficha técnica e o link de WhatsApp de cada aeronave.",
+  "capturaPagina": "cases/hm2-pagina.webp",
+  "alturaPagina": 2.5,
+  "capturaCelular": "cases/hm2-celular.webp",
+  "destaques": ["Galeria de fotos", "Ficha técnica", "WhatsApp de cada aeronave"],
+  "fecho": "Design e tecnologia para *negócios* *reais.*",
+  "assinatura": "mglabss.dev",
+  "trilha": "audio/gerado/case-hm2.wav"
+}

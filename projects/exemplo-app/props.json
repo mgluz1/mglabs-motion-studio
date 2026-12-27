@@ -1,0 +1,19 @@
+{
+  "marca": "mglabs",
+  "bpm": 120,
+  "gancho": ["[CONFIRMAR] frase 1", "[CONFIRMAR] frase 2", "[CONFIRMAR] frase 3"],
+  "titulo": "Título do *app.*",
+  "subtitulo": "[CONFIRMAR] uma frase real da página do produto.",
+  "tipos": ["Tipo A", "Tipo B"],
+  "itens": [
+    {"titulo": "[CONFIRMAR] item 1", "tipo": "Tipo A"},
+    {"titulo": "[CONFIRMAR] item 2", "tipo": "Tipo B"},
+    {"titulo": "[CONFIRMAR] item 3", "tipo": "Tipo A"},
+    {"titulo": "[CONFIRMAR] item 4", "tipo": "Tipo B"}
+  ],
+  "rotuloTipos": "[CONFIRMAR] recurso principal",
+  "recursos": [{"titulo": "[CONFIRMAR] recurso 1"}, {"titulo": "[CONFIRMAR] recurso 2"}],
+  "fecho": "[CONFIRMAR] *chamada*",
+  "cta": "[CONFIRMAR] botão",
+  "rodape": "[CONFIRMAR] rodapé"
+}

@@ -1,0 +1,10 @@
+{
+  "projeto": "teste-perfume",
+  "objetivo": "Comercial cinematográfico de um perfume fictício para testar o 3D",
+  "tipo": "produto-fisico",
+  "marca": "demo-orvalho",
+  "formatos": ["vertical"],
+  "trilha": {"estilo": "cinematico", "bpm": 70, "seg": 18, "sfx": "riser@5,impacto@7,whoosh@11,brilho@15", "saida": "audio/gerado/teste-perfume.wav"},
+  "variacoes": [{"nome": "noite", "props": {"corLiquido": "#3d2a5c", "corTampa": "#b9b9c4"}}],
+  "aprovado": {"roteiro": true, "storyboard": false}
+}

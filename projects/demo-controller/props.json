@@ -1,0 +1,16 @@
+{
+  "marca": "mglabs",
+  "produto": "Controller",
+  "categoria": "Sistema jurídico",
+  "contexto": "Uso interno · Moraes Luz Advocacia",
+  "desafio": "Conferir publicações judiciais todos os dias e acompanhar compromissos sem perder prazos entre ferramentas.",
+  "passos": [
+    {"captura": "cases/controller-painel.webp", "proporcao": 0.5625, "titulo": "Publicações do DJEN coletadas", "texto": "Para revisão da equipe", "clique": {"x": 0.9, "y": 0.045}, "foco": {"x": 0.0, "y": 0.24, "w": 1.0, "h": 0.44}, "zoom": 1.35},
+    {"captura": "cases/controller-painel.webp", "proporcao": 0.5625, "titulo": "Status de revisão por publicação", "clique": {"x": 0.925, "y": 0.32}, "foco": {"x": 0.86, "y": 0.27, "w": 0.13, "h": 0.4}, "zoom": 1.9},
+    {"captura": "cases/controller-agenda.webp", "proporcao": 0.5433, "titulo": "Agenda integrada ao Google Calendar", "clique": {"x": 0.35, "y": 0.415}, "foco": {"x": 0.29, "y": 0.36, "w": 0.24, "h": 0.25}, "zoom": 1.9}
+  ],
+  "aviso": "Os dados processuais estão borrados nas capturas.",
+  "fecho": "Design e tecnologia para *negócios* *reais.*",
+  "assinatura": "mglabss.dev",
+  "trilha": "audio/gerado/demo-controller.wav"
+}

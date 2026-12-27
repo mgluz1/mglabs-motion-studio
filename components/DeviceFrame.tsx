@@ -44,3 +44,14 @@ export const BrowserWindow: React.FC<{largura: number; altura: number; brand: Br
     <div style={{position: 'relative', width: '100%', height: altura - 44, overflow: 'hidden'}}>{children}</div>
   </div>
 );
+
+/** Tablet em CSS (proporção 4:3, retrato ou paisagem). */
+export const Tablet: React.FC<{largura: number; brand: Brand; paisagem?: boolean; children: React.ReactNode}> = ({largura, brand, paisagem = false, children}) => {
+  const altura = paisagem ? largura * 0.75 : largura * 1.33;
+  const borda = largura * 0.035;
+  return (
+    <div style={{width: largura, height: altura, padding: borda, background: '#111312', borderRadius: largura * 0.06, boxShadow: '0 40px 80px -28px rgba(0,0,0,.5)'}}>
+      <div style={{position: 'relative', width: '100%', height: '100%', overflow: 'hidden', borderRadius: largura * 0.03, background: brand.cores.superficie}}>{children}</div>
+    </div>
+  );
+};

@@ -1,0 +1,16 @@
+{
+  "marca": "vida-em-rascunho",
+  "titulo": "Amanhã",
+  "planos": [
+    {"plano": "titulo", "seg": 2, "texto": "Amanhã"},
+    {"plano": "geral", "seg": 2.5, "texto": "Todo dia ele dizia a mesma palavra.", "poseJovem": "celular"},
+    {"plano": "close-jovem", "seg": 2, "texto": "— Amanhã eu começo.", "fala": true, "poseJovem": "celular"},
+    {"plano": "dois", "seg": 3, "texto": "Até que alguém sentou ao lado dele.", "poseJovem": "celular", "poseVelho": "olhando"},
+    {"plano": "close-jovem", "seg": 1, "poseJovem": "surpreso"},
+    {"plano": "close-velho", "seg": 2.5, "texto": "— Você disse isso ontem.", "fala": true, "poseVelho": "olhando"},
+    {"plano": "maos", "seg": 2.5, "texto": "Ele olhou para as próprias mãos."},
+    {"plano": "vazio", "seg": 3, "texto": "Quando levantou a cabeça, o banco estava vazio.", "poseJovem": "erguido"}
+  ],
+  "assinatura": "demonstração · MGLabs Motion Studio",
+  "trilha": "audio/gerado/teste-narrativa.wav"
+}

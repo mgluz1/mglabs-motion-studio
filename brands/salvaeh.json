@@ -1,29 +1,70 @@
 {
   "id": "salvaeh",
   "nome": "Salvaeh",
-  "fonte": "Paleta e fontes usadas no carrossel de lançamento (dez/2026), tiradas da landing e do repositório mgluz1/salvaeh.",
-  "status": "conferir no repositório antes do primeiro vídeo",
+  "fonte": "Tokens de globals.css e fontes de app/layout.tsx em mgluz1/salvaeh (conferido em 27/12/2026).",
+  "status": "confirmado",
   "cores": {
-    "fundo": "#f4efe4",
+    "fundo": "#fafaf9",
     "superficie": "#ffffff",
-    "texto": "#16140f",
-    "secundario": "#5a554a",
+    "texto": "#1c1917",
+    "secundario": "#716a65",
     "primaria": "#01c77c",
-    "primaria2": "#019a60",
+    "primaria2": "#017f4f",
     "destaque": "#01c77c",
-    "fio": "rgba(22,20,15,0.18)",
-    "escuro": "#16140f",
-    "noEscuro": "#f4efe4"
+    "fio": "#e7e5e4",
+    "escuro": "#121110",
+    "noEscuro": "#f5f5f4"
   },
   "fontes": {
-    "corpo": {"familia": "Geist", "arquivo": null, "licenca": "OFL-1.1"},
-    "titulo": {"familia": "EB Garamond", "arquivo": null, "licenca": "OFL-1.1"},
-    "mono": {"familia": "Geist Mono", "arquivo": null, "licenca": "OFL-1.1"}
+    "corpo": {
+      "familia": "Geist",
+      "arquivo": "fonts/salvaeh/geist.ttf",
+      "licenca": "OFL-1.1"
+    },
+    "titulo": {
+      "familia": "EB Garamond",
+      "arquivo": "fonts/salvaeh/eb-garamond-italic.ttf",
+      "estilo": "italic",
+      "licenca": "OFL-1.1"
+    },
+    "mono": {
+      "familia": "Geist Mono",
+      "arquivo": "fonts/salvaeh/geist-mono.ttf",
+      "licenca": "OFL-1.1"
+    }
   },
-  "movimento": {"ritmo": [0.2, 0.75, 0.23, 1], "entrada": [0.16, 1, 0.3, 1], "flip": [0.45, 0.04, 0.15, 1], "atrasoPorItemMs": 70, "saidaMs": [500, 700]},
+  "movimento": {
+    "ritmo": [
+      0.2,
+      0.75,
+      0.23,
+      1
+    ],
+    "entrada": [
+      0.16,
+      1,
+      0.3,
+      1
+    ],
+    "flip": [
+      0.45,
+      0.04,
+      0.15,
+      1
+    ],
+    "atrasoPorItemMs": 70,
+    "saidaMs": [
+      500,
+      700
+    ]
+  },
   "textura": "liso",
   "logo": null,
   "marca": null,
   "assinatura": "@salvaeh.app",
-  "regras": ["Mascote e turma de massinha vêm de public/landing no repositório; não redesenhar o mascote."]
+  "regras": [
+    "Verde #01c77c só como ação e destaque; texto em verde usa #017f4f.",
+    "Mascote e turma de massinha vêm do repositório (assets/private/salvaeh, fora do git); não redesenhar.",
+    "Capturas do app ficam fora do repositório público."
+  ]
 }

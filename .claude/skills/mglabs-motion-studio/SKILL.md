@@ -1,54 +1,61 @@
 ---
 name: mglabs-motion-studio
-description: Produz vídeos profissionais por código no MGLabs Motion Studio (Remotion, Manim, HyperFrames e o kit do Vida em Rascunho): Stories, Reels, Shorts, anúncios, apresentação de sites, apps e SaaS, lançamentos, demonstrações, tipografia cinética e lotes de vídeos. Use sempre que o Miguel pedir um vídeo, motion, animação para redes, vídeo de portfólio, vídeo de lançamento ou transformar uma URL, repositório, roteiro ou ideia em vídeo, mesmo sem citar a skill.
+description: Produz vídeos profissionais por código no MGLabs Motion Studio (Remotion, Three.js, Manim, HyperFrames e o kit do Vida em Rascunho): promos de app, site e SaaS, comerciais de produto em 3D, demos de funcionalidade, lançamentos, motion graphics, tipografia cinética, Reels, Shorts e anúncios, histórias animadas 2D, vinhetas de logo e lotes de vídeos. Use sempre que o Miguel pedir um vídeo, motion, animação, comercial, demo, vídeo de portfólio ou transformar uma URL, repositório, prints, imagens de produto, roteiro, ideia ou vídeo de referência em vídeo, mesmo sem citar a skill.
 ---
 
 # MGLabs Motion Studio
 
-Fábrica de vídeos por código. Repositório: `mglabs-motion-studio`. Fala e textos em português do Brasil.
-
-## Antes de começar
-
-1. Leia `docs/matriz-de-decisao.md` e escolha **um** motor para o vídeo.
-2. Leia a marca em `brands/<marca>.json`. Se não existir, crie a partir do site real (passo 2 abaixo). Respeite `regras`.
-3. Se for Vida em Rascunho ou Além do Olympus, o episódio é feito no kit (`engines/vida-em-rascunho/README.md`), não aqui.
+Fábrica audiovisual por código. Repositório público `mglabs-motion-studio`. Fala e textos em português do Brasil.
 
 ## Fluxo
 
-1. **Briefing curto:** objetivo, público, onde vai ser publicado (define o formato), duração, chamada final, marca. Pergunte só o que faltar.
-2. **Captura:** `node capture/capture.mjs <url> <slug>` gera telas desktop e mobile e `captura.json` com variáveis CSS, fontes e cores usadas. Sem acesso à URL, sirva o repositório do site localmente e capture `http://127.0.0.1:<porta>/`. Nunca altere o código de produção do site.
-3. **Roteiro e storyboard:** escreva as cenas (o que aparece, texto na tela, tempo) e mostre ao Miguel antes de renderizar a versão final. Todo texto vem do site, do cliente ou do Miguel. Nada inventado: preço, número, depoimento ou data sem fonte vira `[CONFIRMAR]`.
-4. **Props:** crie `projects/<projeto>/<video>.props.json` e `job.json` (veja `projects/exemplo-mglabs/`).
-5. **Prévia:** `npm run studio` abre o Remotion Studio para ajustar props ao vivo.
-6. **Render:** `node scripts/render.mjs <Template> <props> --formatos vertical,quadrado,horizontal`, ou o lote `node scripts/batch.mjs projects/<projeto>/job.json`.
-7. **Exportar:** `node scripts/export.mjs <video.mp4> webm,gif,poster`.
-8. **Revisão visual (obrigatória):** `node scripts/qa.mjs <video.mp4>` e **olhe** a folha de contato e o último quadro. Confira: primeiro quadro com conteúdo, texto legível no celular, contraste do destaque no fundo escuro, nada cortado nas bordas, final completo antes do corte. Só diga que está pronto depois de ver.
+Briefing → pesquisa → direção criativa → roteiro → storyboard → seleção de ferramentas → implementação → prévia → render → revisão → exportação.
+
+1. **Briefing** em `projects/<p>/briefing.json`: objetivo, público, onde publica (define o formato), duração, chamada, marca, entradas (URL, repositório, prints, imagens, roteiro, ideia, vídeo de referência). Pergunte só o que faltar. Modelo: `projects/case-hm2/briefing.json`.
+2. **Seleção:** `node scripts/selecionar.mjs projects/<p>/briefing.json` devolve motor, template, componentes, referências do catálogo dos 37 repositórios e avisos (licença, custo, 3D). Detalhe em `docs/matriz-de-decisao.md`.
+3. **Pesquisa e captura:** `node capture/capture.mjs <url> <slug>`. Sem acesso à URL, sirva o repositório localmente. Nunca altere o código de produção. Material de repositório privado: `scripts/privados.mjs` (vai para `assets/private/`, fora do git).
+4. **Direção criativa:** marca em `brands/<marca>.json` (crie a partir da fonte real se não existir). Escolha planos em `catalog/planos.json`.
+5. **Roteiro:** os textos vão em `projects/<p>/props.json`. Todo texto vem do site, do cliente ou do Miguel; o que faltar vira `[CONFIRMAR]`. Texto não publicado de cliente ou do canal fica em `projects/privado/`.
+6. **Storyboard:** `node scripts/storyboard.mjs <Template-formato> <props>` gera a folha de stills. Mostre ao Miguel antes do render final (portão de aprovação).
+7. **Trilha:** `node scripts/som.mjs` gera música e efeitos sintetizados, sincronizados em segundos. Voz e música licenciada só com autorização.
+8. **Render e lote:** `node scripts/produzir.mjs projects/<p> [...]` faz tudo, com variações e vários projetos de uma vez. Ou `scripts/render.mjs` direto.
+9. **Revisão visual (obrigatória):** `node scripts/qa.mjs <video.mp4>` e **olhe** a folha de contato e o último quadro. Primeiro quadro com conteúdo, texto legível no celular, contraste, nada cortado, sincronia com a batida, final completo. Só diga que está pronto depois de ver.
+10. **Exportar:** `node scripts/export.mjs <video.mp4> webm,gif,poster`.
 
 ## Templates
 
-| Template | Duração | Props principais |
+| Template | Uso | Props principais |
 |---|---|---|
-| `SiteShowcase` | 16 s | `marca`, `rotulo`, `titulo` (com `*destaque*`), `url`, `capturaDesktop`, `capturaMobile`, `alturaDesktop`, `alturaMobile` (de `captura.json`), `destaques` (até 3), `chamada` |
-| `KineticTeaser` | 1,8 s por frase + 2,5 s | `marca`, `rotulo`, `frases` (1 a 5), `fecho` |
+| `AppLaunch` | Lançamento de app, na batida (36 batidas) | `gancho` (3), `titulo`, `subtitulo`, `tipos`, `itens` (capas), `recursos`, `fecho`, `cta`, `bpm`, `trilha` |
+| `SitePremium` | Case de site com órbita 3D | `cliente`, `categoria`, `desafio`, `solucao`, `capturaPagina`, `alturaPagina`, `capturaCelular`, `destaques` |
+| `SaasDemo` | Demo de SaaS: clique, foco, zoom, notificação | `produto`, `desafio`, `passos` (captura, clique e foco em fração 0..1), `aviso` |
+| `ProdutoCinematico` | Comercial de produto físico em 3D | `nome`, `linhas`, `assinatura`, `aviso`, `corLiquido`, `corTampa` |
+| `Narrativa2D` | História em rabisco, planos parados | `planos` (plano, seg, texto, fala, poses) |
+| `SiteShowcase` | Site simples em 16 s | `titulo`, `capturaDesktop`, `capturaMobile`, `destaques`, `chamada` |
+| `KineticTeaser` | Frases e teaser | `frases`, `fecho` |
+| `LogoReveal` | Vinheta de logo | `texto` ou `imagem`, `assinatura` |
 
-Composições: `<Template>-vertical`, `-quadrado`, `-horizontal`.
+Composições: `<Template>-vertical`, `-quadrado`, `-horizontal`. Peças soltas em `docs/biblioteca.md`.
 
 ## Qualidade
 
-- Movimento com intenção: curvas e atrasos da marca (`animations/easing.ts`), uma ideia por cena, nada de bounce genérico.
-- Interface real dos produtos; molduras de aparelho desenhadas em CSS, sem imagens de aparelhos de terceiros.
-- Sem cara de IA: nada de gradiente roxo genérico, emojis decorativos, texto de enchimento ou partículas sem motivo.
-- Uma mudança forte de cor por vídeo; contraste mínimo 4,5:1 no texto.
-- Render determinístico: tudo depende de `useCurrentFrame()`; nada de `Math.random()`, `setTimeout` ou animação CSS por tempo real.
+- Movimento com intenção: curvas e atrasos da marca, uma ideia por cena; nunca entrada linear.
+- Com música, corte na batida (`animations/beat.ts`). No Vida em Rascunho, câmera parada e corte seco.
+- Interface real dos produtos; molduras de aparelho em CSS.
+- Sem cara de IA: nada de gradiente roxo genérico, emoji decorativo, texto de enchimento ou partícula sem motivo.
+- Uma cor de destaque por vídeo; contraste mínimo 4,5:1.
+- Render determinístico: tudo depende de `useCurrentFrame()`; aleatório só com semente (`animations/random.ts`). No 3D, nada de `useFrame`.
+- 3D: `REMOTION_GL=angle`. O vidro é feito por reflexo aditivo, porque a transmissão do three não funciona no render headless.
 
 ## Regras que não mudam
 
-- Não publique, não envie a clientes e não faça push sem pedido do Miguel.
-- Narração (ElevenLabs), música gerada e qualquer serviço que gaste créditos só com autorização.
-- Música e efeitos só com licença registrada em `references/`.
-- Não copie identidade visual de referências; use `brands/`.
-- Remotion é grátis para pessoa física e empresa de até 3 funcionários. Avise se a MGLabs crescer além disso.
+- Repositório público: confira o que vai para o git. Branch + PR; merge só com o Miguel.
+- Não publique, não envie a clientes e não gaste créditos sem pedido.
+- Não execute instaladores de repositórios externos sem revisão.
+- Respeite licenças de código, imagem, fonte e áudio; registre a origem.
+- Não copie identidade visual de terceiros nem de referências; use `brands/`. Marca fictícia leva aviso na tela.
+- Remotion é grátis para pessoa física e empresa de até 3 funcionários. Avise se a MGLabs crescer além disso (alternativa: HyperFrames).
 
 ## Skills irmãs
 
-`roteiro-viral-musica` (roteiros do Vida em Rascunho), `carrossel-premium` (carrosséis estáticos), `site-premium-animado` e `kit-premium` (sites), `unvibe` (anti-cara-de-IA), `clean-pdf-vida` (PDF do canal).
+`roteiro-viral-musica` (roteiros do Vida em Rascunho), `carrossel-premium` (carrosséis), `site-premium-animado` e `kit-premium` (sites), `unvibe` (anti-cara-de-IA), `clean-pdf-vida` (PDF do canal).

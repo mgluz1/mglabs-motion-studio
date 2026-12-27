@@ -8,3 +8,14 @@ assets/captures/*
 .DS_Store
 __pycache__/
 media/
+assets/private/*
+!assets/private/README.md
+
+# Projetos com material não publicado (roteiros, capturas e textos de clientes)
+projects/privado/
+# Áudio gerado por scripts/som.mjs (reproduzível)
+assets/audio/gerado/
+# Gerados pelo fluxo de produção
+projects/*/storyboard/
+projects/*/plano.json
+projects/*/props.*.json

@@ -1,0 +1,17 @@
+{
+  "nota": "Receitas de plano do studio (escritas por nós). Cada uma diz o que mostrar, com que componente e por quanto tempo. Use no storyboard antes de escrever o template.",
+  "planos": [
+    {"id": "gancho-tres-batidas", "uso": "Abrir Reels/Shorts", "duracao": "6 batidas", "componentes": ["text.SplitChars", "beat.pulso"], "regra": "Três frases curtas, uma a cada duas batidas, alternando fundo claro e escuro. Corte seco no tempo."},
+    {"id": "heroi-aparelho-girando", "uso": "Apresentar app", "duracao": "8 batidas", "componentes": ["DeviceFrame.Phone", "camera3d.Tilt3D", "KineticTitle"], "regra": "Aparelho sobe com mola e gira de 28° a -10° enquanto o título entra palavra por palavra."},
+    {"id": "filtro-por-batida", "uso": "Mostrar organização ou categorias", "duracao": "2 batidas por estado", "componentes": ["ui.FeedApp"], "regra": "Um estado da interface por compasso curto; cartões entram em cascata."},
+    {"id": "recursos-em-cartoes", "uso": "Listar recursos sem texto longo", "duracao": "2 batidas por cartão", "componentes": ["ui.Toast"], "regra": "Interface ao fundo desfocada; um cartão por batida forte, no máximo três."},
+    {"id": "orbita-de-laptop", "uso": "Site ou case", "duracao": "5 a 6 s", "componentes": ["DeviceFrame.Laptop", "camera3d.Camera3D", "ScrollShot"], "regra": "Câmera orbita de 22° a -8° com dolly; a página rola de cima até 80%."},
+    {"id": "clique-e-foco", "uso": "Demo de SaaS", "duracao": "4,4 s por passo", "componentes": ["Cursor", "ui.Spotlight", "ui.Toast"], "regra": "Cursor clica aos 40 quadros, zoom até a área, foco escurece o resto e a notificação diz o que aconteceu."},
+    {"id": "silhueta-de-luz", "uso": "Abrir comercial de produto", "duracao": "3 s", "componentes": ["three.Frasco", "transitions.LightSweep", "ProductStage"], "regra": "Produto quase no escuro; um fio de luz passa e revela a borda."},
+    {"id": "giro-hero-3d", "uso": "Produto físico", "duracao": "4 a 5 s", "componentes": ["three.Frasco", "Particulas.poeira"], "regra": "Giro de 200° com dolly lento, poeira dourada, reflexo no chão."},
+    {"id": "nome-sobre-produto", "uso": "Assinatura de produto", "duracao": "4 s", "componentes": ["text.SplitChars", "Particulas.bokeh"], "regra": "Nome em fonte editorial letra a letra; produto deslocado para o lado no horizontal."},
+    {"id": "rabisco-plano-parado", "uso": "Narrativa estilo Vida em Rascunho", "duracao": "1,5 a 4 s", "componentes": ["Personagem", "tremor.Tremor"], "regra": "Câmera parada, corte seco, legenda em cartão de papel. Um golpe de 1 s por cena no máximo."},
+    {"id": "logo-traço", "uso": "Abertura ou fecho", "duracao": "1,5 s", "componentes": ["LogoReveal"], "regra": "Contorno desenhado e depois preenchido; para logo em imagem, abertura circular com mola."},
+    {"id": "numero-que-conta", "uso": "Resultado ou dado", "duracao": "2 s", "componentes": ["ui.Kpi", "text.Counter"], "regra": "Só número real do cliente. Sem dado confirmado, não use."}
+  ]
+}

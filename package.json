@@ -1,7 +1,7 @@
 {
   "name": "mglabs-motion-studio",
   "private": true,
-  "version": "0.1.0",
+  "version": "0.2.0",
   "type": "module",
   "description": "Fábrica de vídeos por código da MGLabs: URL, repositório, roteiro ou ideia viram vídeo pronto.",
   "engines": {
@@ -14,21 +14,33 @@
     "batch": "node scripts/batch.mjs",
     "export": "node scripts/export.mjs",
     "qa": "node scripts/qa.mjs",
-    "test": "node --test \"tests/*.test.mjs\" && tsc -p tsconfig.json"
+    "test": "node --test \"tests/*.test.mjs\" && tsc -p tsconfig.json",
+    "selecionar": "node scripts/selecionar.mjs",
+    "storyboard": "node scripts/storyboard.mjs",
+    "som": "node scripts/som.mjs",
+    "produzir": "node scripts/produzir.mjs",
+    "catalogo": "node scripts/catalogo.mjs",
+    "sync-skills": "node scripts/sync-skills.mjs"
   },
   "dependencies": {
+    "@react-three/fiber": "^9.8.2",
     "@remotion/cli": "^4.0.551",
+    "@remotion/motion-blur": "^4.0.551",
     "@remotion/renderer": "^4.0.551",
+    "@remotion/three": "^4.0.551",
     "@remotion/zod-types": "^4.0.551",
     "playwright-core": "^1.66.1",
     "react": "^19.3.1",
     "react-dom": "^19.3.1",
     "remotion": "^4.0.551",
-    "zod": "^4.6.7"
+    "three": "^0.188.0",
+    "zod": "^4.6.7",
+    "@remotion/bundler": "^4.0.551"
   },
   "devDependencies": {
     "@types/node": "^26.6.12",
     "@types/react": "^19.3.4",
+    "@types/three": "^0.188.0",
     "typescript": "^7.1.2"
   }
 }
