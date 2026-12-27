@@ -16,16 +16,47 @@
     "noEscuro": "#f6f4eb"
   },
   "fontes": {
-    "corpo": {"familia": "DM Sans", "arquivo": "fonts/mglabs/dm-sans.woff2", "licenca": "OFL-1.1"},
-    "titulo": {"familia": "Bodoni Moda", "arquivo": "fonts/mglabs/bodoni-moda-italic.woff2", "estilo": "italic", "licenca": "OFL-1.1"},
-    "mono": {"familia": "DM Mono", "arquivo": "fonts/mglabs/dm-mono.woff2", "licenca": "OFL-1.1"}
+    "corpo": {
+      "familia": "DM Sans",
+      "arquivo": "fonts/mglabs/dm-sans.woff2",
+      "licenca": "OFL-1.1"
+    },
+    "titulo": {
+      "familia": "Bodoni Moda",
+      "arquivo": "fonts/mglabs/bodoni-moda-italic.woff2",
+      "estilo": "italic",
+      "licenca": "OFL-1.1"
+    },
+    "mono": {
+      "familia": "DM Mono",
+      "arquivo": "fonts/mglabs/dm-mono.woff2",
+      "licenca": "OFL-1.1"
+    }
   },
   "movimento": {
-    "ritmo": [0.2, 0.75, 0.23, 1],
-    "entrada": [0.16, 1, 0.3, 1],
-    "flip": [0.45, 0.04, 0.15, 1],
+    "ritmo": [
+      0.2,
+      0.75,
+      0.23,
+      1
+    ],
+    "entrada": [
+      0.16,
+      1,
+      0.3,
+      1
+    ],
+    "flip": [
+      0.45,
+      0.04,
+      0.15,
+      1
+    ],
     "atrasoPorItemMs": 60,
-    "saidaMs": [600, 800]
+    "saidaMs": [
+      600,
+      800
+    ]
   },
   "textura": "grade-pontilhada",
   "logo": "brands/mglabs/logo-mglabs.png",
@@ -35,5 +66,15 @@
     "Papel claro com petróleo; uma mudança forte de cor por peça.",
     "Títulos em Bodoni Moda itálico, corpo em DM Sans, rótulos em DM Mono.",
     "Reveals por item com ~60 ms de atraso; nada de bounce genérico."
-  ]
+  ],
+  "acabamento": {
+    "contraste": 1.05,
+    "saturacao": 1.04,
+    "brilho": 1,
+    "temperatura": 0.12,
+    "vinheta": 0.1,
+    "grao": 0.05,
+    "luz": "#e9dcb8",
+    "aberracao": 0
+  }
 }

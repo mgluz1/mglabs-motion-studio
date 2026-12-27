@@ -1,6 +1,7 @@
 import React from 'react';
 import {AbsoluteFill, Sequence, Img, staticFile, useCurrentFrame, interpolate, Easing} from 'remotion';
 import {z} from 'zod';
+import {Acabamento} from '../components/Acabamento';
 import {getBrand} from '../brands';
 import {useBrandFonts, familia} from '../components/BrandFonts';
 import {BrandBackground} from '../components/BrandBackground';
@@ -91,44 +92,46 @@ export const SaasDemo: React.FC<SaasDemoProps> = (props) => {
   const fim = ABRE + props.passos.length * PASSO;
 
   return (
-    <AbsoluteFill style={{background: brand.cores.fundo}}>
-      {props.trilha && <Trilha src={props.trilha} volume={0.7} />}
-      <Sequence from={0} durationInFrames={ABRE + 10}>
-        <Transicao saida="desfoque" fim={ABRE + 10} dur={14}>
-          <AbsoluteFill style={{background: brand.cores.escuro, justifyContent: 'center', padding: w * 0.08, gap: 26 * u}}>
-            <Label brand={brand} cor={brand.cores.destaque} tamanho={26 * u}>{props.categoria} · {props.contexto}</Label>
-            <div style={{fontFamily: corpo, fontWeight: 600, fontSize: (vertical ? 140 : 130) * u, letterSpacing: '-0.04em', color: brand.cores.noEscuro, lineHeight: 1}}>
-              <SplitChars texto={props.produto} start={6} porLetra={1} />
-            </div>
-            <Surge brand={brand} start={24}>
-              <div style={{fontFamily: corpo, fontSize: (vertical ? 44 : 38) * u, color: brand.cores.noEscuro, opacity: 0.85, lineHeight: 1.3, maxWidth: 1250 * u}}>{props.desafio}</div>
-            </Surge>
-          </AbsoluteFill>
-        </Transicao>
-      </Sequence>
-      {props.passos.map((p, i) => (
-        <Sequence key={i} from={ABRE + i * PASSO} durationInFrames={PASSO + 8}>
-          <Transicao entrada={i === 0 ? 'desfoque' : 'chicote'} saida="corte" fim={PASSO + 8} dur={10}>
-            <BrandBackground brand={brand} />
-            <Passo p={p} brand={brand} largura={largura} url={props.url} u={u} vertical={vertical} />
+    <Acabamento brand={brand}>
+      <AbsoluteFill style={{background: brand.cores.fundo}}>
+        {props.trilha && <Trilha src={props.trilha} volume={0.7} />}
+        <Sequence from={0} durationInFrames={ABRE + 10}>
+          <Transicao saida="desfoque" fim={ABRE + 10} dur={14}>
+            <AbsoluteFill style={{background: brand.cores.escuro, justifyContent: 'center', padding: w * 0.08, gap: 26 * u}}>
+              <Label brand={brand} cor={brand.cores.destaque} tamanho={26 * u}>{props.categoria} · {props.contexto}</Label>
+              <div style={{fontFamily: corpo, fontWeight: 600, fontSize: (vertical ? 140 : 130) * u, letterSpacing: '-0.04em', color: brand.cores.noEscuro, lineHeight: 1}}>
+                <SplitChars texto={props.produto} start={6} porLetra={1} />
+              </div>
+              <Surge brand={brand} start={24}>
+                <div style={{fontFamily: corpo, fontSize: (vertical ? 44 : 38) * u, color: brand.cores.noEscuro, opacity: 0.85, lineHeight: 1.3, maxWidth: 1250 * u}}>{props.desafio}</div>
+              </Surge>
+            </AbsoluteFill>
           </Transicao>
         </Sequence>
-      ))}
-      {props.aviso && (
-        <Sequence from={ABRE} durationInFrames={props.passos.length * PASSO}>
-          <AbsoluteFill style={{justifyContent: 'flex-start', alignItems: 'center', paddingTop: 40 * u}}>
-            <div style={{fontFamily: familia(brand, 'mono'), fontSize: 20 * u, color: brand.cores.secundario, background: `${brand.cores.superficie}dd`, padding: `${8 * u}px ${16 * u}px`, borderRadius: 8 * u}}>{props.aviso}</div>
-          </AbsoluteFill>
+        {props.passos.map((p, i) => (
+          <Sequence key={i} from={ABRE + i * PASSO} durationInFrames={PASSO + 8}>
+            <Transicao entrada={i === 0 ? 'desfoque' : 'chicote'} saida="corte" fim={PASSO + 8} dur={10}>
+              <BrandBackground brand={brand} />
+              <Passo p={p} brand={brand} largura={largura} url={props.url} u={u} vertical={vertical} />
+            </Transicao>
+          </Sequence>
+        ))}
+        {props.aviso && (
+          <Sequence from={ABRE} durationInFrames={props.passos.length * PASSO}>
+            <AbsoluteFill style={{justifyContent: 'flex-start', alignItems: 'center', paddingTop: 40 * u}}>
+              <div style={{fontFamily: familia(brand, 'mono'), fontSize: 20 * u, color: brand.cores.secundario, background: `${brand.cores.superficie}dd`, padding: `${8 * u}px ${16 * u}px`, borderRadius: 8 * u}}>{props.aviso}</div>
+            </AbsoluteFill>
+          </Sequence>
+        )}
+        <Sequence from={fim}>
+          <Transicao entrada="iris" fim={FECHO + 20} dur={14}>
+            <AbsoluteFill style={{background: brand.cores.escuro, justifyContent: 'center', alignItems: 'center', gap: 30 * u, padding: w * 0.08}}>
+              <KineticTitle brand={brand} texto={props.fecho} start={8} tamanho={(vertical ? 96 : 84) * u} cor={brand.cores.noEscuro} escuro alinhamento="center" />
+              <div style={{fontFamily: familia(brand, 'mono'), fontSize: 30 * u, color: brand.cores.destaque, opacity: interpolate(frame - fim, [30, 44], [0, 1], {extrapolateLeft: 'clamp', extrapolateRight: 'clamp'})}}>{props.assinatura}</div>
+            </AbsoluteFill>
+          </Transicao>
         </Sequence>
-      )}
-      <Sequence from={fim}>
-        <Transicao entrada="iris" fim={FECHO + 20} dur={14}>
-          <AbsoluteFill style={{background: brand.cores.escuro, justifyContent: 'center', alignItems: 'center', gap: 30 * u, padding: w * 0.08}}>
-            <KineticTitle brand={brand} texto={props.fecho} start={8} tamanho={(vertical ? 96 : 84) * u} cor={brand.cores.noEscuro} escuro alinhamento="center" />
-            <div style={{fontFamily: familia(brand, 'mono'), fontSize: 30 * u, color: brand.cores.destaque, opacity: interpolate(frame - fim, [30, 44], [0, 1], {extrapolateLeft: 'clamp', extrapolateRight: 'clamp'})}}>{props.assinatura}</div>
-          </AbsoluteFill>
-        </Transicao>
-      </Sequence>
-    </AbsoluteFill>
+      </AbsoluteFill>
+    </Acabamento>
   );
 };

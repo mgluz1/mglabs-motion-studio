@@ -1,6 +1,7 @@
 import React from 'react';
 import {AbsoluteFill, Sequence} from 'remotion';
 import {z} from 'zod';
+import {Acabamento} from '../components/Acabamento';
 import {getBrand} from '../brands';
 import {useBrandFonts, familia} from '../components/BrandFonts';
 import {Tremor} from '../animations/tremor';
@@ -104,14 +105,16 @@ export const Narrativa2D: React.FC<Narrativa2DProps> = (props) => {
   });
 
   return (
-    <AbsoluteFill style={{background: papel}}>
-      {props.trilha && <Trilha src={props.trilha} volume={0.7} fadeIn={20} fadeOut={45} />}
-      {cenas}
-      <Sequence from={t - Math.round(1.6 * fps)}>
-        <AbsoluteFill style={{justifyContent: 'flex-start', alignItems: 'center', paddingTop: h * 0.08}}>
-          <div style={{fontFamily: marcador, fontSize: 40 * u, color: azul}}>{props.assinatura}</div>
-        </AbsoluteFill>
-      </Sequence>
-    </AbsoluteFill>
+    <Acabamento brand={brand}>
+      <AbsoluteFill style={{background: papel}}>
+        {props.trilha && <Trilha src={props.trilha} volume={0.7} fadeIn={20} fadeOut={45} />}
+        {cenas}
+        <Sequence from={t - Math.round(1.6 * fps)}>
+          <AbsoluteFill style={{justifyContent: 'flex-start', alignItems: 'center', paddingTop: h * 0.08}}>
+            <div style={{fontFamily: marcador, fontSize: 40 * u, color: azul}}>{props.assinatura}</div>
+          </AbsoluteFill>
+        </Sequence>
+      </AbsoluteFill>
+    </Acabamento>
   );
 };

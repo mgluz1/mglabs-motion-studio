@@ -1,5 +1,6 @@
 import React from 'react';
 import {useCurrentFrame, interpolate, AbsoluteFill} from 'remotion';
+import {Borrado} from './borrao';
 
 type Tipo = 'cortina' | 'empurrar' | 'fade' | 'corte';
 
@@ -36,8 +37,8 @@ const suave = (t: number) => t * t * (3 - 2 * t);
  * Use dentro de uma <Sequence>: o frame é local. `fim` = duração da cena.
  */
 export const Transicao: React.FC<{
-  entrada?: TipoTransicao; saida?: TipoTransicao; fim: number; dur?: number; cor?: string; children: React.ReactNode;
-}> = ({entrada = 'corte', saida = 'corte', fim, dur = 14, cor = '#000', children}) => {
+  entrada?: TipoTransicao; saida?: TipoTransicao; fim: number; dur?: number; cor?: string; borrao?: number; children: React.ReactNode;
+}> = ({entrada = 'corte', saida = 'corte', fim, dur = 14, cor = '#000', borrao = 10, children}) => {
   const frame = useCurrentFrame();
   const pe = suave(janela(frame, 0, dur)); // 0→1 entrando
   const ps = suave(janela(frame, fim - dur, fim)); // 0→1 saindo
@@ -52,7 +53,7 @@ export const Transicao: React.FC<{
     if (p <= 0 || tipo === 'corte') return;
     if (tipo === 'iris') clip = `circle(${(1 - p) * 75}% at 50% 50%)`;
     if (tipo === 'zoom') { transforms.push(`scale(${1 + p * (sentido > 0 ? -0.35 : 1.6)})`); estilo.opacity = 1 - p; filtros.push(`blur(${p * 18}px)`); }
-    if (tipo === 'chicote') { transforms.push(`translateX(${p * 110 * sentido}%)`); filtros.push(`blur(${p * 28}px)`); }
+    if (tipo === 'chicote') { transforms.push(`translateX(${p * 110 * sentido}%)`); filtros.push(`blur(${p * (borrao > 1 ? 10 : 28)}px)`); }
     if (tipo === 'diagonal') clip = sentido > 0 ? `polygon(${p * 140 - 40}% 0, 100% 0, 100% 100%, ${p * 140 - 80}% 100%)` : `polygon(0 0, ${(1 - p) * 140}% 0, ${(1 - p) * 140 - 40}% 100%, 0 100%)`;
     if (tipo === 'desfoque') { filtros.push(`blur(${p * 30}px)`); estilo.opacity = 1 - p; }
     if (tipo === 'luz') {
@@ -67,9 +68,15 @@ export const Transicao: React.FC<{
   if (transforms.length) estilo.transform = transforms.join(' ');
   if (filtros.length) estilo.filter = filtros.join(' ');
   if (clip) estilo.clipPath = clip;
+  // Motion blur real nas transições que movem a imagem (chicote, zoom, diagonal); íris, luz e desfoque não precisam.
+  const moveis = ['chicote', 'zoom', 'diagonal'];
+  const janelas: [number, number][] = [];
+  if (moveis.includes(entrada)) janelas.push([0, dur]);
+  if (moveis.includes(saida)) janelas.push([fim - dur, fim]);
+  const conteudo = <AbsoluteFill style={estilo}>{children}</AbsoluteFill>;
   return (
     <AbsoluteFill>
-      <AbsoluteFill style={estilo}>{children}</AbsoluteFill>
+      {borrao > 1 && janelas.length ? <Borrado janelas={janelas} amostras={borrao} obturador={180}>{conteudo}</Borrado> : conteudo}
       {cortina}
     </AbsoluteFill>
   );

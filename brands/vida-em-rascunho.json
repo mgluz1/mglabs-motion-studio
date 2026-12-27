@@ -70,5 +70,15 @@
     "Só contorno preto tremido; azul #1557e6 é a única cor de destaque.",
     "Câmera parada, corte seco, sem easing nem interpolação suave.",
     "Parado, parado, explosão: planos de 1,5 a 4 s, um golpe de 1 s, pose congelada."
-  ]
+  ],
+  "acabamento": {
+    "contraste": 1,
+    "saturacao": 1,
+    "brilho": 1,
+    "temperatura": 0,
+    "vinheta": 0.12,
+    "grao": 0.06,
+    "luz": null,
+    "aberracao": 0
+  }
 }
