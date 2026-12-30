@@ -92,12 +92,12 @@ export const ProdutoCinematico: React.FC<ProdutoCinematicoProps> = (props) => {
 
       {/* 3. Nome do produto */}
       <Sequence from={C.nome} durationInFrames={C.linhas - C.nome + 10}>
-        <ProductStage fundo={fundoPalco} luz={ouro} horizonte={vertical ? 0.6 : 0.68}>
+        <ProductStage fundo={fundoPalco} luz={ouro} horizonte={horizontal ? 0.68 : 0.6}>
           <AbsoluteFill style={ladoProduto}>
-            <Cena3D w={w} h={h} corLiquido={props.corLiquido} corTampa={props.corTampa} giro={[Math.PI * 1.2, Math.PI * 1.55]} dolly={[9.2, 9.8]} y={vertical ? 0.55 : -0.3} dur={130} />
+            <Cena3D w={w} h={h} corLiquido={props.corLiquido} corTampa={props.corTampa} giro={[Math.PI * 1.2, Math.PI * 1.55]} dolly={[9.2, 9.8]} y={horizontal ? -0.3 : 0.55} dur={130} />
           </AbsoluteFill>
         </ProductStage>
-        <AbsoluteFill style={{justifyContent: vertical ? 'flex-end' : 'center', alignItems: horizontal ? 'flex-end' : 'center', padding: vertical ? `0 0 ${h * 0.16}px` : `0 ${w * 0.1}px`}}>
+        <AbsoluteFill style={{justifyContent: horizontal ? 'center' : 'flex-end', alignItems: horizontal ? 'flex-end' : 'center', padding: horizontal ? `0 ${w * 0.1}px` : `0 0 ${h * (vertical ? 0.16 : 0.07)}px`}}>
           <div style={{fontFamily: titulo, fontStyle: 'italic', fontSize: (vertical ? 150 : 130) * u, color: brand.cores.texto, letterSpacing: '-0.01em', lineHeight: 1}}>
             <SplitChars texto={props.nome} start={8} porLetra={2.2} />
           </div>

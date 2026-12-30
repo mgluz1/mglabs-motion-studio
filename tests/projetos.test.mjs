@@ -3,7 +3,7 @@ import assert from 'node:assert/strict';
 import {readdirSync, readFileSync, existsSync} from 'node:fs';
 
 const templates = {SiteShowcase: ['marca', 'rotulo', 'titulo', 'url', 'capturaDesktop', 'capturaMobile', 'alturaDesktop', 'alturaMobile', 'destaques', 'chamada'], KineticTeaser: ['marca', 'rotulo', 'frases', 'fecho']};
-const formatos = ['vertical', 'quadrado', 'horizontal'];
+const formatos = ['vertical', 'retrato', 'quadrado', 'horizontal'];
 
 for (const p of readdirSync('projects')) {
   const job = `projects/${p}/job.json`;

@@ -1,4 +1,5 @@
 import React from 'react';
+import {classificar} from '../engines/remotion/formats';
 import {AbsoluteFill, Sequence, useVideoConfig, useCurrentFrame, interpolate, Img, staticFile} from 'remotion';
 import {z} from 'zod';
 import {getBrand} from '../brands';
@@ -36,8 +37,8 @@ export const SiteShowcase: React.FC<SiteShowcaseProps> = (props) => {
   const brand = getBrand(props.marca);
   useBrandFonts(brand);
   const {width, height} = useVideoConfig();
-  const vertical = height > width * 1.2;
-  const quadrado = !vertical && Math.abs(width - height) < 10;
+  const vertical = classificar(width, height) === 'vertical';
+  const quadrado = classificar(width, height) === 'quadrado';
   const base = Math.min(width, height);
 
   return (

@@ -1,4 +1,5 @@
 import React from 'react';
+import {classificar} from '../engines/remotion/formats';
 import {AbsoluteFill, Sequence, useVideoConfig, useCurrentFrame, interpolate} from 'remotion';
 import {z} from 'zod';
 import {getBrand} from '../brands';
@@ -26,7 +27,7 @@ export const KineticTeaser: React.FC<KineticTeaserProps> = (p) => {
   useBrandFonts(brand);
   const {width, height} = useVideoConfig();
   const base = Math.min(width, height);
-  const vertical = height > width * 1.2;
+  const vertical = classificar(width, height) === 'vertical';
   return (
     <AbsoluteFill>
       {p.frases.map((f, i) => (
