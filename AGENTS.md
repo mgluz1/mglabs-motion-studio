@@ -4,6 +4,7 @@ Vale para Claude Code, Codex, Antigravity e qualquer agente que leia `AGENTS.md`
 
 ## Sempre
 
+- Siga `docs/diretrizes.md`: finalidade, padrão de qualidade, papéis, publicidade e formatos do estúdio.
 - Para qualquer pedido de vídeo, leia e siga `skills/mglabs-motion-studio/SKILL.md` (cópias em `.claude/skills` e `.agents/skills`; edite só a de `skills/` e rode `node scripts/sync-skills.mjs`).
 - Comece pelo seletor: `node scripts/selecionar.mjs --texto "<pedido>"` ou com `projects/<p>/briefing.json`. Ele devolve motor, template, componentes, referências do catálogo e avisos. A tabela equivalente está em `docs/matriz-de-decisao.md`. Um motor por vídeo.
 - Antes de inventar uma peça, procure em `docs/biblioteca.md` e nas receitas de `catalog/planos.json`.
@@ -21,7 +22,7 @@ node scripts/produzir.mjs projects/<p> [projects/<q>] [--ate storyboard] [--sem-
 node scripts/storyboard.mjs <Template-formato> <props.json>
 node scripts/som.mjs --estilo pulso --bpm 120 --seg 18 --sfx "whoosh@2.7,impacto@11" --saida assets/audio/gerado/<p>.wav
 node capture/capture.mjs <url> <slug>
-node scripts/render.mjs <Template> <props.json> --formatos vertical,quadrado,horizontal
+node scripts/render.mjs <Template> <props.json> --formatos vertical,retrato,quadrado,horizontal
 node scripts/batch.mjs projects/<projeto>/job.json
 node scripts/export.mjs <video.mp4> webm,gif,poster
 node scripts/qa.mjs <video.mp4>

@@ -7,6 +7,8 @@ description: Produz vídeos profissionais por código no MGLabs Motion Studio (R
 
 Fábrica audiovisual por código. Repositório público `mglabs-motion-studio`. Fala e textos em português do Brasil.
 
+Padrão de qualidade, papéis e publicidade: `docs/diretrizes.md`. Leia antes de dirigir uma peça.
+
 ## Fluxo
 
 Briefing → pesquisa → direção criativa → roteiro → storyboard → seleção de ferramentas → implementação → prévia → render → revisão → exportação.
@@ -35,7 +37,7 @@ Briefing → pesquisa → direção criativa → roteiro → storyboard → sele
 | `KineticTeaser` | Frases e teaser | `frases`, `fecho` |
 | `LogoReveal` | Vinheta de logo | `texto` ou `imagem`, `assinatura` |
 
-Composições: `<Template>-vertical`, `-quadrado`, `-horizontal`. Peças soltas em `docs/biblioteca.md`.
+Composições: `<Template>-vertical` (9:16), `-retrato` (4:5), `-quadrado` (1:1), `-horizontal` (16:9). Peças soltas em `docs/biblioteca.md`.
 
 ## Qualidade
 

@@ -2,7 +2,7 @@
 
 # MGLabs Motion Studio
 
-Estúdio audiovisual por código da MGLabs. Uma URL, um repositório, prints, imagens de produto, um roteiro, uma ideia ou um vídeo de referência viram vídeo pronto para publicar, em vertical, quadrado e horizontal, com a identidade de cada projeto: promos de app, site e SaaS, comerciais de produto em 3D, demos, motion graphics, tipografia cinética, Reels, Shorts, anúncios, histórias animadas e vinhetas de logo.
+Estúdio audiovisual por código da MGLabs. Uma URL, um repositório, prints, imagens de produto, um roteiro, uma ideia ou um vídeo de referência viram vídeo pronto para publicar, em 9:16, 4:5, 1:1 e 16:9, com a identidade de cada projeto: promos de app, site e SaaS, comerciais de produto em 3D, demos, motion graphics, tipografia cinética, Reels, Shorts, anúncios, histórias animadas e vinhetas de logo.
 
 Atende MGLabs, Salvaeh, Adv Controller, Vida em Rascunho, Além do Olympus e sites e apps de clientes.
 
@@ -52,6 +52,7 @@ Texto e imagens em `projects/readme/banner.props.json`.
 - [Inventário](docs/inventario.md) · [Auditoria das ferramentas](docs/auditoria.md)
 - [Catálogo dos 37 repositórios](docs/catalogo.md) · [Biblioteca](docs/biblioteca.md)
 - [Arquitetura](docs/arquitetura.md) · [Matriz de decisão](docs/matriz-de-decisao.md) · [Fases](docs/roadmap.md)
+- [Diretrizes do estúdio](docs/diretrizes.md)
 - Agentes: [AGENTS.md](AGENTS.md), [CLAUDE.md](CLAUDE.md), [skill](skills/mglabs-motion-studio/SKILL.md)
 
 ## Licenças

@@ -55,7 +55,7 @@ Tudo aqui é código nosso, determinístico (depende só de `useCurrentFrame()`)
 | `LogoReveal` | 3,2 s | Vinheta de abertura ou fecho | `projects/exemplo-logo` |
 | `Banner` (still) | imagem | Banner de README e capas | `projects/readme` |
 
-Cada template existe em `-vertical`, `-quadrado` e `-horizontal`.
+Cada template existe em `-vertical` (9:16), `-retrato` (4:5), `-quadrado` (1:1) e `-horizontal` (16:9).
 
 ## Som (`scripts/som.mjs`, `scripts/lib/sintese.mjs`)
 

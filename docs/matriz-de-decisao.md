@@ -31,6 +31,7 @@ O seletor (`node scripts/selecionar.mjs`) aplica esta tabela automaticamente a p
 | Formato | Tamanho | Uso |
 |---|---|---|
 | `vertical` | 1080×1920 | Stories, Reels, Shorts, TikTok |
+| `retrato` | 1080×1350 | Feed 4:5 no Instagram, Facebook e Meta Ads |
 | `quadrado` | 1080×1080 | Feed, anúncios |
 | `horizontal` | 1920×1080 | YouTube, LinkedIn, site, apresentação |
 
