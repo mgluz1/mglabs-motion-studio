@@ -81,13 +81,13 @@ export const Marca: React.FC<{brand: Brand; vetor: CenaProps['vetor']; tam: numb
 );
 
 /** Bolha com o mascote e os adesivos soltos dentro dela. Abre e fecha o anúncio. */
-export const BolhaDev: React.FC<CenaProps & {x: number; y: number; d: number; adesivos: number[]; entra?: number; /** Troca os três adesivos (dir. alto, esq. baixo, dir. baixo). */ pecas?: React.ReactNode[]}> = ({brand, vetor, x, y, d, adesivos, entra = -99, pecas, b}) => {
+export const BolhaDev: React.FC<CenaProps & {x: number; y: number; d: number; adesivos: number[]; entra?: number; /** Troca os três adesivos (dir. alto, esq. baixo, dir. baixo). */ pecas?: React.ReactNode[]; semBolha?: boolean}> = ({brand, vetor, x, y, d, adesivos, entra = -99, pecas, semBolha, b}) => {
   const {f, pulso} = useBatida(b);
   const k = d / 980;
   const flutua = (fase: number) => Math.sin((f / ANUNCIO_FPS) * 1.6 + fase) * 9 * k;
   return (
     <Lanca em={entra} de={{y: 700, escala: 0.6, rot: -8}} hz={1.9} amort={0.6} style={em(x, y + flutua(0))}>
-      <Bolha d={d} amassa={pulso * 0.012}>
+      <Bolha d={d} vazia={semBolha} amassa={pulso * 0.012}>
         <div style={{position: 'absolute', left: 200 * k, top: 190 * k + flutua(2) * 0.8}}>
           <Mascote vetor={vetor} tam={550 * k} cor={VERDE} aperto={pulso * 0.03} olhar={[Math.sin(f / 46) * 14, Math.cos(f / 60) * 8]} />
         </div>

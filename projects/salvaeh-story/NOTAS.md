@@ -10,6 +10,7 @@ Anúncio de 36 s, 1080×1920, 60 qps, para story. Público geral. Cabe em um sto
 - **Gesto:** colar pelo toque em "Colar", como no celular.
 - **Área segura:** texto entre y 240 e y 1620. Fora disso só enfeite, porque os botões do aplicativo cobrem.
 - **Capas:** do acervo enviado pelo Miguel. Ficaram de fora escudos de futebol e capas de artistas, para não sugerir apoio de clube ou cantor.
+- **Mascote sem bolha:** na abertura e no fecho ele fica solto e maior, a pedido do Miguel (`semBolha`).
 - **Fecho:** "Em 2027" e "Me siga para não perder o lançamento.", igual ao do X.
 
 ## Exemplos ilustrativos

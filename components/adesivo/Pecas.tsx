@@ -45,14 +45,14 @@ export const AdesivoTexto: React.FC<{brand: Brand; texto: string; tam: number; f
 );
 
 /** A bolha da arte do Miguel: vidro verde-menta com contorno e brilhos. */
-export const Bolha: React.FC<{d: number; amassa?: number; children?: React.ReactNode}> = ({d, amassa = 0, children}) => (
+export const Bolha: React.FC<{d: number; amassa?: number; /** Só o conteúdo, sem o vidro. */ vazia?: boolean; children?: React.ReactNode}> = ({d, amassa = 0, vazia, children}) => (
   <div style={{position: 'relative', width: d, height: d, transform: `scale(${1 + amassa}, ${1 - amassa})`}}>
-    <svg width={d} height={d} viewBox="0 0 820 820" style={{position: 'absolute', inset: 0, overflow: 'visible'}}>
+    {!vazia && <svg width={d} height={d} viewBox="0 0 820 820" style={{position: 'absolute', inset: 0, overflow: 'visible'}}>
       <circle cx="410" cy="410" r="408" fill="#C5FBDA" stroke={TINTA} strokeWidth="5" />
       <g fill="none" stroke="#fff" strokeLinecap="round" strokeWidth="19">
         <path d="M74 274A364 364 0 0 1 289 68" /><path d="M774 472A370 370 0 0 1 741 562" /><path d="M514 766A371 371 0 0 1 368 785" />
       </g>
-    </svg>
+    </svg>}
     {children}
   </div>
 );

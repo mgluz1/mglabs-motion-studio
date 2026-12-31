@@ -16,7 +16,7 @@ import {AMARELO, ANUNCIO_FPS, BolhaDev, CREME, FLORESTA, JA, LILAS, MENTA, Marca
 const L = 1080;
 
 const tresCapas = ({p}: CenaProps, k: number) => [p.itens[2], p.itens[0], p.itens[4]].map((it, i) => (
-  <div key={i} style={{transform: `translate(${[58, -30, 20][i] * k}px, ${[-46, 34, 24][i] * k}px) rotate(${[11, -8, 9][i]}deg)`}}><AdesivoCapa item={it} largura={[196, 280, 190][i] * k} /></div>
+  <div key={i} style={{transform: `translate(${[22, -34, 60][i] * k}px, ${[-40, -10, -120][i] * k}px) rotate(${[11, -8, 9][i]}deg)`}}><AdesivoCapa item={it} largura={[196, 280, 190][i] * k} /></div>
 ));
 
 const Gancho: React.FC<CenaProps> = (c) => {
@@ -25,8 +25,8 @@ const Gancho: React.FC<CenaProps> = (c) => {
   return (
     <Cena dur={dur} entra="seco" sai="zoom" deriva={0.018} fundo={<Fundo cor={CREME} />}>
       <div style={em(66, 236)}><Marca brand={brand} vetor={vetor} tam={92} /></div>
-      <BolhaDev {...c} x={100} y={1062} d={860} adesivos={[b(1), b(1.5), b(2)]} pecas={tresCapas(c, 1)} />
-      <Tracos x={74} y={1096} abre={pulso} /><Faisca x={985} y={1050} em={-60} t={46} cor={TINTA} />
+      <BolhaDev {...c} semBolha x={-6} y={945} d={1127} adesivos={[b(1), b(1.5), b(2)]} pecas={tresCapas(c, 1.12)} />
+      <Tracos x={74} y={1120} abre={pulso} /><Faisca x={965} y={1530} em={-60} t={46} cor={TINTA} />
       <div style={em(62, 366)}><TituloAdesivo brand={brand} texto={p.gancho.titulo} em={-90} linhas={[-90, -90, b(1)]} passo={b(0.4)} tam={156} cor={TINTA} enfase={FLORESTA} /></div>
       <Rabisco x={70} y={848} em={b(2.2)} largura={480} cor={VERDE} />
       <div style={em(66, 906)}><TituloAdesivo brand={brand} texto={p.gancho.apoio} em={b(3)} tam={56} peso={650} cor={TINTA} enfase={FLORESTA} passo={4} /></div>
@@ -229,8 +229,8 @@ const Fecho: React.FC<CenaProps> = (c) => {
   return (
     <Cena dur={dur} entra="zoom" sai="seco" deriva={0.012} fundo={<Fundo cor={CREME} />}>
       <div style={em(66, 236)}><Marca brand={brand} vetor={vetor} tam={92} /></div>
-      <BolhaDev {...c} x={130} y={1244} d={820} entra={-6} adesivos={[b(1), b(1.5), b(2)]} pecas={tresCapas(c, 0.9)} />
-      <Faisca x={960} y={1230} em={b(1)} t={46} cor={TINTA} /><Tracos x={96} y={1276} abre={pulso} />
+      <BolhaDev {...c} semBolha x={-6} y={1050} d={1127} entra={-6} adesivos={[b(1), b(1.5), b(2)]} pecas={tresCapas(c, 1.12)} />
+      <Faisca x={965} y={1610} em={b(1)} t={46} cor={TINTA} /><Tracos x={90} y={1300} abre={pulso} />
       <div style={em(62, 358)}><TituloAdesivo brand={brand} texto={p.fecho.titulo} em={JA} linhas={[JA, b(1), b(1.5)]} tam={164} cor={TINTA} enfase={FLORESTA} /></div>
       <Estouro x={270} y={960} em={b(2.5) + 8} cores={[TINTA, '#FE6701', '#9351FB', '#FD298E']} r={360} n={14} />
       <Lanca em={b(2.5)} de={{y: 260, escala: 0.6}} hz={2.4} amort={0.52} style={em(66, 890)}>
