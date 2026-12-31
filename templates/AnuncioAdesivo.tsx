@@ -30,7 +30,7 @@ export const anuncioAdesivoSchema = z.object({
   tipos: z.object({titulo: z.string(), filtros: z.array(z.string()).length(4)}),
   perguntar: z.object({titulo: z.string(), pergunta: z.string(), resposta: z.string(), motivo: z.string()}),
   desfile: z.array(z.object({texto: z.string(), cor: z.string()})).length(4),
-  fecho: z.object({titulo: z.string(), cta: z.string(), url: z.string().nullable()}),
+  fecho: z.object({titulo: z.string(), cta: z.string(), apoio: z.string().nullable()}),
   /** O primeiro item é o link colado na demonstração e o que a busca encontra depois. */
   itens: z.array(itemSchema).min(6),
 });
@@ -351,10 +351,10 @@ const CenaFecho: React.FC<CenaProps> = (c) => {
       <Tracos x={990} y={110} abre={pulso} /><Tracos x={1730} y={856} giro={180} abre={pulso} />
       <Faisca x={1826} y={130} em={b(1)} t={44} cor={TINTA} /><Faisca x={1010} y={950} em={b(1.5)} t={44} cor={TINTA} fase={2} />
       <div style={em(58, 290)}><TituloAdesivo brand={brand} texto={p.fecho.titulo} em={JA} linhas={[JA, b(1), b(1.5)]} tam={150} cor={TINTA} enfase={FLORESTA} /></div>
-      <Lanca em={b(2.5)} de={{y: 260, escala: 0.6}} hz={2.4} amort={0.52} style={{...em(62, p.fecho.url ? 784 : 812), display: 'flex', alignItems: 'center', gap: 30}}>
-        <span style={{background: VERDE, color: TINTA, border: `5px solid ${TINTA}`, borderRadius: 99, padding: p.fecho.url ? '32px 48px' : '36px 58px', fontFamily: fonte, fontWeight: 800, fontSize: p.fecho.url ? 58 : 76, lineHeight: 1, letterSpacing: '-0.04em', whiteSpace: 'nowrap', transform: `scale(${1 + (f > b(3) ? pulso * 0.025 : 0)})`}}>{p.fecho.cta}</span>
+      <Lanca em={b(2.5)} de={{y: 260, escala: 0.6}} hz={2.4} amort={0.52} style={{...em(62, p.fecho.apoio ? 784 : 812), display: 'flex', alignItems: 'center', gap: 30}}>
+        <span style={{background: VERDE, color: TINTA, border: `5px solid ${TINTA}`, borderRadius: 99, padding: p.fecho.apoio ? '32px 48px' : '36px 58px', fontFamily: fonte, fontWeight: 800, fontSize: p.fecho.apoio ? 58 : 76, lineHeight: 1, letterSpacing: '-0.04em', whiteSpace: 'nowrap', transform: `scale(${1 + (f > b(3) ? pulso * 0.025 : 0)})`}}>{p.fecho.cta}</span>
       </Lanca>
-      {p.fecho.url && <div style={em(68, 940)}><TituloAdesivo brand={brand} texto={p.fecho.url} em={b(3)} tam={54} peso={750} cor={TINTA} enfase={FLORESTA} /></div>}
+      {p.fecho.apoio && <div style={em(68, 940)}><TituloAdesivo brand={brand} texto={p.fecho.apoio} em={b(3)} tam={p.fecho.apoio.length > 24 ? 47 : 54} peso={750} passo={4} cor={TINTA} enfase={FLORESTA} /></div>}
       <Estouro x={270} y={846} em={b(2.5) + 8} cores={[TINTA, '#FE6701', '#9351FB', '#FD298E']} r={330} n={14} />
     </Cena>
   );
