@@ -1,0 +1,48 @@
+{
+  "bpm": 145.97,
+  "fps": 60,
+  "cookies": [{"name": "salvaeh-cookies", "value": "necessarios"}],
+  "estilo": "[data-reveal] > * { overflow-clip-margin: 0.18em; }",
+  "tomadas": {
+    "desktop": {
+      "largura": 1440, "altura": 800, "escala": 2, "batidas": 132,
+      "cursor": [1180, 860],
+      "acoes": [
+        {"em": 3.5, "ate": 6, "vai": "#top button:text-is('Receita')"},
+        {"em": 6.25, "clica": true},
+        {"em": 7.25, "ate": 8.75, "vai": "#top button:text-is('Guardar')"},
+        {"em": 9, "clica": true},
+        {"em": 12, "ate": 14, "vai": [700, 640]},
+        {"em": 12.5, "ate": 25, "rola": 970, "curva": "linear"},
+        {"em": 26.5, "ate": 30, "rola": 1700},
+        {"em": 32.5, "ate": 35.5, "rola": 2440},
+        {"em": 35, "ate": 37.5, "vai": "#landing-aba-compras"},
+        {"em": 38, "clica": true},
+        {"em": 41, "ate": 43, "vai": [700, 560]},
+        {"em": 41.5, "ate": 44.5, "rola": 3486},
+        {"em": 46, "ate": 57.5, "rola": 4960, "curva": "linear"},
+        {"em": 58.5, "ate": 62, "rola": 5925},
+        {"em": 71, "ate": 74, "rola": 6745},
+        {"em": 77, "ate": 80, "rola": 7520},
+        {"em": 83, "ate": 86, "rola": 8415},
+        {"em": 85.5, "ate": 87.5, "vai": "#fixaeh button:has-text('Confirmar reserva')"},
+        {"em": 88, "clica": true},
+        {"em": 89.5, "ate": 91.5, "vai": "#fixaeh button:has-text('Tela bloqueada')"},
+        {"em": 92, "clica": true},
+        {"em": 95.5, "ate": 98, "vai": [560, 470]},
+        {"em": 96, "ate": 99, "rola": 9812},
+        {"em": 108, "ate": 111, "rola": 11030},
+        {"em": 110, "ate": 112, "vai": "#planos button:has-text('Anual')"},
+        {"em": 112.5, "clica": true},
+        {"em": 116, "ate": 121.5, "rola": 12935},
+        {"em": 119, "ate": 122.5, "vai": "#comecar button"},
+        {"em": 123, "clica": true},
+        {"em": 125, "clica": true},
+        {"em": 127, "clica": true}
+      ]
+    },
+    "celular-a": {"largura": 390, "altura": 844, "escala": 2, "celular": true, "batidas": 13, "inicio": 0, "acoes": [{"em": 2, "ate": 6, "rola": 640}, {"em": 7, "ate": 11.5, "rola": 1431}]},
+    "celular-b": {"largura": 390, "altura": 844, "escala": 2, "celular": true, "batidas": 13, "inicio": 2125, "acoes": [{"em": 1, "ate": 5, "rola": 3000}, {"em": 6, "ate": 11, "rola": 3925}]},
+    "celular-c": {"largura": 390, "altura": 844, "escala": 2, "celular": true, "batidas": 13, "inicio": 6500, "acoes": [{"em": 1.5, "ate": 5.5, "rola": 7282}, {"em": 6.5, "ate": 11, "rola": 8000}]}
+  }
+}

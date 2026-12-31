@@ -21,6 +21,8 @@ import {LogoRevealTemplate, logoRevealSchema, LOGO_REVEAL_FRAMES} from '../../te
 import exemploLogo from '../../projects/exemplo-logo/props.json';
 import {AnuncioAdesivo, anuncioAdesivoSchema, anuncioFrames, ANUNCIO_FPS} from '../../templates/AnuncioAdesivo';
 import {StoryAdesivo} from '../../templates/StoryAdesivo';
+import {TourSite, tourSiteSchema, tourFrames, TOUR_FPS} from '../../templates/TourSite';
+import salvaehTour from '../../projects/salvaeh-tour/props.json';
 import salvaehStory from '../../projects/salvaeh-story/props.json';
 import salvaehX from '../../projects/salvaeh-x/props.json';
 
@@ -36,6 +38,10 @@ export const Root: React.FC = () => (
     <Composition id="StoryAdesivo-vertical" component={StoryAdesivo} schema={anuncioAdesivoSchema} defaultProps={salvaehStory as never}
       calculateMetadata={({props}) => ({durationInFrames: anuncioFrames(props.bpm, props.cenas)})}
       durationInFrames={anuncioFrames(120)} fps={ANUNCIO_FPS} width={1080} height={1920} />
+    {/* Tour de site com tomadas gravadas por capture/tour.mjs. */}
+    <Composition id="TourSite-horizontal" component={TourSite} schema={tourSiteSchema} defaultProps={salvaehTour as never}
+      calculateMetadata={({props}) => ({durationInFrames: tourFrames(props)})}
+      durationInFrames={tourFrames({bpm: 120, batidas: 120})} fps={TOUR_FPS} width={1920} height={1080} />
     {Object.entries(FORMATOS).map(([nome, f]) => (
       <React.Fragment key={nome}>
         <Composition

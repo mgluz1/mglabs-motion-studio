@@ -15,7 +15,7 @@ Briefing → pesquisa → direção criativa → roteiro → storyboard → sele
 
 1. **Briefing** em `projects/<p>/briefing.json`: objetivo, público, onde publica (define o formato), duração, chamada, marca, entradas (URL, repositório, prints, imagens, roteiro, ideia, vídeo de referência). Pergunte só o que faltar. Modelo: `projects/case-hm2/briefing.json`.
 2. **Seleção:** `node scripts/selecionar.mjs projects/<p>/briefing.json` devolve motor, template, componentes, referências do catálogo dos 37 repositórios e avisos (licença, custo, 3D). Detalhe em `docs/matriz-de-decisao.md`.
-3. **Pesquisa e captura:** `node capture/capture.mjs <url> <slug>`. Sem acesso à URL, sirva o repositório localmente. Nunca altere o código de produção. Material de repositório privado: `scripts/privados.mjs` (vai para `assets/private/`, fora do git).
+3. **Pesquisa e captura:** `node capture/capture.mjs <url> <slug>`. Sem acesso à URL, sirva o repositório localmente. Nunca altere o código de produção. Para gravar animações e rolagem, use `node capture/tour.mjs <url> <roteiro.json>` (relógio controlado, 60 qps sem engasgo; modelo em `projects/salvaeh-tour/roteiro.json`). Confira antes com `--quadros <batidas>`. Material de repositório privado: `scripts/privados.mjs` (vai para `assets/private/`, fora do git).
 4. **Direção criativa:** marca em `brands/<marca>.json` (crie a partir da fonte real se não existir). Escolha planos em `catalog/planos.json`.
 5. **Roteiro:** os textos vão em `projects/<p>/props.json`. Todo texto vem do site, do cliente ou do Miguel; o que faltar vira `[CONFIRMAR]`. Texto não publicado de cliente ou do canal fica em `projects/privado/`.
 6. **Storyboard:** `node scripts/storyboard.mjs <Template-formato> <props>` gera a folha de stills. Mostre ao Miguel antes do render final (portão de aprovação).
@@ -35,6 +35,7 @@ Briefing → pesquisa → direção criativa → roteiro → storyboard → sele
 | `SaasDemo` | Demo de SaaS: clique, foco, zoom, notificação | `produto`, `desafio`, `passos` (captura, clique e foco em fração 0..1), `aviso` |
 | `ProdutoCinematico` | Comercial de produto físico em 3D | `nome`, `linhas`, `assinatura`, `aviso`, `corLiquido`, `corTampa` |
 | `Narrativa2D` | História em rabisco, planos parados | `planos` (plano, seg, texto, fala, poses) |
+| `TourSite` | Tour de site real com rolagem, cliques e câmera (só 16:9) | `endereco`, `tomadas`, `camera`, `fundos`; antes, grave com `capture/tour.mjs` e um `roteiro.json` |
 | `SiteShowcase` | Site simples em 16 s | `titulo`, `capturaDesktop`, `capturaMobile`, `destaques`, `chamada` |
 | `KineticTeaser` | Frases e teaser | `frases`, `fecho` |
 | `LogoReveal` | Vinheta de logo | `texto` ou `imagem`, `assinatura` |

@@ -1,0 +1,12 @@
+{
+  "projeto": "salvaeh-tour",
+  "objetivo": "Tour profissional pelo site do salvaeh, mostrando rolagem, cliques e animações reais",
+  "tipo": "tour-site",
+  "marca": "salvaeh",
+  "entradas": {"url": "https://salvaeh.vercel.app/", "repo": "repositório privado do salvaeh, servido localmente"},
+  "formatos": ["horizontal"],
+  "props": "props.json",
+  "trilha": null,
+  "exportar": ["social", "poster"],
+  "aprovado": {"roteiro": false, "storyboard": false}
+}
