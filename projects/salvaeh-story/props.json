@@ -1,0 +1,418 @@
+{
+  "marca": "salvaeh",
+  "bpm": 145.97,
+  "trilha": "audio/gerado/salvaeh-x.wav",
+  "gancho": {
+    "titulo": "Quanta coisa\nvocê já\n*salvou?*",
+    "apoio": "No print, no favorito,\nna conversa com você mesmo."
+  },
+  "dor": {
+    "titulo": "Aquela receita,\naquele filme,\n*aquela série…*",
+    "post": ""
+  },
+  "perda": {
+    "titulo": "E na hora\nde usar,\n*cadê?*",
+    "busca": "aquele pudim na air fryer",
+    "vazio": "nada encontrado"
+  },
+  "virada": {
+    "frase": "O app que guarda\ne acha pra você."
+  },
+  "colar": {
+    "titulo": "Cole. *Pronto.*",
+    "link": "receiteria.com.br/receita/pudim-na-airfryer",
+    "confirma": "Guardado em Receitas",
+    "apoio": "Título, capa e tipo\nvêm sozinhos."
+  },
+  "tipos": {
+    "titulo": "Separado por tipo,\n*sozinho.*",
+    "filtros": [
+      "Tudo",
+      "Receitas",
+      "Filmes",
+      "Livros"
+    ]
+  },
+  "perguntar": {
+    "titulo": "Pergunte.\n*O Salve AI acha.*",
+    "pergunta": "Como era aquele pudim que eu salvei?",
+    "resposta": "Achei *1 receita* nos seus salvos.",
+    "motivo": "Salvo de receiteria.com.br"
+  },
+  "desfile": [
+    {
+      "texto": "Receitas.",
+      "cor": "#EE5A00",
+      "tipo": "Receitas"
+    },
+    {
+      "texto": "Séries.",
+      "cor": "#9351FB",
+      "tipo": "Séries"
+    },
+    {
+      "texto": "Livros.",
+      "cor": "#1985FD",
+      "tipo": "Livros"
+    },
+    {
+      "texto": "Compras.",
+      "cor": "#F01C80",
+      "tipo": "Produtos"
+    }
+  ],
+  "fecho": {
+    "titulo": "Salvou?\nAgora você\n*acha.*",
+    "cta": "Em 2027",
+    "apoio": "Me siga para não perder\no lançamento."
+  },
+  "itens": [
+    {
+      "titulo": "Pudim na air fryer",
+      "dominio": "receiteria.com.br",
+      "tipo": "Receitas",
+      "cor": "#FE6701",
+      "capa": "texto",
+      "fundo": "#C5FBDA",
+      "imagem": "private/salvaeh/acervo/pudim-na-air-fryer.jpg",
+      "aspecto": 1.332
+    },
+    {
+      "titulo": "Toy Story",
+      "dominio": "boxofficemojo.com",
+      "tipo": "Filmes",
+      "cor": "#1A1A1A",
+      "capa": "texto",
+      "fundo": "#C5FBDA",
+      "imagem": "private/salvaeh/acervo/toy-story.jpg",
+      "aspecto": 0.67
+    },
+    {
+      "titulo": "Stranger Things",
+      "dominio": "netflix.com",
+      "tipo": "Séries",
+      "cor": "#9351FB",
+      "capa": "texto",
+      "fundo": "#C5FBDA",
+      "imagem": "private/salvaeh/acervo/stranger-things.jpg",
+      "aspecto": 0.675
+    },
+    {
+      "titulo": "Morango do amor",
+      "dominio": "receitas.globo.com",
+      "tipo": "Receitas",
+      "cor": "#FE6701",
+      "capa": "texto",
+      "fundo": "#C5FBDA",
+      "imagem": "private/salvaeh/acervo/morango-do-amor.jpg",
+      "aspecto": 1.779
+    },
+    {
+      "titulo": "O Pequeno Príncipe",
+      "dominio": "openlibrary.org",
+      "tipo": "Livros",
+      "cor": "#1985FD",
+      "capa": "texto",
+      "fundo": "#C5FBDA",
+      "imagem": "private/salvaeh/acervo/o-pequeno-principe.jpg",
+      "aspecto": 0.752
+    },
+    {
+      "titulo": "Air fryer Elgin",
+      "dominio": "elgin.com.br",
+      "tipo": "Produtos",
+      "cor": "#FE9D01",
+      "capa": "texto",
+      "fundo": "#C5FBDA",
+      "imagem": "private/salvaeh/acervo/air-fryer-elgin-quad-fry.jpg",
+      "aspecto": 1.0
+    },
+    {
+      "titulo": "Divertida Mente 2",
+      "dominio": "boxofficemojo.com",
+      "tipo": "Filmes",
+      "cor": "#1A1A1A",
+      "capa": "texto",
+      "fundo": "#C5FBDA",
+      "imagem": "private/salvaeh/acervo/inside-out-2.jpg",
+      "aspecto": 0.675
+    },
+    {
+      "titulo": "Torto Arado",
+      "dominio": "openlibrary.org",
+      "tipo": "Livros",
+      "cor": "#1985FD",
+      "capa": "texto",
+      "fundo": "#C5FBDA",
+      "imagem": "private/salvaeh/acervo/torto-arado.jpg",
+      "aspecto": 0.658
+    },
+    {
+      "titulo": "The Office",
+      "dominio": "tvmaze.com",
+      "tipo": "Séries",
+      "cor": "#9351FB",
+      "capa": "texto",
+      "fundo": "#C5FBDA",
+      "imagem": "private/salvaeh/acervo/the-office.jpg",
+      "aspecto": 0.75
+    },
+    {
+      "titulo": "Ovo de Páscoa caseiro",
+      "dominio": "receiteria.com.br",
+      "tipo": "Receitas",
+      "cor": "#FE6701",
+      "capa": "texto",
+      "fundo": "#C5FBDA",
+      "imagem": "private/salvaeh/acervo/ovo-de-pascoa-caseiro.jpg",
+      "aspecto": 1.5
+    },
+    {
+      "titulo": "Batata frita na air fryer",
+      "dominio": "receitas.globo.com",
+      "tipo": "Receitas",
+      "cor": "#FE6701",
+      "capa": "texto",
+      "fundo": "#C5FBDA",
+      "imagem": "private/salvaeh/acervo/batata-frita-na-air-fryer.jpg",
+      "aspecto": 1.779
+    },
+    {
+      "titulo": "O Rei Leão",
+      "dominio": "boxofficemojo.com",
+      "tipo": "Filmes",
+      "cor": "#1A1A1A",
+      "capa": "texto",
+      "fundo": "#C5FBDA",
+      "imagem": "private/salvaeh/acervo/the-lion-king.jpg",
+      "aspecto": 0.673
+    },
+    {
+      "titulo": "Jurassic Park",
+      "dominio": "boxofficemojo.com",
+      "tipo": "Filmes",
+      "cor": "#1A1A1A",
+      "capa": "texto",
+      "fundo": "#C5FBDA",
+      "imagem": "private/salvaeh/acervo/jurassic-park.jpg",
+      "aspecto": 0.667
+    },
+    {
+      "titulo": "O Alquimista",
+      "dominio": "openlibrary.org",
+      "tipo": "Livros",
+      "cor": "#1985FD",
+      "capa": "texto",
+      "fundo": "#C5FBDA",
+      "imagem": "private/salvaeh/acervo/o-alquimista.jpg",
+      "aspecto": 0.661
+    },
+    {
+      "titulo": "Dom Casmurro",
+      "dominio": "openlibrary.org",
+      "tipo": "Livros",
+      "cor": "#1985FD",
+      "capa": "texto",
+      "fundo": "#C5FBDA",
+      "imagem": "private/salvaeh/acervo/dom-casmurro.jpg",
+      "aspecto": 0.666
+    },
+    {
+      "titulo": "Arcane",
+      "dominio": "tvmaze.com",
+      "tipo": "Séries",
+      "cor": "#9351FB",
+      "capa": "texto",
+      "fundo": "#C5FBDA",
+      "imagem": "private/salvaeh/acervo/arcane.jpg",
+      "aspecto": 0.667
+    },
+    {
+      "titulo": "Wandinha",
+      "dominio": "netflix.com",
+      "tipo": "Séries",
+      "cor": "#9351FB",
+      "capa": "texto",
+      "fundo": "#C5FBDA",
+      "imagem": "private/salvaeh/acervo/wandinha.jpg",
+      "aspecto": 0.675
+    },
+    {
+      "titulo": "Poltrona POÄNG",
+      "dominio": "ikea.com",
+      "tipo": "Produtos",
+      "cor": "#FE9D01",
+      "capa": "texto",
+      "fundo": "#C5FBDA",
+      "imagem": "private/salvaeh/acervo/poang-poltrona-knisa-preta.jpg",
+      "aspecto": 1.0
+    },
+    {
+      "titulo": "Luminária TÄRNABY",
+      "dominio": "ikea.com",
+      "tipo": "Produtos",
+      "cor": "#FE9D01",
+      "capa": "texto",
+      "fundo": "#C5FBDA",
+      "imagem": "private/salvaeh/acervo/tarnaby-luminaria.jpg",
+      "aspecto": 1.0
+    }
+  ],
+  "cenas": {
+    "gancho": 8,
+    "dor": 8,
+    "perda": 8,
+    "virada": 8,
+    "colar": 12,
+    "tipos": 12,
+    "perguntar": 12,
+    "desfile": 8,
+    "fecho": 12
+  },
+  "marcas": {
+    "gancho": [
+      [
+        0,
+        0
+      ],
+      [
+        1,
+        1
+      ],
+      [
+        3,
+        4
+      ],
+      [
+        6,
+        8
+      ]
+    ],
+    "dor": [
+      [
+        0,
+        0
+      ],
+      [
+        1,
+        1
+      ],
+      [
+        2.5,
+        4
+      ],
+      [
+        5,
+        8
+      ]
+    ],
+    "perda": [
+      [
+        0,
+        0
+      ],
+      [
+        1,
+        1
+      ],
+      [
+        2,
+        3
+      ],
+      [
+        3,
+        4
+      ],
+      [
+        5,
+        8
+      ]
+    ],
+    "colar": [
+      [
+        0,
+        0
+      ],
+      [
+        1,
+        1
+      ],
+      [
+        2,
+        3
+      ],
+      [
+        3.5,
+        5
+      ],
+      [
+        4,
+        5.5
+      ],
+      [
+        4.5,
+        6
+      ],
+      [
+        6,
+        8
+      ],
+      [
+        10,
+        12
+      ]
+    ],
+    "tipos": [
+      [
+        0,
+        0
+      ],
+      [
+        1,
+        1
+      ],
+      [
+        3,
+        4
+      ],
+      [
+        4.75,
+        6
+      ],
+      [
+        6.5,
+        8
+      ],
+      [
+        9,
+        12
+      ]
+    ],
+    "perguntar": [
+      [
+        0,
+        0
+      ],
+      [
+        1,
+        1
+      ],
+      [
+        3,
+        4
+      ],
+      [
+        4,
+        6
+      ],
+      [
+        4.5,
+        6.5
+      ],
+      [
+        9,
+        12
+      ]
+    ]
+  }
+}

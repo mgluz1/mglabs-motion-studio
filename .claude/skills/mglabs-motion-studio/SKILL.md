@@ -30,6 +30,7 @@ Briefing → pesquisa → direção criativa → roteiro → storyboard → sele
 |---|---|---|
 | `AppLaunch` | Lançamento de app, na batida (36 batidas) | `gancho` (3), `titulo`, `subtitulo`, `tipos`, `itens` (capas), `recursos`, `fecho`, `cta`, `bpm`, `trilha` |
 | `AnuncioAdesivo` | Anúncio de app 16:9 a 60 qps (só `-horizontal`), com mascote vivo | `gancho`, `dor`, `perda`, `virada`, `colar`, `tipos`, `perguntar`, `desfile` (4), `fecho`, `itens` |
+| `StoryAdesivo` | O mesmo anúncio em 9:16 (só `-vertical`), para story e Reels | as mesmas; `itens[].imagem` e `aspecto` para capas reais, `cenas` e `marcas` para encaixar numa música |
 | `SitePremium` | Case de site com órbita 3D | `cliente`, `categoria`, `desafio`, `solucao`, `capturaPagina`, `alturaPagina`, `capturaCelular`, `destaques` |
 | `SaasDemo` | Demo de SaaS: clique, foco, zoom, notificação | `produto`, `desafio`, `passos` (captura, clique e foco em fração 0..1), `aviso` |
 | `ProdutoCinematico` | Comercial de produto físico em 3D | `nome`, `linhas`, `assinatura`, `aviso`, `corLiquido`, `corTampa` |

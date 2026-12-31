@@ -9,14 +9,14 @@ import {Fundo, Orbitas, Raios, Reticula} from '../components/adesivo/Fundo';
 import {Estouro, Faisca, Impacto, Rabisco, Toque} from '../components/adesivo/Enfeites';
 import {Mascote, useMascote} from '../components/adesivo/Mascote';
 import {TituloAdesivo} from '../components/adesivo/Titulo';
-import {AdesivoPasta, AdesivoTexto, AdesivoX, Bolha, CartaoItem, CapaDesenho, Etiqueta, Icone, LogoX, TINTA, type Item} from '../components/adesivo/Pecas';
+import {AdesivoPasta, AdesivoTexto, AdesivoX, Bolha, CartaoItem, CapaItem, Etiqueta, Icone, LogoX, TINTA, type Item} from '../components/adesivo/Pecas';
 
 /**
  * Anúncio 16:9 de app em linguagem de adesivo: cor chapada por cena, título lançado palavra por palavra,
  * interface do produto no centro e corte seco na batida. Uma ideia por cena.
  * Usa 60 qps: o movimento é rápido e a 30 qps ele estroba.
  */
-const itemSchema = z.object({titulo: z.string(), dominio: z.string(), tipo: z.string(), cor: z.string(), capa: z.enum(['diagrama', 'video', 'terminal', 'grade', 'ramos', 'texto']), fundo: z.string()});
+const itemSchema = z.object({titulo: z.string(), dominio: z.string(), tipo: z.string(), cor: z.string(), capa: z.enum(['diagrama', 'video', 'terminal', 'grade', 'ramos', 'texto']), fundo: z.string(), imagem: z.string().optional(), aspecto: z.number().optional()});
 
 export const anuncioAdesivoSchema = z.object({
   marca: z.string(),
@@ -33,12 +33,13 @@ export const anuncioAdesivoSchema = z.object({
   colar: z.object({titulo: z.string(), link: z.string(), confirma: z.string(), apoio: z.string()}),
   tipos: z.object({titulo: z.string(), filtros: z.array(z.string()).length(4)}),
   perguntar: z.object({titulo: z.string(), pergunta: z.string(), resposta: z.string(), motivo: z.string()}),
-  desfile: z.array(z.object({texto: z.string(), cor: z.string()})).length(4),
+  /** `tipo` mostra as capas daquele tipo (só no vertical). */
+  desfile: z.array(z.object({texto: z.string(), cor: z.string(), tipo: z.string().optional()})).length(4),
   fecho: z.object({titulo: z.string(), cta: z.string(), apoio: z.string().nullable()}),
   /** O primeiro item é o link colado na demonstração e o que a busca encontra depois. */
   itens: z.array(itemSchema).min(6),
 });
-type Props = z.infer<typeof anuncioAdesivoSchema>;
+export type Props = z.infer<typeof anuncioAdesivoSchema>;
 
 export const ANUNCIO_FPS = 60;
 /** Batidas de cada cena. A soma define a duração. */
@@ -47,32 +48,32 @@ type Cenas = typeof CENAS;
 export const anuncioFrames = (bpm: number, cenas: Partial<Cenas> = {}) => Math.round((Object.values({...CENAS, ...cenas}).reduce((a, b) => a + b, 0) * 60 * ANUNCIO_FPS) / bpm);
 
 /** O primeiro elemento da cena já está no ar quando o corte acontece: nenhum quadro fica vazio. */
-const JA = -7;
+export const JA = -7;
 
-const CREME = '#FEF3E0';
-const MENTA = '#C5FBDA';
-const VERDE = '#01C77C';
-const FLORESTA = '#016B29';
-const AMARELO = '#FED45E';
-const LILAS = '#DCB5FF';
+export const CREME = '#FEF3E0';
+export const MENTA = '#C5FBDA';
+export const VERDE = '#01C77C';
+export const FLORESTA = '#016B29';
+export const AMARELO = '#FED45E';
+export const LILAS = '#DCB5FF';
 
-type CenaProps = {p: Props; brand: Brand; vetor: ReturnType<typeof useMascote>; dur: number; b: (n: number) => number};
+export type CenaProps = {p: Props; brand: Brand; vetor: ReturnType<typeof useMascote>; dur: number; b: (n: number) => number};
 
-const em = (x: number, y: number, w?: number): React.CSSProperties => ({position: 'absolute', left: x, top: y, width: w});
+export const em = (x: number, y: number, w?: number): React.CSSProperties => ({position: 'absolute', left: x, top: y, width: w});
 
-const useBatida = (b: (n: number) => number) => {
+export const useBatida = (b: (n: number) => number) => {
   const f = useCurrentFrame();
   const q = b(1);
   return {f, pulso: Math.exp(-(f % q) / (q * 0.2)), s: (n: number) => (f - b(n)) / ANUNCIO_FPS};
 };
 
-const Tracos: React.FC<{x: number; y: number; giro?: number; abre?: number}> = ({x, y, giro = 0, abre = 0}) => (
+export const Tracos: React.FC<{x: number; y: number; giro?: number; abre?: number}> = ({x, y, giro = 0, abre = 0}) => (
   <svg style={{...em(x, y), overflow: 'visible'}} width={140} height={120}>
     <g transform={`rotate(${giro} 70 60) translate(${-abre * 10} ${-abre * 10})`} fill="none" stroke={TINTA} strokeWidth={6} strokeLinecap="round"><path d="M4 94A190 190 0 0 1 92 4" /><path d={`M40 ${104 - abre * 6}A170 170 0 0 1 136 18`} /></g>
   </svg>
 );
 
-const Marca: React.FC<{brand: Brand; vetor: CenaProps['vetor']; tam: number; cor?: string}> = ({brand, vetor, tam, cor = TINTA}) => (
+export const Marca: React.FC<{brand: Brand; vetor: CenaProps['vetor']; tam: number; cor?: string}> = ({brand, vetor, tam, cor = TINTA}) => (
   <div style={{display: 'flex', alignItems: 'center', gap: tam * 0.16}}>
     <Mascote vetor={vetor} tam={tam} cor={VERDE} />
     <span style={{fontFamily: familia(brand, 'corpo'), fontWeight: 800, fontSize: tam * 0.86, letterSpacing: '-0.05em', color: cor, lineHeight: 1}}>{brand.nome.toLowerCase()}</span>
@@ -80,7 +81,7 @@ const Marca: React.FC<{brand: Brand; vetor: CenaProps['vetor']; tam: number; cor
 );
 
 /** Bolha com o mascote e os adesivos soltos dentro dela. Abre e fecha o anúncio. */
-const BolhaDev: React.FC<CenaProps & {x: number; y: number; d: number; adesivos: number[]; entra?: number}> = ({brand, vetor, x, y, d, adesivos, entra = -99, b}) => {
+export const BolhaDev: React.FC<CenaProps & {x: number; y: number; d: number; adesivos: number[]; entra?: number; /** Troca os três adesivos (dir. alto, esq. baixo, dir. baixo). */ pecas?: React.ReactNode[]}> = ({brand, vetor, x, y, d, adesivos, entra = -99, pecas, b}) => {
   const {f, pulso} = useBatida(b);
   const k = d / 980;
   const flutua = (fase: number) => Math.sin((f / ANUNCIO_FPS) * 1.6 + fase) * 9 * k;
@@ -90,9 +91,9 @@ const BolhaDev: React.FC<CenaProps & {x: number; y: number; d: number; adesivos:
         <div style={{position: 'absolute', left: 200 * k, top: 190 * k + flutua(2) * 0.8}}>
           <Mascote vetor={vetor} tam={550 * k} cor={VERDE} aperto={pulso * 0.03} olhar={[Math.sin(f / 46) * 14, Math.cos(f / 60) * 8]} />
         </div>
-        <Lanca em={adesivos[0]} de={{x: 420, y: -320, rot: 80, escala: 0.4}} hz={2.4} amort={0.55} boia={7} style={{position: 'absolute', left: 668 * k, top: 130 * k}}><div style={{transform: 'rotate(20deg)'}}><AdesivoX tam={160 * k} /></div></Lanca>
-        <Lanca em={adesivos[1]} de={{x: -460, y: 260, rot: -70, escala: 0.4}} hz={2.4} amort={0.55} boia={7} fase={1.4} style={{position: 'absolute', left: 76 * k, top: 590 * k}}><div style={{transform: 'rotate(7deg)'}}><AdesivoPasta tam={208 * k} /></div></Lanca>
-        <Lanca em={adesivos[2]} de={{x: 420, y: 340, rot: 60, escala: 0.4}} hz={2.4} amort={0.55} boia={7} fase={2.6} style={{position: 'absolute', left: 590 * k, top: 690 * k}}><div style={{transform: 'rotate(-17deg)'}}><AdesivoTexto brand={brand} texto="SKILL.md" tam={52 * k} /></div></Lanca>
+        <Lanca em={adesivos[0]} de={{x: 420, y: -320, rot: 80, escala: 0.4}} hz={2.4} amort={0.55} boia={7} style={{position: 'absolute', left: 668 * k, top: 130 * k}}>{pecas?.[0] ?? <div style={{transform: 'rotate(20deg)'}}><AdesivoX tam={160 * k} /></div>}</Lanca>
+        <Lanca em={adesivos[1]} de={{x: -460, y: 260, rot: -70, escala: 0.4}} hz={2.4} amort={0.55} boia={7} fase={1.4} style={{position: 'absolute', left: 76 * k, top: 590 * k}}>{pecas?.[1] ?? <div style={{transform: 'rotate(7deg)'}}><AdesivoPasta tam={208 * k} /></div>}</Lanca>
+        <Lanca em={adesivos[2]} de={{x: 420, y: 340, rot: 60, escala: 0.4}} hz={2.4} amort={0.55} boia={7} fase={2.6} style={{position: 'absolute', left: 590 * k, top: 690 * k}}>{pecas?.[2] ?? <div style={{transform: 'rotate(-17deg)'}}><AdesivoTexto brand={brand} texto="SKILL.md" tam={52 * k} /></div>}</Lanca>
       </Bolha>
     </Lanca>
   );
@@ -235,7 +236,7 @@ const CenaColar: React.FC<CenaProps> = ({p, brand, vetor, dur, b}) => {
 };
 
 /** Tela da biblioteca no celular, recriada a partir da interface do app. */
-const TelaBiblioteca: React.FC<{brand: Brand; vetor: CenaProps['vetor']; itens: Item[]; filtros: string[]; ativo: number; desde: number}> = ({brand, vetor, itens, filtros, ativo, desde}) => {
+export const TelaBiblioteca: React.FC<{brand: Brand; vetor: CenaProps['vetor']; itens: Item[]; filtros: string[]; ativo: number; desde: number}> = ({brand, vetor, itens, filtros, ativo, desde}) => {
   const lista = ativo === 0 ? itens : itens.filter((i) => i.tipo === filtros[ativo]);
   const cor = itens.find((i) => i.tipo === filtros[ativo])?.cor ?? TINTA;
   return (
@@ -251,8 +252,10 @@ const TelaBiblioteca: React.FC<{brand: Brand; vetor: CenaProps['vetor']; itens: 
       <div style={{display: 'flex', gap: 7, padding: '16px 16px 0', fontSize: 14, fontWeight: 550}}>
         {filtros.map((t, i) => <span key={t} style={{borderRadius: 99, padding: '9px 14px', lineHeight: 1, background: i === ativo ? (i ? cor : '#1c1917') : 'rgba(0,0,0,.055)', color: i === ativo ? '#fff' : '#57534e'}}>{t}</span>)}
       </div>
-      <div style={{display: 'grid', gridTemplateColumns: '1fr 1fr', gap: 12, padding: 16}}>
-        {lista.map((it, i) => <Lanca key={`${ativo}-${it.titulo}`} em={desde + i * 3} de={{y: 70, escala: 0.8, rot: i % 2 ? 5 : -5}} hz={3} amort={0.68}><CartaoItem brand={brand} item={it} largura={173} contorno={false} /></Lanca>)}
+      <div style={{display: 'flex', gap: 12, padding: 16, alignItems: 'flex-start'}}>
+        {[0, 1].map((c) => <div key={c} style={{display: 'grid', gap: 12}}>
+          {lista.map((it, i) => (i % 2 === c ? <Lanca key={`${ativo}-${it.titulo}`} em={desde + i * 3} de={{y: 70, escala: 0.8, rot: i % 2 ? 5 : -5}} hz={3} amort={0.68}><CartaoItem brand={brand} item={it} largura={173} contorno={false} /></Lanca> : null))}
+        </div>)}
       </div>
     </div>
   );
@@ -316,7 +319,7 @@ const CenaPerguntar: React.FC<CenaProps> = ({p, brand, vetor, dur, b}) => {
       <Estouro x={1380} y={690} em={b(4.5) + 6} cores={[VERDE, '#fff', AMARELO]} r={600} n={18} espessura={12} dur={0.5} />
       <Lanca em={b(4.5)} de={{y: 420, escala: 0.6, rot: -9}} fica={{rot: -2.5}} hz={2.2} amort={0.54} boia={4} style={em(910, 560)}>
         <div style={{width: 940, background: '#fff', color: TINTA, borderRadius: 44, padding: 24, display: 'flex', alignItems: 'center', gap: 32, fontFamily: fonte, letterSpacing: '-0.03em', border: `4px solid ${VERDE}`}}>
-          <div style={{width: 300, height: 210, borderRadius: 26, overflow: 'hidden', flexShrink: 0}}><CapaDesenho tipo={item.capa} fundo={item.fundo} /></div>
+          <div style={{width: 300, height: 210, borderRadius: 26, overflow: 'hidden', flexShrink: 0}}><CapaItem item={item} /></div>
           <div style={{flex: 1, minWidth: 0}}>
             <div style={{fontSize: 56, fontWeight: 750}}>{item.titulo}</div>
             <div style={{fontSize: 34, color: '#57534e', lineHeight: 1.2, margin: '8px 0 16px'}}>{p.perguntar.motivo}</div>
@@ -365,7 +368,10 @@ const CenaFecho: React.FC<CenaProps> = (c) => {
   );
 };
 
-export const AnuncioAdesivo: React.FC<Props> = (p) => {
+type Cenario = Record<Exclude<keyof Cenas, 'desfile'>, React.FC<CenaProps>> & {desfile: React.FC<CenaProps & {i: number}>};
+
+/** Monta as nove cenas na batida. Cada formato traz o seu próprio cenário e o tamanho em que foi desenhado. */
+export const Montagem: React.FC<{p: Props; cenario: Cenario; largura: number; altura: number}> = ({p, cenario, largura, altura}) => {
   const {width} = useVideoConfig();
   const brand = getBrand(p.marca);
   useBrandFonts(brand);
@@ -373,7 +379,8 @@ export const AnuncioAdesivo: React.FC<Props> = (p) => {
   const b = (n: number) => Math.round((n * 60 * ANUNCIO_FPS) / p.bpm);
   const cenas: Cenas = {...CENAS, ...p.cenas};
   let t = 0;
-  const seq = (nome: keyof typeof CENAS, C: React.FC<CenaProps>) => {
+  const seq = (nome: Exclude<keyof Cenas, 'desfile'>) => {
+    const C = cenario[nome];
     const ini = t;
     t += cenas[nome];
     const m = p.marcas?.[nome];
@@ -381,19 +388,24 @@ export const AnuncioAdesivo: React.FC<Props> = (p) => {
     const dur = b(t) - b(ini);
     return <Sequence key={nome} name={nome} from={b(ini)} durationInFrames={dur}><C p={p} brand={brand} vetor={vetor} dur={dur} b={bc} /></Sequence>;
   };
+  const Desfile = cenario.desfile;
   const passo = cenas.desfile / 4;
   const desfile = (ini: number) => p.desfile.map((d, i) => (
-    <Sequence key={d.texto} name={d.texto} from={b(ini + i * passo)} durationInFrames={b(ini + (i + 1) * passo) - b(ini + i * passo)}><CenaDesfile p={p} brand={brand} vetor={vetor} dur={b(passo)} b={b} i={i} /></Sequence>
+    <Sequence key={d.texto} name={d.texto} from={b(ini + i * passo)} durationInFrames={b(ini + (i + 1) * passo) - b(ini + i * passo)}><Desfile p={p} brand={brand} vetor={vetor} dur={b(passo)} b={b} i={i} /></Sequence>
   ));
-  const antes = [seq('gancho', CenaGancho), seq('dor', CenaDor), seq('perda', CenaPerda), seq('virada', CenaVirada), seq('colar', CenaColar), seq('tipos', CenaTipos), seq('perguntar', CenaPerguntar)];
+  const antes = [seq('gancho'), seq('dor'), seq('perda'), seq('virada'), seq('colar'), seq('tipos'), seq('perguntar')];
   const iniDesfile = t;
   t += cenas.desfile;
   return (
     <AbsoluteFill style={{background: CREME}}>
-      <div style={{width: 1920, height: 1080, position: 'absolute', transform: `scale(${width / 1920})`, transformOrigin: '0 0'}}>
-        {antes}{desfile(iniDesfile)}{seq('fecho', CenaFecho)}
+      <div style={{width: largura, height: altura, position: 'absolute', transform: `scale(${width / largura})`, transformOrigin: '0 0'}}>
+        {antes}{desfile(iniDesfile)}{seq('fecho')}
       </div>
       {p.trilha && <Trilha src={p.trilha} volume={1} fadeIn={2} fadeOut={30} />}
     </AbsoluteFill>
   );
 };
+
+export const AnuncioAdesivo: React.FC<Props> = (p) => (
+  <Montagem p={p} largura={1920} altura={1080} cenario={{gancho: CenaGancho, dor: CenaDor, perda: CenaPerda, virada: CenaVirada, colar: CenaColar, tipos: CenaTipos, perguntar: CenaPerguntar, desfile: CenaDesfile, fecho: CenaFecho}} />
+);

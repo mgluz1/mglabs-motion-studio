@@ -59,7 +59,7 @@ test('seletor manda matemática para o Manim e avisa custos e licenças', () => 
 
 test('todo template das regras está registrado no Root', () => {
   const root = fs.readFileSync('engines/remotion/Root.tsx', 'utf8');
-  for (const r of REGRAS) if (r.template) assert.ok(root.includes(`id={\`${r.template}-`) || root.includes(`id="${r.template}-horizontal"`), r.template);
+  for (const r of REGRAS) if (r.template) assert.ok(root.includes(`id={\`${r.template}-`) || root.includes(`id="${r.template}-horizontal"`) || root.includes(`id="${r.template}-vertical"`), r.template);
   for (const f of fs.readdirSync('templates').filter((f) => f.endsWith('.tsx'))) if (f !== 'layout.ts') assert.ok(root.includes(`templates/${f.replace('.tsx', '')}'`), f);
 });
 

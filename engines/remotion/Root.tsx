@@ -20,6 +20,8 @@ import demoController from '../../projects/demo-controller/props.json';
 import {LogoRevealTemplate, logoRevealSchema, LOGO_REVEAL_FRAMES} from '../../templates/LogoRevealTemplate';
 import exemploLogo from '../../projects/exemplo-logo/props.json';
 import {AnuncioAdesivo, anuncioAdesivoSchema, anuncioFrames, ANUNCIO_FPS} from '../../templates/AnuncioAdesivo';
+import {StoryAdesivo} from '../../templates/StoryAdesivo';
+import salvaehStory from '../../projects/salvaeh-story/props.json';
 import salvaehX from '../../projects/salvaeh-x/props.json';
 
 /** Cada template é registrado em todos os formatos: <Template>-<formato>. */
@@ -30,6 +32,10 @@ export const Root: React.FC = () => (
     <Composition id="AnuncioAdesivo-horizontal" component={AnuncioAdesivo} schema={anuncioAdesivoSchema} defaultProps={salvaehX as never}
       calculateMetadata={({props}) => ({durationInFrames: anuncioFrames(props.bpm, props.cenas)})}
       durationInFrames={anuncioFrames(120)} fps={ANUNCIO_FPS} width={1920} height={1080} />
+    {/* O mesmo anúncio redesenhado em pé, para story e Reels. */}
+    <Composition id="StoryAdesivo-vertical" component={StoryAdesivo} schema={anuncioAdesivoSchema} defaultProps={salvaehStory as never}
+      calculateMetadata={({props}) => ({durationInFrames: anuncioFrames(props.bpm, props.cenas)})}
+      durationInFrames={anuncioFrames(120)} fps={ANUNCIO_FPS} width={1080} height={1920} />
     {Object.entries(FORMATOS).map(([nome, f]) => (
       <React.Fragment key={nome}>
         <Composition

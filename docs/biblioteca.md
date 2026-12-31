@@ -49,6 +49,7 @@ Tudo aqui é código nosso, determinístico (depende só de `useCurrentFrame()`)
 | `SitePremium` | 16 s | Case de site com órbita 3D, celular e destaques | `projects/case-hm2` |
 | `AppLaunch` | 36 batidas (18 s a 120 BPM) | Lançamento de app, sincronizado com a música | `projects/exemplo-app` |
 | `AnuncioAdesivo` | 64 batidas (32 s a 120 BPM), só `-horizontal`, 60 qps | Anúncio de app: dor, virada, demonstração, prova e chamada, em linguagem de adesivo | `projects/salvaeh-x` |
+| `StoryAdesivo` | igual ao `AnuncioAdesivo`, só `-vertical`, 60 qps | O mesmo anúncio redesenhado em pé, com as mesmas props. `itens[].imagem` e `aspecto` usam capas reais; `cenas` e `marcas` encaixam na música | `projects/salvaeh-story` |
 | `SaasDemo` | 2,8 s + 4,4 s por passo + 3,2 s | Demo de SaaS com clique, foco, zoom e notificação | `projects/demo-controller` |
 | `ProdutoCinematico` | 18 s | Comercial de produto físico em 3D | `projects/teste-perfume` |
 | `Narrativa2D` | soma dos planos | História em rabisco, planos parados, corte seco | `projects/teste-narrativa` |

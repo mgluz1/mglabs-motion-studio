@@ -31,7 +31,7 @@ Briefing → pesquisa → direção criativa → roteiro → storyboard → sele
 | | |
 |---|---|
 | Motores | Remotion (núcleo, com Three.js), Manim e HyperFrames sob demanda, ponte para o kit do Vida em Rascunho |
-| Templates | `AppLaunch`, `AnuncioAdesivo`, `SitePremium`, `SaasDemo`, `ProdutoCinematico`, `Narrativa2D`, `LogoReveal`, `SiteShowcase`, `KineticTeaser`, `Banner` |
+| Templates | `AppLaunch`, `AnuncioAdesivo`, `StoryAdesivo`, `SitePremium`, `SaasDemo`, `ProdutoCinematico`, `Narrativa2D`, `LogoReveal`, `SiteShowcase`, `KineticTeaser`, `Banner` |
 | Biblioteca | Texto animado, grade de batidas, câmera 2D e 3D, transições cinematográficas, mockups, UI animada, gráficos, partículas, palco de produto, frasco 3D, personagem de rabisco ([biblioteca](docs/biblioteca.md)) |
 | Som | Trilhas e efeitos sintetizados no próprio estúdio, sem licença de terceiros |
 | Repertório | 37 repositórios auditados e classificados ([catálogo](docs/catalogo.md)) |

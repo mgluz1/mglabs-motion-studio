@@ -1,4 +1,5 @@
 import React from 'react';
+import {Img, staticFile} from 'remotion';
 import type {Brand} from '../../brands';
 import {familia} from '../BrandFonts';
 
@@ -92,12 +93,22 @@ export const CapaDesenho: React.FC<{tipo: Capa; fundo: string}> = ({tipo, fundo}
   );
 };
 
-export type Item = {titulo: string; dominio: string; tipo: string; cor: string; capa: Capa; fundo: string};
+/** `imagem` (caminho em assets/) troca o desenho por uma capa real; `aspecto` é largura/altura dela. */
+export type Item = {titulo: string; dominio: string; tipo: string; cor: string; capa: Capa; fundo: string; imagem?: string; aspecto?: number};
+
+export const CapaItem: React.FC<{item: Item}> = ({item}) => (item.imagem
+  ? <Img src={staticFile(item.imagem)} style={{display: 'block', width: '100%', height: '100%', objectFit: 'cover'}} />
+  : <CapaDesenho tipo={item.capa} fundo={item.fundo} />);
+
+/** Capa solta com borda branca, como um adesivo recortado. */
+export const AdesivoCapa: React.FC<{item: Item; largura: number}> = ({item, largura: l}) => (
+  <div style={{width: l, height: l / (item.aspecto ?? 1.78), borderRadius: l * 0.07, overflow: 'hidden', border: `${Math.max(7, l * 0.035)}px solid #fff`, boxShadow: `0 0 0 4px ${TINTA}`, background: '#fff', boxSizing: 'border-box'}}><CapaItem item={item} /></div>
+);
 
 /** Cartão de item do app: capa, título, domínio e tipo, como no ItemCard do produto. */
 export const CartaoItem: React.FC<{brand: Brand; item: Item; largura: number; contorno?: boolean; brilho?: number}> = ({brand, item, largura: l, contorno = true}) => (
   <div style={{width: l, borderRadius: l * 0.07, overflow: 'hidden', background: '#fff', color: '#1c1917', border: contorno ? `${Math.max(3, l * 0.009)}px solid ${TINTA}` : '1px solid rgba(0,0,0,.08)', fontFamily: familia(brand, 'corpo')}}>
-    <div style={{height: l * 0.56}}><CapaDesenho tipo={item.capa} fundo={item.fundo} /></div>
+    <div style={{height: item.imagem && item.aspecto ? l / item.aspecto : l * 0.56}}><CapaItem item={item} /></div>
     <div style={{padding: `${l * 0.055}px ${l * 0.06}px ${l * 0.06}px`}}>
       <div style={{fontWeight: 650, fontSize: l * 0.076, lineHeight: 1.16, letterSpacing: '-0.025em', whiteSpace: 'nowrap', overflow: 'hidden', textOverflow: 'ellipsis'}}>{item.titulo}</div>
       <div style={{display: 'flex', justifyContent: 'space-between', alignItems: 'center', marginTop: l * 0.03, fontSize: l * 0.056, color: '#57534e'}}>

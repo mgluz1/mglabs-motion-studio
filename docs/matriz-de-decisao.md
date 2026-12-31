@@ -6,6 +6,7 @@ O seletor (`node scripts/selecionar.mjs`) aplica esta tabela automaticamente a p
 |---|---|---|---|---|
 | Episódio do Vida em Rascunho ou do Além do Olympus | Kit "Desmontando o Vídeo" | `engines/vida-em-rascunho` | Roteiro: skill `roteiro-viral-musica` | — |
 | Anúncio de app para o feed do X (16:9) | Remotion, 60 qps | `AnuncioAdesivo` | `Cena`, `Lanca`, `TituloAdesivo`, `Mascote`, `CartaoItem`, `Trilha` | referência enviada pelo Miguel (só linguagem de movimento) |
+| Anúncio de app para story ou Reels (9:16) | Remotion, 60 qps | `StoryAdesivo` | os mesmos do `AnuncioAdesivo`, mais `AdesivoCapa` | `projects/salvaeh-x` |
 | Lançamento de app, promo para redes | Remotion | `AppLaunch` | `Phone`, `FeedApp`, `Tilt3D`, `SplitChars`, `beat`, `Toast`, `Particulas` | product-launch-motion, hyperframes-motion-reel-skill, claude-motion-design |
 | Apresentação premium de site ou case | Remotion | `SitePremium` (ou `SiteShowcase`, mais simples) | `Laptop`, `ScrollShot`, `Camera3D`, `Marker`, `Parallax` | video-shotcraft, lenis |
 | Demo de SaaS ou funcionalidade | Remotion | `SaasDemo` | `BrowserWindow`, `Cursor`, `Spotlight`, `Toast`, `Kpi`, `Grafico` | affectui, video-shotcraft |

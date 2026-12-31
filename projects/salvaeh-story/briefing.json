@@ -1,0 +1,15 @@
+{
+  "projeto": "salvaeh-story",
+  "objetivo": "Story apresentando o salvaeh para o público geral: guardar receitas, filmes, séries, livros e compras e achar depois",
+  "tipo": "anuncio-app-story",
+  "marca": "salvaeh",
+  "entradas": {
+    "repo": "repositório privado do salvaeh (via scripts/privados.mjs)",
+    "imagens": "acervo visual enviado pelo Miguel, em assets/private/salvaeh/acervo"
+  },
+  "formatos": ["vertical"],
+  "props": "props.json",
+  "trilha": null,
+  "exportar": ["social", "poster"],
+  "aprovado": {"roteiro": false, "storyboard": false}
+}
