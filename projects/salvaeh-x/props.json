@@ -1,0 +1,163 @@
+{
+  "marca": "salvaeh",
+  "bpm": 120,
+  "trilha": "audio/gerado/salvaeh-x.wav",
+  "gancho": {
+    "titulo": "Entrei na\n*bolha dev.*",
+    "apoio": "E todo dia aparece\num achado novo."
+  },
+  "dor": {
+    "titulo": "Link útil, repo,\n*ferramenta nova…*",
+    "post": "Salva esse repo, vai te poupar horas"
+  },
+  "perda": {
+    "titulo": "E na hora de usar,\n*cadê o link?*",
+    "busca": "aquele site de fazer diagrama",
+    "vazio": "nada encontrado"
+  },
+  "virada": {
+    "frase": "Fiz um app pra guardar os achados daqui."
+  },
+  "colar": {
+    "titulo": "Cole.\n*Pronto.*",
+    "link": "github.com/excalidraw/excalidraw",
+    "confirma": "Guardado em Software",
+    "apoio": "Título, capa e tipo\nvêm sozinhos."
+  },
+  "tipos": {
+    "titulo": "Separado\npor tipo,\n*sozinho.*",
+    "filtros": [
+      "Tudo",
+      "Software",
+      "Tutoriais",
+      "Artigos"
+    ]
+  },
+  "perguntar": {
+    "titulo": "Pergunte.\n*O Salve AI*\n*acha.*",
+    "pergunta": "Qual era aquele site de fazer diagrama?",
+    "resposta": "Achei *1 ferramenta* nos seus salvos.",
+    "motivo": "Quadro branco para desenhar diagramas."
+  },
+  "desfile": [
+    {
+      "texto": "Links.",
+      "cor": "#1985FD"
+    },
+    {
+      "texto": "Software.",
+      "cor": "#FB1F24"
+    },
+    {
+      "texto": "Tutoriais.",
+      "cor": "#FD298E"
+    },
+    {
+      "texto": "Artigos.",
+      "cor": "#9351FB"
+    }
+  ],
+  "fecho": {
+    "titulo": "Salvou?\nAgora você\n*acha.*",
+    "cta": "Comece grátis",
+    "url": "salvaeh.vercel.app"
+  },
+  "itens": [
+    {
+      "titulo": "Excalidraw",
+      "dominio": "github.com",
+      "tipo": "Software",
+      "cor": "#FB1F24",
+      "capa": "diagrama",
+      "fundo": "#DCB5FF"
+    },
+    {
+      "titulo": "CSS Grid na prática",
+      "dominio": "youtube.com",
+      "tipo": "Tutoriais",
+      "cor": "#FD298E",
+      "capa": "grade",
+      "fundo": "#FCA0C1"
+    },
+    {
+      "titulo": "Remotion",
+      "dominio": "github.com",
+      "tipo": "Software",
+      "cor": "#FB1F24",
+      "capa": "video",
+      "fundo": "#8CC4FF"
+    },
+    {
+      "titulo": "Lendo um diff grande",
+      "dominio": "dev.to",
+      "tipo": "Artigos",
+      "cor": "#9351FB",
+      "capa": "texto",
+      "fundo": "#C5FBDA"
+    },
+    {
+      "titulo": "tldr-pages",
+      "dominio": "github.com",
+      "tipo": "Software",
+      "cor": "#FB1F24",
+      "capa": "terminal",
+      "fundo": "#FED45E"
+    },
+    {
+      "titulo": "Git sem medo",
+      "dominio": "youtube.com",
+      "tipo": "Tutoriais",
+      "cor": "#FD298E",
+      "capa": "ramos",
+      "fundo": "#FFB27A"
+    },
+    {
+      "titulo": "Nome bom de variável",
+      "dominio": "dev.to",
+      "tipo": "Artigos",
+      "cor": "#9351FB",
+      "capa": "terminal",
+      "fundo": "#DCB5FF"
+    },
+    {
+      "titulo": "Layout responsivo",
+      "dominio": "youtube.com",
+      "tipo": "Tutoriais",
+      "cor": "#FD298E",
+      "capa": "grade",
+      "fundo": "#C5FBDA"
+    },
+    {
+      "titulo": "Documente antes",
+      "dominio": "dev.to",
+      "tipo": "Artigos",
+      "cor": "#9351FB",
+      "capa": "diagrama",
+      "fundo": "#FED45E"
+    },
+    {
+      "titulo": "Lazygit",
+      "dominio": "github.com",
+      "tipo": "Software",
+      "cor": "#FB1F24",
+      "capa": "ramos",
+      "fundo": "#FCA0C1"
+    },
+    {
+      "titulo": "Atalhos do editor",
+      "dominio": "youtube.com",
+      "tipo": "Tutoriais",
+      "cor": "#FD298E",
+      "capa": "video",
+      "fundo": "#DCB5FF"
+    },
+    {
+      "titulo": "Commits pequenos",
+      "dominio": "dev.to",
+      "tipo": "Artigos",
+      "cor": "#9351FB",
+      "capa": "ramos",
+      "fundo": "#8CC4FF"
+    }
+  ]
+}

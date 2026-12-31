@@ -12,6 +12,9 @@
     {"id": "nome-sobre-produto", "uso": "Assinatura de produto", "duracao": "4 s", "componentes": ["text.SplitChars", "Particulas.bokeh"], "regra": "Nome em fonte editorial letra a letra; produto deslocado para o lado no horizontal."},
     {"id": "rabisco-plano-parado", "uso": "Narrativa estilo Vida em Rascunho", "duracao": "1,5 a 4 s", "componentes": ["Personagem", "tremor.Tremor"], "regra": "Câmera parada, corte seco, legenda em cartão de papel. Um golpe de 1 s por cena no máximo."},
     {"id": "logo-traço", "uso": "Abertura ou fecho", "duracao": "1,5 s", "componentes": ["LogoReveal"], "regra": "Contorno desenhado e depois preenchido; para logo em imagem, abertura circular com mola."},
-    {"id": "numero-que-conta", "uso": "Resultado ou dado", "duracao": "2 s", "componentes": ["ui.Kpi", "text.Counter"], "regra": "Só número real do cliente. Sem dado confirmado, não use."}
+    {"id": "numero-que-conta", "uso": "Resultado ou dado", "duracao": "2 s", "componentes": ["ui.Kpi", "text.Counter"], "regra": "Só número real do cliente. Sem dado confirmado, não use."},
+    {"id": "busca-que-falha-e-depois-acha", "uso": "Mostrar o valor de um app de organização", "duracao": "5 + 9 batidas, em cenas separadas", "componentes": ["adesivo.Titulo", "adesivo.Mascote", "adesivo.Pecas"], "regra": "A mesma pergunta aparece duas vezes: sem o app não acha nada, com o app acha o item que o público viu ser guardado."},
+    {"id": "colar-e-nascer", "uso": "Demonstrar captura de link", "duracao": "10 batidas", "componentes": ["adesivo.Toque", "adesivo.Estouro", "adesivo.CartaoItem"], "regra": "Tecla, link, toque e cartão, um por batida. O cartão nasce do campo, e o resultado fica parado pelo menos 2 s."},
+    {"id": "desfile-de-cores", "uso": "Recapitular categorias antes do fecho", "duracao": "1 batida por categoria, até quatro", "componentes": ["adesivo.Raios", "adesivo.Mascote"], "regra": "Uma palavra e uma cor por batida, lados alternados."}
   ]
 }

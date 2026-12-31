@@ -48,6 +48,7 @@ Tudo aqui é código nosso, determinístico (depende só de `useCurrentFrame()`)
 | `SiteShowcase` | 16 s | Site, landing page, portfólio | `projects/exemplo-mglabs` |
 | `SitePremium` | 16 s | Case de site com órbita 3D, celular e destaques | `projects/case-hm2` |
 | `AppLaunch` | 36 batidas (18 s a 120 BPM) | Lançamento de app, sincronizado com a música | `projects/exemplo-app` |
+| `AnuncioAdesivo` | 64 batidas (32 s a 120 BPM), só `-horizontal`, 60 qps | Anúncio de app: dor, virada, demonstração, prova e chamada, em linguagem de adesivo | `projects/salvaeh-x` |
 | `SaasDemo` | 2,8 s + 4,4 s por passo + 3,2 s | Demo de SaaS com clique, foco, zoom e notificação | `projects/demo-controller` |
 | `ProdutoCinematico` | 18 s | Comercial de produto físico em 3D | `projects/teste-perfume` |
 | `Narrativa2D` | soma dos planos | História em rabisco, planos parados, corte seco | `projects/teste-narrativa` |
@@ -56,6 +57,14 @@ Tudo aqui é código nosso, determinístico (depende só de `useCurrentFrame()`)
 | `Banner` (still) | imagem | Banner de README e capas | `projects/readme` |
 
 Cada template existe em `-vertical` (9:16), `-retrato` (4:5), `-quadrado` (1:1) e `-horizontal` (16:9).
+
+## Linguagem de adesivo (`components/adesivo/`, `animations/lanca.tsx`)
+
+- `Cena`: entra em velocidade, deriva e sai com antecipação; o corte seco cai no pico do movimento. `Lanca`: lança uma peça com mola, rotação e borrão medido pela velocidade real.
+- `TituloAdesivo`: palavra por palavra; `*serifa itálica*`, `[caixa]`, `\n`. A itálica vem de `brand.fontes.enfase`, se existir.
+- `Mascote`: símbolo da marca em camadas, com respiração, olhar e amassado. Gere com `scripts/vetorizar.py`; não redesenha.
+- `Fundo`: `Raios`, `Reticula`, `Orbitas`. `Enfeites`: `Faisca`, `Estouro`, `Impacto`, `Rabisco`, `Toque`. `Pecas`: adesivos, `Bolha`, `CartaoItem`, capas ilustradas.
+- SVG de tamanho zero não é desenhado pelo Chrome, mesmo com `overflow: visible`: use pelo menos 1 px.
 
 ## Som (`scripts/som.mjs`, `scripts/lib/sintese.mjs`)
 

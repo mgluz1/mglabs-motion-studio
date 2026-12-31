@@ -14,7 +14,10 @@ export type Brand = {
     primaria: string; primaria2: string; destaque: string; fio: string;
     escuro: string; noEscuro: string;
   };
-  fontes: Record<'corpo' | 'titulo' | 'mono', {familia: string; arquivo: string | null; estilo?: string; licenca: string}>;
+  fontes: Record<'corpo' | 'titulo' | 'mono', {familia: string; arquivo: string | null; estilo?: string; licenca: string}> & {
+    /** Itálica de cartaz para títulos em movimento, quando a do título confunde letras (na EB Garamond o h vira b). */
+    enfase?: {familia: string; arquivo: string | null; estilo?: string; licenca: string};
+  };
   movimento: {ritmo: number[]; entrada: number[]; flip: number[]; atrasoPorItemMs: number; saidaMs: number[]};
   textura: string;
   logo: string | null;

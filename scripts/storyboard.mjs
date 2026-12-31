@@ -8,7 +8,7 @@ import fs from 'node:fs';
 import path from 'node:path';
 import {execFileSync} from 'node:child_process';
 import {bundle} from '@remotion/bundler';
-import {selectComposition, renderStill} from '@remotion/renderer';
+import {openBrowser, selectComposition, renderStill} from '@remotion/renderer';
 import {findChrome} from './lib/chrome.mjs';
 
 const [id, propsArq, ...resto] = process.argv.slice(2);
@@ -26,13 +26,18 @@ const n = Number(opt('--n', 8));
 const quadros = opt('--quadros', null)?.split(',').map(Number)
   ?? Array.from({length: n}, (_, i) => Math.min(comp.durationInFrames - 1, Math.round(((i + 0.5) / n) * comp.durationInFrames)));
 
-const arquivos = [];
-for (const [i, frame] of quadros.entries()) {
-  const out = path.join(saida, `${String(i).padStart(2, '0')}-q${frame}.jpg`);
-  await renderStill({composition: comp, serveUrl, output: out, frame, inputProps, imageFormat: 'jpeg', jpegQuality: 85, browserExecutable, chromiumOptions});
-  arquivos.push(out);
-  console.log(`quadro ${frame} → ${path.basename(out)}`);
-}
+// Um navegador só, quatro quadros por vez: a folha sai em segundos.
+const navegador = await openBrowser('chrome', {browserExecutable, chromiumOptions});
+const arquivos = quadros.map((frame, i) => path.join(saida, `${String(i).padStart(2, '0')}-q${frame}.jpg`));
+const fila = [...quadros.entries()];
+const operario = async () => {
+  for (let v = fila.shift(); v; v = fila.shift()) {
+    const [i, frame] = v;
+    await renderStill({composition: comp, serveUrl, output: arquivos[i], frame, inputProps, imageFormat: 'jpeg', jpegQuality: 85, puppeteerInstance: navegador, logLevel: 'error'});
+    console.log(`quadro ${frame} → ${path.basename(arquivos[i])}`);
+  }
+};
+try { await Promise.all(Array.from({length: 4}, operario)); } finally { await navegador.close({silent: true}); }
 const colunas = Math.min(4, arquivos.length);
 const linhas = Math.ceil(arquivos.length / colunas);
 const largura = comp.width > comp.height ? 480 : 270;

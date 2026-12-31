@@ -11,6 +11,8 @@ export const lerCatalogo = () => JSON.parse(fs.readFileSync(path.join(RAIZ, 'cat
 
 /** Cada tipo de vídeo → motor, template e componentes. Ordem importa: a primeira regra que casar vence. */
 export const REGRAS = [
+  {tipo: 'anuncio-app', palavras: ['anúncio para o x', 'anúncio do app', 'twitter', 'adesivo', 'feed do x'], motor: 'remotion', template: 'AnuncioAdesivo',
+   componentes: ['adesivo.Mascote', 'adesivo.Titulo', 'adesivo.Pecas', 'adesivo.Fundo', 'adesivo.Enfeites', 'lanca.Cena', 'lanca.Lanca', 'audio.Trilha']},
   {tipo: 'promo-app', palavras: ['app', 'aplicativo', 'lançamento', 'launch', 'celular', 'mobile'], motor: 'remotion', template: 'AppLaunch',
    componentes: ['DeviceFrame.Phone', 'text.SplitChars', 'beat', 'transitions', 'Particulas', 'LogoReveal', 'audio.Trilha']},
   {tipo: 'promo-site', palavras: ['site', 'landing', 'página', 'website', 'portfólio', 'case'], motor: 'remotion', template: 'SitePremium',

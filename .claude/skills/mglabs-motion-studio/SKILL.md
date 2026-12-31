@@ -22,13 +22,14 @@ Briefing → pesquisa → direção criativa → roteiro → storyboard → sele
 7. **Trilha:** `node scripts/som.mjs` gera música e efeitos sintetizados, sincronizados em segundos. Voz e música licenciada só com autorização.
 8. **Render e lote:** `node scripts/produzir.mjs projects/<p> [...]` faz tudo, com variações e vários projetos de uma vez. Ou `scripts/render.mjs` direto.
 9. **Revisão visual (obrigatória):** `node scripts/qa.mjs <video.mp4>` e **olhe** a folha de contato e o último quadro. Primeiro quadro com conteúdo, texto legível no celular, contraste, nada cortado, sincronia com a batida, final completo. Só diga que está pronto depois de ver.
-10. **Exportar:** `node scripts/export.mjs <video.mp4> webm,gif,poster`.
+10. **Exportar:** `node scripts/export.mjs <video.mp4> webm,gif,poster,social`. Para rede, entregue o `-social.mp4` (volume em -14 LUFS).
 
 ## Templates
 
 | Template | Uso | Props principais |
 |---|---|---|
 | `AppLaunch` | Lançamento de app, na batida (36 batidas) | `gancho` (3), `titulo`, `subtitulo`, `tipos`, `itens` (capas), `recursos`, `fecho`, `cta`, `bpm`, `trilha` |
+| `AnuncioAdesivo` | Anúncio de app 16:9 a 60 qps (só `-horizontal`), com mascote vivo | `gancho`, `dor`, `perda`, `virada`, `colar`, `tipos`, `perguntar`, `desfile` (4), `fecho`, `itens` |
 | `SitePremium` | Case de site com órbita 3D | `cliente`, `categoria`, `desafio`, `solucao`, `capturaPagina`, `alturaPagina`, `capturaCelular`, `destaques` |
 | `SaasDemo` | Demo de SaaS: clique, foco, zoom, notificação | `produto`, `desafio`, `passos` (captura, clique e foco em fração 0..1), `aviso` |
 | `ProdutoCinematico` | Comercial de produto físico em 3D | `nome`, `linhas`, `assinatura`, `aviso`, `corLiquido`, `corTampa` |

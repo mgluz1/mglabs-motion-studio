@@ -18,8 +18,8 @@ export const useBrandFonts = (brand: Brand) => {
   }, [brand, handle]);
 };
 
-export const familia = (brand: Brand, papel: 'corpo' | 'titulo' | 'mono') => {
-  const f = brand.fontes[papel];
-  const fallback = papel === 'titulo' ? 'Georgia, serif' : papel === 'mono' ? 'ui-monospace, monospace' : 'system-ui, sans-serif';
+export const familia = (brand: Brand, papel: 'corpo' | 'titulo' | 'mono' | 'enfase') => {
+  const f = brand.fontes[papel] ?? brand.fontes.titulo;
+  const fallback = papel === 'titulo' || papel === 'enfase' ? 'Georgia, serif' : papel === 'mono' ? 'ui-monospace, monospace' : 'system-ui, sans-serif';
   return `"${f.familia}", ${fallback}`;
 };

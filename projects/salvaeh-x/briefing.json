@@ -1,0 +1,29 @@
+{
+  "projeto": "salvaeh-x",
+  "objetivo": "Anúncio para o X apresentando o salvaeh para a bolha dev: guardar links úteis e ferramentas e achar depois",
+  "tipo": "anuncio-app",
+  "marca": "salvaeh",
+  "entradas": {
+    "repo": "repositório privado do salvaeh (via scripts/privados.mjs)",
+    "videoReferencia": "enviado pelo Miguel, usado só para ritmo e linguagem de movimento"
+  },
+  "formatos": [
+    "horizontal"
+  ],
+  "props": "props.json",
+  "trilha": {
+    "estilo": "pulso",
+    "bpm": 120,
+    "seg": 32,
+    "sfx": "pop@0.27:0.5,pop@0.52,pop@0.77,whoosh@1.35:0.4,whoosh@2.85,pop@3.4:0.5,pop@3.65:0.5,pop@3.9:0.5,pop@4.15:0.5,pop@4.27:0.4,pop@4.4:0.4,pop@4.52:0.4,pop@4.65:0.4,pop@4.77:0.4,whoosh@5.38,impacto@7:0.5,riser@6:0.6,impacto@8.03,pop@8.5:0.5,brilho@8.6,whoosh@10.85,pop@11.7:0.5,clique@12,clique@12.75,pop@13.05,brilho@13.1:0.6,pop@13.8,whoosh@15.85,pop@16.85:0.5,clique@17.5,clique@18.37,clique@19.25,whoosh@20.35,pop@20.9:0.5,pop@22.5:0.6,brilho@22.8,pop@22.8,whoosh@24.85,impacto@25:0.4,impacto@25.5:0.4,impacto@26:0.4,impacto@26.5:0.4,whoosh@26.9,pop@27.5:0.5,pop@27.75:0.5,pop@28:0.5,brilho@28.3,pop@28.3",
+    "saida": "audio/gerado/salvaeh-x.wav"
+  },
+  "exportar": [
+    "social",
+    "poster"
+  ],
+  "aprovado": {
+    "roteiro": false,
+    "storyboard": false
+  }
+}

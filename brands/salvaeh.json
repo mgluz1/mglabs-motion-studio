@@ -21,6 +21,7 @@
       "arquivo": "fonts/salvaeh/geist.ttf",
       "licenca": "OFL-1.1"
     },
+    "enfase": {"familia": "DM Serif Display", "arquivo": "fonts/salvaeh/dm-serif-display-italic.woff2", "estilo": "italic", "licenca": "OFL"},
     "titulo": {
       "familia": "EB Garamond",
       "arquivo": "fonts/salvaeh/eb-garamond-italic.ttf",

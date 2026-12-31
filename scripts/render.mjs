@@ -24,7 +24,7 @@ for (const f of formatos) {
   const id = `${template}-${f}`;
   const out = resolve(saida, `${template}-${f}.mp4`);
   console.log(`▶ ${id} → ${out}`);
-  const args = ['remotion', 'render', 'engines/remotion/index.ts', id, out, `--props=${resolve(propsArq)}`, `--crf=${crf}`, '--codec=h264', '--log=error'];
+  const args = ['remotion', 'render', 'engines/remotion/index.ts', id, out, `--props=${resolve(propsArq)}`, `--crf=${crf}`, '--codec=h264', '--color-space=bt709', '--log=error'];
   if (chrome) args.push(`--browser-executable=${chrome}`);
   if (process.env.REMOTION_GL) args.push(`--gl=${process.env.REMOTION_GL}`);
   if (process.env.REMOTION_CONCURRENCY) args.push(`--concurrency=${process.env.REMOTION_CONCURRENCY}`);

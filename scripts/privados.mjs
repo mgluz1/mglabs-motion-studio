@@ -1,6 +1,7 @@
 #!/usr/bin/env node
 /**
  * Copia material de repositórios privados para assets/private/<marca> (fora do git).
+ * Mascote animável: depois rode python3 scripts/vetorizar.py assets/private/salvaeh/simbolo-principal.png assets/private/salvaeh/mascote.json
  * Uso: SALVAEH_REPO=/caminho/do/salvaeh node scripts/privados.mjs salvaeh
  * O repositório do studio é público: nada copiado aqui pode ser commitado.
  */
@@ -12,6 +13,7 @@ const MAPAS = {
     env: 'SALVAEH_REPO',
     arquivos: {
       'public/landing/turma.webp': 'turma-landing.webp',
+      'public/logoSalvaEHprincipal.png': 'simbolo-principal.png',
       'public/landing/simbolos/simbolo-verde.webp': 'simbolo-verde.webp',
       ...Object.fromEntries(['focaccia', 'cafe-pinheiros', 'livro', 'planejar-semana', 'ruptura', 'pousada-ilhabela', 'bolo-cenoura', 'padaria']
         .map((c) => [`public/landing/capas/${c}.webp`, `capas/${c}.webp`])),
