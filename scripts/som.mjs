@@ -6,7 +6,7 @@
  */
 import fs from 'node:fs';
 import path from 'node:path';
-import {trilha, adicionarSfx, paraWav} from './lib/sintese.mjs';
+import {trilha, criarBuffer, adicionarSfx, paraWav} from './lib/sintese.mjs';
 
 const arg = (nome, padrao) => { const i = process.argv.indexOf(`--${nome}`); return i >= 0 ? process.argv[i + 1] : padrao; };
 const estilo = arg('estilo', 'pulso');
@@ -15,7 +15,7 @@ const seg = Number(arg('seg', 16));
 const saida = arg('saida', `assets/audio/gerado/${estilo}-${bpm}.wav`);
 const sfx = (arg('sfx', '') || '').split(',').filter(Boolean).map((s) => { const [tipo, t, g] = s.split(/[@:]/); return {tipo, t: Number(t), ganho: g ? Number(g) : undefined}; });
 
-const buf = trilha({estilo, bpm, seg, semente: Number(arg('semente', 1))});
+const buf = estilo === 'nenhum' ? criarBuffer(seg) : trilha({estilo, bpm, seg, semente: Number(arg('semente', 1))}); // nenhum = só efeitos, para mixar com uma música enviada
 adicionarSfx(buf, sfx);
 fs.mkdirSync(path.dirname(saida), {recursive: true});
 fs.writeFileSync(saida, paraWav(buf, seg));

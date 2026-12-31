@@ -1,5 +1,5 @@
 import React from 'react';
-import {AbsoluteFill, Sequence, useCurrentFrame, useVideoConfig} from 'remotion';
+import {AbsoluteFill, interpolate, Sequence, useCurrentFrame, useVideoConfig} from 'remotion';
 import {z} from 'zod';
 import {getBrand, type Brand} from '../brands';
 import {familia, useBrandFonts} from '../components/BrandFonts';
@@ -22,6 +22,10 @@ export const anuncioAdesivoSchema = z.object({
   marca: z.string(),
   bpm: z.number(),
   trilha: z.string().nullable(),
+  /** Batidas por cena, para encaixar na estrutura de uma música. Sem isso, vale CENAS. */
+  cenas: z.record(z.string(), z.number()).optional(),
+  /** Remapa momentos dentro da cena: pares [batida original, batida nova]. Comece em [0,0] e [1,1]. */
+  marcas: z.record(z.string(), z.array(z.array(z.number()))).optional(),
   gancho: z.object({titulo: z.string(), apoio: z.string()}),
   dor: z.object({titulo: z.string(), post: z.string()}),
   perda: z.object({titulo: z.string(), busca: z.string(), vazio: z.string()}),
@@ -39,7 +43,8 @@ type Props = z.infer<typeof anuncioAdesivoSchema>;
 export const ANUNCIO_FPS = 60;
 /** Batidas de cada cena. A soma define a duração. */
 export const CENAS = {gancho: 6, dor: 5, perda: 5, virada: 6, colar: 10, tipos: 9, perguntar: 9, desfile: 4, fecho: 10};
-export const anuncioFrames = (bpm: number) => Math.round((Object.values(CENAS).reduce((a, b) => a + b, 0) * 60 * ANUNCIO_FPS) / bpm);
+type Cenas = typeof CENAS;
+export const anuncioFrames = (bpm: number, cenas: Partial<Cenas> = {}) => Math.round((Object.values({...CENAS, ...cenas}).reduce((a, b) => a + b, 0) * 60 * ANUNCIO_FPS) / bpm);
 
 /** O primeiro elemento da cena já está no ar quando o corte acontece: nenhum quadro fica vazio. */
 const JA = -7;
@@ -366,19 +371,23 @@ export const AnuncioAdesivo: React.FC<Props> = (p) => {
   useBrandFonts(brand);
   const vetor = useMascote(p.marca);
   const b = (n: number) => Math.round((n * 60 * ANUNCIO_FPS) / p.bpm);
+  const cenas: Cenas = {...CENAS, ...p.cenas};
   let t = 0;
   const seq = (nome: keyof typeof CENAS, C: React.FC<CenaProps>) => {
     const ini = t;
-    t += CENAS[nome];
+    t += cenas[nome];
+    const m = p.marcas?.[nome];
+    const bc = m ? (n: number) => b(interpolate(n, m.map((q) => q[0]), m.map((q) => q[1]))) : b;
     const dur = b(t) - b(ini);
-    return <Sequence key={nome} name={nome} from={b(ini)} durationInFrames={dur}><C p={p} brand={brand} vetor={vetor} dur={dur} b={b} /></Sequence>;
+    return <Sequence key={nome} name={nome} from={b(ini)} durationInFrames={dur}><C p={p} brand={brand} vetor={vetor} dur={dur} b={bc} /></Sequence>;
   };
+  const passo = cenas.desfile / 4;
   const desfile = (ini: number) => p.desfile.map((d, i) => (
-    <Sequence key={d.texto} name={d.texto} from={b(ini + i)} durationInFrames={b(1)}><CenaDesfile p={p} brand={brand} vetor={vetor} dur={b(1)} b={b} i={i} /></Sequence>
+    <Sequence key={d.texto} name={d.texto} from={b(ini + i * passo)} durationInFrames={b(ini + (i + 1) * passo) - b(ini + i * passo)}><CenaDesfile p={p} brand={brand} vetor={vetor} dur={b(passo)} b={b} i={i} /></Sequence>
   ));
   const antes = [seq('gancho', CenaGancho), seq('dor', CenaDor), seq('perda', CenaPerda), seq('virada', CenaVirada), seq('colar', CenaColar), seq('tipos', CenaTipos), seq('perguntar', CenaPerguntar)];
   const iniDesfile = t;
-  t += CENAS.desfile;
+  t += cenas.desfile;
   return (
     <AbsoluteFill style={{background: CREME}}>
       <div style={{width: 1920, height: 1080, position: 'absolute', transform: `scale(${width / 1920})`, transformOrigin: '0 0'}}>

@@ -28,7 +28,7 @@ export const Root: React.FC = () => (
     <Still id="Banner" component={Banner} schema={bannerSchema} defaultProps={bannerReadme} width={1280} height={400} />
     {/* Só 16:9 e a 60 qps: o layout é desenhado para o feed do X no computador e no celular. */}
     <Composition id="AnuncioAdesivo-horizontal" component={AnuncioAdesivo} schema={anuncioAdesivoSchema} defaultProps={salvaehX as never}
-      calculateMetadata={({props}) => ({durationInFrames: anuncioFrames(props.bpm)})}
+      calculateMetadata={({props}) => ({durationInFrames: anuncioFrames(props.bpm, props.cenas)})}
       durationInFrames={anuncioFrames(120)} fps={ANUNCIO_FPS} width={1920} height={1080} />
     {Object.entries(FORMATOS).map(([nome, f]) => (
       <React.Fragment key={nome}>

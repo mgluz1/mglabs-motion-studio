@@ -1,6 +1,6 @@
 # salvaeh no X
 
-Anúncio de 32 s, 1920×1080, 60 qps, para o perfil do Miguel no X.
+Anúncio de 36 s, 1920×1080, 60 qps, para o perfil do Miguel no X.
 
 ## Decidido
 
@@ -10,7 +10,7 @@ Anúncio de 32 s, 1920×1080, 60 qps, para o perfil do Miguel no X.
 - **Mascote:** traçado do arquivo oficial com `scripts/vetorizar.py`, sem redesenho.
 - **Itálica:** DM Serif Display no lugar da EB Garamond, porque o h itálico da Garamond parece b ("acha" virava "acba").
 - **Interface:** recriada a partir do código do app, com os textos reais do campo de colar, dos filtros e do Salve AI.
-- **Som:** trilha e efeitos sintetizados. O arquivo para publicar é o `-social.mp4`, em -14 LUFS.
+- **Som:** instrumental enviado pelo Miguel (ver `licencas.md`), trecho de 49,637 s a 85,8 s, a 145,97 BPM. O logo entra na virada da música (batida 24) e o vídeo acaba onde ela esvazia. Efeitos bem baixos por cima. Tempos por cena em `cenas` e `marcas` no `props.json`.
 
 - **Fecho:** selo "Em 2027" e "Me siga para não perder o lançamento.", sem link, a pedido do Miguel. Textos em `fecho.cta` e `fecho.apoio`.
 
@@ -22,6 +22,7 @@ Anúncio de 32 s, 1920×1080, 60 qps, para o perfil do Miguel no X.
 
 ## [CONFIRMAR] antes de publicar
 
+- Licença da música. Sem ela, o X pode silenciar ou remover o vídeo.
 - A nota do projeto no Notion pede para não divulgar antes da revisão dos dados legais e do teste. O fecho não leva ninguém ao cadastro, mas o anúncio já mostra o app.
 - Se links do GitHub caem mesmo em "Software" em produção (a regra está no código).
 
@@ -30,5 +31,8 @@ Anúncio de 32 s, 1920×1080, 60 qps, para o perfil do Miguel no X.
 ```bash
 SALVAEH_REPO=/caminho/do/salvaeh node scripts/privados.mjs salvaeh
 python3 scripts/vetorizar.py assets/private/salvaeh/simbolo-principal.png assets/private/salvaeh/mascote.json
-node scripts/produzir.mjs projects/salvaeh-x --sem-portoes
+# música em assets/private/salvaeh/beat.mp3; mix em assets/audio/gerado/salvaeh-x.wav
+# efeitos sozinhos: node scripts/som.mjs --estilo nenhum --sfx "..."
+node scripts/render.mjs AnuncioAdesivo projects/salvaeh-x/props.json --formatos horizontal --crf 16
+node scripts/export.mjs renders/salvaeh-x/AnuncioAdesivo-horizontal.mp4 social
 ```
