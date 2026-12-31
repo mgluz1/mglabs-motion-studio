@@ -15,7 +15,7 @@ Vídeo de 62 s, 1920×1080, 60 qps.
 
 - A máscara que anima os títulos (`revealTitles`, em `gsap.ts`) corta a parte de baixo de q, p, g e j. O roteiro injeta um CSS que evita o corte só na gravação (`estilo` em `roteiro.json`).
 
-- Conferido em 31/12/2026: a página no ar e a gravada têm o mesmo texto e as mesmas alturas de seção.
+- Gravado do site no ar em 31/12/2026.
 
 ## [CONFIRMAR] antes de publicar
 
@@ -25,8 +25,7 @@ Vídeo de 62 s, 1920×1080, 60 qps.
 ## Refazer
 
 ```bash
-# no repositório do salvaeh: npm run build && npm start (porta 3210)
-node capture/tour.mjs http://localhost:3210/ projects/salvaeh-tour/roteiro.json
+node capture/tour.mjs https://salvaeh.vercel.app/ projects/salvaeh-tour/roteiro.json
 node scripts/render.mjs TourSite projects/salvaeh-tour/props.json --formatos horizontal --crf 16
 node scripts/export.mjs renders/salvaeh-tour/TourSite-horizontal.mp4 social
 ```

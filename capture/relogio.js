@@ -24,14 +24,34 @@
   window.cancelIdleCallback = window.clearTimeout;
   const roda = (f, a) => { try { typeof f === 'function' ? f(...a) : 0; } catch (e) { console.error(e); } };
 
+  // O Motion (framer-motion) define startTime pelo relógio falso. Guardamos esse início e damos ao navegador o
+  // equivalente no relógio real; sem isso a animação nasce terminada, ou nem começa.
+  const inicios = new WeakMap();
+  const inicio = Object.getOwnPropertyDescriptor(Animation.prototype, 'startTime');
+  Object.defineProperty(Animation.prototype, 'startTime', {
+    ...inicio,
+    get() { return inicios.get(this) ?? inicio.get.call(this); },
+    set(v) {
+      if (typeof v !== 'number' || this.timeline !== document.timeline) { inicios.delete(this); inicio.set.call(this, v); return; }
+      inicios.set(this, v);
+      inicio.set.call(this, document.timeline.currentTime - (agora - v));
+    },
+  });
+  // Referência forte: sem ela o navegador recicla o objeto da animação e o tempo voltaria a zero a cada quadro.
+  const tempos = new Map();
   const anima = (dt) => {
-    for (const x of document.getAnimations()) {
-      if (x.timeline !== document.timeline) continue;
-      if (!x.__t) { x.pause(); x.__t = true; x.currentTime = 0; if (!css) continue; }
-      if (!css) continue;
+    const vivas = new Set(document.getAnimations().filter((x) => x.timeline === document.timeline));
+    for (const x of tempos.keys()) if (!vivas.has(x)) tempos.delete(x);
+    for (const x of vivas) {
+      if (x.playState === 'finished') { tempos.delete(x); continue; }
+      const nova = !tempos.has(x);
+      const rit = x.playbackRate || 1;
+      const t = inicios.has(x) ? (agora - inicios.get(x)) * rit : nova || !css ? 0 : tempos.get(x) + dt * rit;
       const fim = x.effect ? x.effect.getComputedTiming().endTime : Infinity;
-      const t = Number(x.currentTime ?? 0) + dt * (x.playbackRate || 1);
-      if (Number.isFinite(fim) && t >= fim) { try { x.finish(); } catch { x.currentTime = fim; } } else x.currentTime = t;
+      if (nova) x.pause();
+      if (Number.isFinite(fim) && t >= fim) { tempos.delete(x); try { x.finish(); } catch { x.currentTime = fim; } continue; }
+      tempos.set(x, t);
+      x.currentTime = t;
     }
   };
   window.__tour = {
