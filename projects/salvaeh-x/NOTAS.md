@@ -12,6 +12,8 @@ Anúncio de 32 s, 1920×1080, 60 qps, para o perfil do Miguel no X.
 - **Interface:** recriada a partir do código do app, com os textos reais do campo de colar, dos filtros e do Salve AI.
 - **Som:** trilha e efeitos sintetizados. O arquivo para publicar é o `-social.mp4`, em -14 LUFS.
 
+- **Fecho:** "Em breve", sem link nem "Comece grátis", a pedido do Miguel. Para voltar, preencha `fecho.cta` e `fecho.url` em `props.json`.
+
 ## Exemplos ilustrativos
 
 - Excalidraw, Remotion, tldr-pages e Lazygit são projetos reais no GitHub, usados como exemplo de link salvo. Não há parceria.
@@ -20,7 +22,7 @@ Anúncio de 32 s, 1920×1080, 60 qps, para o perfil do Miguel no X.
 
 ## [CONFIRMAR] antes de publicar
 
-- Se o cadastro em salvaeh.vercel.app está aberto para gente de fora. A nota do projeto no Notion pede para não divulgar antes da revisão dos dados legais e do teste.
+- A nota do projeto no Notion pede para não divulgar antes da revisão dos dados legais e do teste. O fecho "Em breve" não leva ninguém ao cadastro, mas o anúncio já mostra o app.
 - Se links do GitHub caem mesmo em "Software" em produção (a regra está no código).
 
 ## Refazer
