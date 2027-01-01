@@ -27,6 +27,8 @@ export const tourNarradoSchema = z.object({
   tela: z.object({largura: z.number(), altura: z.number()}),
   /** Retângulo da foto na página (x, y, lado), em px, para onde o retrato da abertura voa. */
   fotoNaPagina: z.tuple([z.number(), z.number(), z.number()]),
+  /** Primeira tela da gravação sem a foto, para ela não aparecer duas vezes enquanto o retrato voa. */
+  semFoto: z.string().optional(),
   /** Narração em que a gravação começa a andar e em que a janela vai embora. */
   abre: z.number(), fecha: z.number(),
   /** [segundo, zoom, x, y]: fim de cada movimento; x e y são o ponto da tela gravada que vai para o centro. */
@@ -96,7 +98,7 @@ const Legenda: React.FC<{brand: Brand; s: number; frases: Props['legendas']; L: 
   const f = frases[i];
   const a = interpolate(s, [f[0].inicio - 0.12, f[0].inicio + 0.1], [0, 1], clamp);
   return (
-    <div style={{position: 'absolute', ...L.legenda, display: 'flex', alignItems: 'center', justifyContent: 'center', textAlign: 'center', fontFamily: familia(brand, 'corpo'), fontWeight: 560, lineHeight: 1.22, letterSpacing: '-0.02em', opacity: a}}>
+    <div style={{position: 'absolute', ...L.legenda, display: 'flex', alignItems: 'center', justifyContent: 'center', textAlign: 'center', textWrap: 'balance', fontFamily: familia(brand, 'corpo'), fontWeight: 560, lineHeight: 1.22, letterSpacing: '-0.02em', opacity: a}}>
       <div>
         {f.map((w, k) => <span key={k} style={{color: s >= w.inicio - 0.04 ? brand.cores.texto : '#8A7A84'}}>{w.texto}{k < f.length - 1 ? ' ' : ''}</span>)}
       </div>
@@ -141,6 +143,7 @@ const Janela: React.FC<{p: Props; brand: Brand; trilho: Trilho; s: number; L: ty
         <div style={{position: 'absolute', inset: 0, transformOrigin: '0 0', transform: `translate(${JL / 2 - cx * k * zoom}px, ${JH / 2 - cy * k * zoom}px) scale(${zoom})`}}>
           {f < ini && <Freeze frame={0}><OffthreadVideo src={staticFile(arquivo)} muted style={video} /></Freeze>}
           <Sequence from={ini} layout="none"><OffthreadVideo src={staticFile(arquivo)} muted style={video} /></Sequence>
+          {p.semFoto && s < p.abre + 0.72 && <Img src={staticFile(p.semFoto)} style={{...video, position: 'absolute', left: 0, top: 0}} />}
           {L.toque && c && toque > 0 && (
             <div style={{position: 'absolute', left: c[0] * k - 42, top: c[1] * k - 42, width: 84, height: 84, boxSizing: 'border-box', borderRadius: 99, background: 'rgba(168,76,107,.45)', border: '4px solid rgba(255,255,255,.9)', boxShadow: '0 6px 18px rgba(20,8,15,.35)', opacity: toque, transform: `scale(${(1.35 - 0.35 * toque) * (c[4] ? 0.86 : 1)})`}} />
           )}
