@@ -16,7 +16,7 @@ Briefing → pesquisa → direção criativa → roteiro → storyboard → sele
 1. **Briefing** em `projects/<p>/briefing.json`: objetivo, público, onde publica (define o formato), duração, chamada, marca, entradas (URL, repositório, prints, imagens, roteiro, ideia, vídeo de referência). Pergunte só o que faltar. Modelo: `projects/case-hm2/briefing.json`.
 2. **Seleção:** `node scripts/selecionar.mjs projects/<p>/briefing.json` devolve motor, template, componentes, referências do catálogo dos 37 repositórios e avisos (licença, custo, 3D). Detalhe em `docs/matriz-de-decisao.md`.
 3. **Pesquisa e captura:** `node capture/capture.mjs <url> <slug>`. Sem acesso à URL, sirva o repositório localmente. Nunca altere o código de produção. Para gravar animações e rolagem, use `node capture/tour.mjs <url> <roteiro.json>` (relógio controlado, 60 qps sem engasgo; modelo em `projects/salvaeh-tour/roteiro.json`). Confira antes com `--quadros <batidas>`. Material de repositório privado: `scripts/privados.mjs` (vai para `assets/private/`, fora do git).
-4. **Direção criativa:** marca em `brands/<marca>.json` (crie a partir da fonte real se não existir). Escolha planos em `catalog/planos.json`.
+4. **Direção criativa:** marca em `brands/<marca>.json` (crie a partir da fonte real se não existir). Escolha planos em `catalog/planos.json` e veja em `docs/referencias.md` os princípios tirados das referências do Miguel. Plano com "a criar" exige construir o componente antes.
 5. **Roteiro:** os textos vão em `projects/<p>/props.json`. Todo texto vem do site, do cliente ou do Miguel; o que faltar vira `[CONFIRMAR]`. Texto não publicado de cliente ou do canal fica em `projects/privado/`.
 6. **Storyboard:** `node scripts/storyboard.mjs <Template-formato> <props>` gera a folha de stills. Mostre ao Miguel antes do render final (portão de aprovação).
 7. **Trilha:** `node scripts/som.mjs` gera música e efeitos sintetizados, sincronizados em segundos. Voz e música licenciada só com autorização.
@@ -45,6 +45,7 @@ Composições: `<Template>-vertical` (9:16), `-retrato` (4:5), `-quadrado` (1:1)
 ## Qualidade
 
 - Movimento com intenção: curvas e atrasos da marca, uma ideia por cena; nunca entrada linear.
+- Cada cena nasce de um elemento da anterior, um elemento guia o olhar do início ao fim e as durações variam (rajada, depois pausa).
 - Sem tremor: flutuação contínua sempre em `transform` (em `left/top` o navegador arredonda para pixel inteiro e a peça anda em degraus), e nada de pulso seco de batida em peça grande; use `suave()` de `useBatida` ou um toque com mola.
 - Com música, corte na batida (`animations/beat.ts`). No Vida em Rascunho, câmera parada e corte seco.
 - Interface real dos produtos; molduras de aparelho em CSS.
