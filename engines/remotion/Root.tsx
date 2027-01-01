@@ -48,6 +48,9 @@ export const Root: React.FC = () => (
     <Composition id="TourNarrado-horizontal" component={TourNarrado} schema={tourNarradoSchema} defaultProps={exemploNarrado as never}
       calculateMetadata={({props}) => ({durationInFrames: narradoFrames(props)})}
       durationInFrames={narradoFrames({duracao: 60})} fps={NARRADO_FPS} width={1920} height={1080} />
+    <Composition id="TourNarrado-vertical" component={TourNarrado} schema={tourNarradoSchema} defaultProps={exemploNarrado as never}
+      calculateMetadata={({props}) => ({durationInFrames: narradoFrames(props)})}
+      durationInFrames={narradoFrames({duracao: 60})} fps={NARRADO_FPS} width={1080} height={1920} />
     {Object.entries(FORMATOS).map(([nome, f]) => (
       <React.Fragment key={nome}>
         <Composition

@@ -34,7 +34,7 @@ const curvas = {
 
 async function gravar(nome, de, ate, destino, avulsos) {
   const T = R.tomadas[nome];
-  const browser = await chromium.launch({executablePath: findChrome(), headless: true, args: [`--force-device-scale-factor=${T.escala}`]}) // sem isto o Chrome novo ignora a escala e grava em 1x;
+  const browser = await chromium.launch({executablePath: findChrome(), headless: true, args: [`--force-device-scale-factor=${T.escala}`]}); // sem isto o Chrome novo ignora a escala e grava em 1x
   const ctx = await browser.newContext({viewport: {width: T.largura, height: T.altura}, deviceScaleFactor: T.escala, isMobile: !!T.celular, hasTouch: !!T.celular, locale: 'pt-BR'});
   if (R.cookies) await ctx.addCookies(R.cookies.map((c) => ({...c, url})));
   if (R.somenteLeitura) {
@@ -66,16 +66,17 @@ async function gravar(nome, de, ate, destino, avulsos) {
   const ff = destino && spawn('ffmpeg', ['-v', 'error', '-y', '-f', 'image2pipe', '-c:v', 'mjpeg', '-r', String(R.fps), '-i', '-', '-vf', 'scale=in_range=pc:in_color_matrix=bt601:out_color_matrix=bt709:out_range=tv:flags=accurate_rnd+full_chroma_int+bicubic,format=yuv420p', '-c:v', 'libx264', '-preset', 'veryfast', '-crf', '14', '-g', '20', '-bf', '0', '-colorspace', 'bt709', '-color_primaries', 'bt709', '-color_trc', 'bt709', '-color_range', 'tv', destino], {stdio: ['pipe', 'inherit', 'inherit']});
   const trilho = [];
   const ativas = new Map();
+  let baixo = 0;
   for (let f = 0; f < ate; f++) {
     let clique = false;
     for (const a of T.acoes) {
       const ini = q(a.em);
       if (a.clica) {
-        if (f === ini) { await page.mouse.down(); clique = true; }
-        if (f === ini + 5) await page.mouse.up();
+        if (f === ini) { await page.mouse.down(); clique = true; baixo = 1; }
+        if (f === ini + 5) { await page.mouse.up(); baixo = 0; }
         continue;
       }
-      if (a.aperta || a.solta) { if (f === ini) { await page.mouse[a.aperta ? 'down' : 'up'](); clique = !!a.aperta; } continue; }
+      if (a.aperta || a.solta) { if (f === ini) { await page.mouse[a.aperta ? 'down' : 'up'](); clique = !!a.aperta; baixo = a.aperta ? 1 : 0; } continue; }
       if (a.tecla) { if (f === ini) await page.keyboard.press(a.tecla); continue; }
       const fim = q(a.ate);
       if (a.digita) { const n = a.digita.length; for (let k = 0; k < n; k++) if (f === ini + Math.round((k * (fim - ini)) / n)) await page.keyboard.type(a.digita[k]); continue; }
@@ -101,7 +102,7 @@ async function gravar(nome, de, ate, destino, avulsos) {
       if (a.vai) await page.mouse.move(cx, cy);
     }
     await passo(1, y);
-    trilho.push([Math.round(cx * 10) / 10, Math.round(cy * 10) / 10, clique ? 1 : 0, Math.round(y)]);
+    trilho.push([Math.round(cx * 10) / 10, Math.round(cy * 10) / 10, clique ? 1 : 0, Math.round(y), baixo]);
     if (avulsos) { if (avulsos.has(f)) writeFileSync(join(avulsos.pasta, `${nome}-${String(f).padStart(5, '0')}.jpg`), await foto()); }
     else if (f >= de && !ff.stdin.write(await foto())) await once(ff.stdin, 'drain');
   }
