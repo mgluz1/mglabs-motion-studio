@@ -64,7 +64,9 @@ export const em = (x: number, y: number, w?: number): React.CSSProperties => ({p
 export const useBatida = (b: (n: number) => number) => {
   const f = useCurrentFrame();
   const q = b(1);
-  return {f, pulso: Math.exp(-(f % q) / (q * 0.2)), s: (n: number) => (f - b(n)) / ANUNCIO_FPS};
+  /** Compasso sem salto: sobe e desce em curva, com o topo na batida. `n` = a cada quantas batidas. Para peças grandes e vizinhas. */
+  const suave = (n = 1) => ((1 + Math.cos((2 * Math.PI * f) / (q * n))) / 2) ** 1.5;
+  return {f, suave, pulso: Math.exp(-(f % q) / (q * 0.2)), s: (n: number) => (f - b(n)) / ANUNCIO_FPS};
 };
 
 export const Tracos: React.FC<{x: number; y: number; giro?: number; abre?: number}> = ({x, y, giro = 0, abre = 0}) => (
@@ -82,19 +84,24 @@ export const Marca: React.FC<{brand: Brand; vetor: CenaProps['vetor']; tam: numb
 
 /** Bolha com o mascote e os adesivos soltos dentro dela. Abre e fecha o anúncio. */
 export const BolhaDev: React.FC<CenaProps & {x: number; y: number; d: number; adesivos: number[]; entra?: number; /** Troca os três adesivos (dir. alto, esq. baixo, dir. baixo). */ pecas?: React.ReactNode[]; semBolha?: boolean}> = ({brand, vetor, x, y, d, adesivos, entra = -99, pecas, semBolha, b}) => {
-  const {f, pulso} = useBatida(b);
+  const {f, suave} = useBatida(b);
   const k = d / 980;
-  const flutua = (fase: number) => Math.sin((f / ANUNCIO_FPS) * 1.6 + fase) * 9 * k;
+  const t = f / ANUNCIO_FPS;
+  // Flutuação em transform: left/top são arredondados para pixels inteiros e a peça andaria em degraus.
+  const flutua = (atraso: number, amp: number) => `translate(${(Math.sin((t - atraso) * 0.9 + 0.7) * amp * 0.55 * k).toFixed(3)}px, ${(Math.sin((t - atraso) * 1.3) * amp * k).toFixed(3)}px)`;
+  const toques = [{em: entra + 12, ang: 90, forca: 1.2}, {em: adesivos[0] + 9, ang: -52}, {em: adesivos[1] + 9, ang: 148}, {em: adesivos[2] + 9, ang: 48}];
   return (
-    <Lanca em={entra} de={{y: 700, escala: 0.6, rot: -8}} hz={1.9} amort={0.6} style={em(x, y + flutua(0))}>
-      <Bolha d={d} vazia={semBolha} amassa={pulso * 0.012}>
-        <div style={{position: 'absolute', left: 200 * k, top: 190 * k + flutua(2) * 0.8}}>
-          <Mascote vetor={vetor} tam={550 * k} cor={VERDE} aperto={pulso * 0.03} olhar={[Math.sin(f / 46) * 14, Math.cos(f / 60) * 8]} />
+    <Lanca em={entra} de={{y: 700, escala: 0.6, rot: -8}} hz={1.9} amort={0.6} style={em(x, y)}>
+      <div style={{transform: flutua(0, 11)}}>
+      <Bolha d={d} vazia={semBolha} toques={toques}>
+        <div style={{position: 'absolute', left: 200 * k, top: 190 * k, transform: flutua(0.55, 10)}}>
+          <Mascote vetor={vetor} tam={550 * k} cor={VERDE} aperto={suave(2) * 0.018} olhar={[Math.sin(f / 46) * 14, Math.cos(f / 60) * 8]} />
         </div>
         <Lanca em={adesivos[0]} de={{x: 420, y: -320, rot: 80, escala: 0.4}} hz={2.4} amort={0.55} boia={7} style={{position: 'absolute', left: 668 * k, top: 130 * k}}>{pecas?.[0] ?? <div style={{transform: 'rotate(20deg)'}}><AdesivoX tam={160 * k} /></div>}</Lanca>
         <Lanca em={adesivos[1]} de={{x: -460, y: 260, rot: -70, escala: 0.4}} hz={2.4} amort={0.55} boia={7} fase={1.4} style={{position: 'absolute', left: 76 * k, top: 590 * k}}>{pecas?.[1] ?? <div style={{transform: 'rotate(7deg)'}}><AdesivoPasta tam={208 * k} /></div>}</Lanca>
         <Lanca em={adesivos[2]} de={{x: 420, y: 340, rot: 60, escala: 0.4}} hz={2.4} amort={0.55} boia={7} fase={2.6} style={{position: 'absolute', left: 590 * k, top: 690 * k}}>{pecas?.[2] ?? <div style={{transform: 'rotate(-17deg)'}}><AdesivoTexto brand={brand} texto="SKILL.md" tam={52 * k} /></div>}</Lanca>
       </Bolha>
+      </div>
     </Lanca>
   );
 };
@@ -102,12 +109,12 @@ export const BolhaDev: React.FC<CenaProps & {x: number; y: number; d: number; ad
 /* 1. Gancho: a própria arte do post, viva desde o quadro 0. */
 const CenaGancho: React.FC<CenaProps> = (c) => {
   const {p, brand, vetor, dur, b} = c;
-  const {pulso} = useBatida(b);
+  const {suave} = useBatida(b);
   return (
     <Cena dur={dur} entra="seco" sai="zoom" deriva={0.018} fundo={<Fundo cor={CREME} />}>
       <div style={em(62, 100)}><Marca brand={brand} vetor={vetor} tam={112} /></div>
       <BolhaDev {...c} x={842} y={46} d={960} adesivos={[b(0.5), b(1), b(1.5)]} />
-      <Tracos x={880} y={96} abre={pulso} /><Tracos x={1668} y={862} giro={180} abre={pulso} />
+      <Tracos x={880} y={96} abre={suave(2)} /><Tracos x={1668} y={862} giro={180} abre={suave(2)} />
       <Faisca x={1786} y={150} em={-60} t={44} cor={TINTA} /><Faisca x={884} y={922} em={-40} t={44} cor={TINTA} fase={2} />
       <div style={em(58, 352)}><TituloAdesivo brand={brand} texto={p.gancho.titulo} em={-90} linhas={[-90, b(1)]} passo={b(0.5)} tam={166} cor={TINTA} enfase={FLORESTA} /></div>
       <Rabisco x={66} y={720} em={b(2.4)} largura={680} cor={VERDE} />
@@ -350,13 +357,13 @@ const CenaDesfile: React.FC<CenaProps & {i: number}> = ({p, brand, vetor, dur, i
 /* 9. Fecho: rima com o gancho e fica parado o bastante para ler. */
 const CenaFecho: React.FC<CenaProps> = (c) => {
   const {p, brand, vetor, dur, b} = c;
-  const {f, pulso} = useBatida(b);
+  const {f, pulso, suave} = useBatida(b);
   const fonte = familia(brand, 'corpo');
   return (
     <Cena dur={dur} entra="zoom" sai="seco" deriva={0.012} fundo={<Fundo cor={CREME} />}>
       <div style={em(62, 100)}><Marca brand={brand} vetor={vetor} tam={112} /></div>
       <BolhaDev {...c} x={962} y={72} d={900} entra={-6} adesivos={[b(1), b(1.5), b(2)]} />
-      <Tracos x={990} y={110} abre={pulso} /><Tracos x={1730} y={856} giro={180} abre={pulso} />
+      <Tracos x={990} y={110} abre={suave(2)} /><Tracos x={1730} y={856} giro={180} abre={suave(2)} />
       <Faisca x={1826} y={130} em={b(1)} t={44} cor={TINTA} /><Faisca x={1010} y={950} em={b(1.5)} t={44} cor={TINTA} fase={2} />
       <div style={em(58, 290)}><TituloAdesivo brand={brand} texto={p.fecho.titulo} em={JA} linhas={[JA, b(1), b(1.5)]} tam={150} cor={TINTA} enfase={FLORESTA} /></div>
       <Lanca em={b(2.5)} de={{y: 260, escala: 0.6}} hz={2.4} amort={0.52} style={{...em(62, p.fecho.apoio ? 784 : 812), display: 'flex', alignItems: 'center', gap: 30}}>

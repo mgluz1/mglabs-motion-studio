@@ -1,5 +1,6 @@
 import React from 'react';
-import {Img, staticFile} from 'remotion';
+import {Img, staticFile, useCurrentFrame, useVideoConfig} from 'remotion';
+import {tranco} from '../../animations/lanca';
 import type {Brand} from '../../brands';
 import {familia} from '../BrandFonts';
 
@@ -44,18 +45,39 @@ export const AdesivoTexto: React.FC<{brand: Brand; texto: string; tam: number; f
   <div style={{background: fundo, color: cor, borderRadius: tam * 0.55, padding: `${tam * 0.62}px ${tam * 0.72}px`, fontFamily: familia(brand, 'corpo'), fontWeight: 800, fontSize: tam, lineHeight: 1, letterSpacing: '-0.04em', whiteSpace: 'nowrap'}}>{texto}</div>
 );
 
-/** A bolha da arte do Miguel: vidro verde-menta com contorno e brilhos. */
-export const Bolha: React.FC<{d: number; amassa?: number; /** Só o conteúdo, sem o vidro. */ vazia?: boolean; children?: React.ReactNode}> = ({d, amassa = 0, vazia, children}) => (
-  <div style={{position: 'relative', width: d, height: d, transform: `scale(${1 + amassa}, ${1 - amassa})`}}>
-    {!vazia && <svg width={d} height={d} viewBox="0 0 820 820" style={{position: 'absolute', inset: 0, overflow: 'visible'}}>
-      <circle cx="410" cy="410" r="408" fill="#C5FBDA" stroke={TINTA} strokeWidth="5" />
-      <g fill="none" stroke="#fff" strokeLinecap="round" strokeWidth="19">
-        <path d="M74 274A364 364 0 0 1 289 68" /><path d="M774 472A370 370 0 0 1 741 562" /><path d="M514 766A371 371 0 0 1 368 785" />
-      </g>
-    </svg>}
-    {children}
-  </div>
-);
+/** Toque na bolha: quadro em que acontece, ângulo (graus, 0 = direita, 90 = baixo) e força. */
+export type Toque = {em: number; ang: number; forca?: number};
+
+/**
+ * A bolha da arte do Miguel: vidro verde-menta com contorno e brilhos, como membrana viva.
+ * A borda ondula devagar e responde a cada toque com uma onda que se dissipa; os brilhos acompanham a superfície.
+ * Nunca escale a bolha no pulso da batida: num círculo grande, o salto de um quadro parece tremor.
+ */
+export const Bolha: React.FC<{d: number; toques?: Toque[]; /** Só o conteúdo, sem o vidro. */ vazia?: boolean; children?: React.ReactNode}> = ({d, toques = [], vazia, children}) => {
+  const f = useCurrentFrame();
+  const {fps} = useVideoConfig();
+  const t = f / fps;
+  const rad = Math.PI / 180;
+  const ondas = toques.map((q) => ({a: q.ang * rad, h: -tranco((f - q.em) / fps, 1.5, 2.6) * 0.03 * (q.forca ?? 1)}));
+  const raio = (a: number) => 1
+    + 0.0085 * Math.sin(t * 1.35) * Math.cos(2 * a) + 0.0065 * Math.sin(t * 1.05 + 1.2) * Math.sin(2 * a)
+    + 0.0035 * Math.sin(t * 1.7 + 0.6) * Math.cos(3 * a + t * 0.35)
+    + ondas.reduce((v, o) => v + o.h * (0.65 * Math.cos(2 * (a - o.a)) + 0.35 * Math.cos(3 * (a - o.a))), 0);
+  const ponto = (a: number, r: number) => `${(410 + Math.cos(a) * r * raio(a)).toFixed(3)} ${(410 + Math.sin(a) * r * raio(a)).toFixed(3)}`;
+  const arco = (de: number, ate: number, r: number, n: number) => Array.from({length: n + 1}, (_, i) => ponto((de + ((ate - de) * i) / n) * rad, r)).join('L');
+  const desliza = Math.sin(t * 0.8) * 2.6;
+  return (
+    <div style={{position: 'relative', width: d, height: d}}>
+      {!vazia && <svg width={d} height={d} viewBox="0 0 820 820" style={{position: 'absolute', inset: 0, overflow: 'visible'}}>
+        <path d={`M${arco(0, 360, 408, 240)}Z`} fill="#C5FBDA" stroke={TINTA} strokeWidth="5" strokeLinejoin="round" />
+        <g fill="none" stroke="#fff" strokeLinecap="round" strokeLinejoin="round" strokeWidth="19">
+          <path d={`M${arco(202 + desliza, 250.5 + desliza * 0.6, 363, 48)}`} /><path d={`M${arco(9.7 + desliza, 24.7 + desliza, 367, 20)}`} /><path d={`M${arco(73.7 + desliza, 96.4 + desliza, 374, 28)}`} />
+        </g>
+      </svg>}
+      {children}
+    </div>
+  );
+};
 
 /** Capas ilustradas dos exemplos (desenho próprio, sem imagem de terceiros). */
 export type Capa = 'diagrama' | 'video' | 'terminal' | 'grade' | 'ramos' | 'texto';

@@ -21,12 +21,12 @@ const tresCapas = ({p}: CenaProps, k: number) => [p.itens[2], p.itens[0], p.iten
 
 const Gancho: React.FC<CenaProps> = (c) => {
   const {p, brand, vetor, dur, b} = c;
-  const {pulso} = useBatida(b);
+  const {suave} = useBatida(b);
   return (
     <Cena dur={dur} entra="seco" sai="zoom" deriva={0.018} fundo={<Fundo cor={CREME} />}>
       <div style={em(66, 236)}><Marca brand={brand} vetor={vetor} tam={92} /></div>
       <BolhaDev {...c} semBolha x={-6} y={945} d={1127} adesivos={[b(1), b(1.5), b(2)]} pecas={tresCapas(c, 1.12)} />
-      <Tracos x={74} y={1120} abre={pulso} /><Faisca x={965} y={1530} em={-60} t={46} cor={TINTA} />
+      <Tracos x={74} y={1120} abre={suave(2)} /><Faisca x={965} y={1530} em={-60} t={46} cor={TINTA} />
       <div style={em(62, 366)}><TituloAdesivo brand={brand} texto={p.gancho.titulo} em={-90} linhas={[-90, -90, b(1)]} passo={b(0.4)} tam={156} cor={TINTA} enfase={FLORESTA} /></div>
       <Rabisco x={70} y={848} em={b(2.2)} largura={480} cor={VERDE} />
       <div style={em(66, 906)}><TituloAdesivo brand={brand} texto={p.gancho.apoio} em={b(3)} tam={56} peso={650} cor={TINTA} enfase={FLORESTA} passo={4} /></div>
@@ -225,12 +225,12 @@ const Desfile: React.FC<CenaProps & {i: number}> = ({p, brand, vetor, dur, i}) =
 
 const Fecho: React.FC<CenaProps> = (c) => {
   const {p, brand, vetor, dur, b} = c;
-  const {f, pulso} = useBatida(b);
+  const {f, pulso, suave} = useBatida(b);
   return (
     <Cena dur={dur} entra="zoom" sai="seco" deriva={0.012} fundo={<Fundo cor={CREME} />}>
       <div style={em(66, 236)}><Marca brand={brand} vetor={vetor} tam={92} /></div>
       <BolhaDev {...c} semBolha x={-6} y={1050} d={1127} entra={-6} adesivos={[b(1), b(1.5), b(2)]} pecas={tresCapas(c, 1.12)} />
-      <Faisca x={965} y={1610} em={b(1)} t={46} cor={TINTA} /><Tracos x={90} y={1300} abre={pulso} />
+      <Faisca x={965} y={1610} em={b(1)} t={46} cor={TINTA} /><Tracos x={90} y={1300} abre={suave(2)} />
       <div style={em(62, 358)}><TituloAdesivo brand={brand} texto={p.fecho.titulo} em={JA} linhas={[JA, b(1), b(1.5)]} tam={164} cor={TINTA} enfase={FLORESTA} /></div>
       <Estouro x={270} y={960} em={b(2.5) + 8} cores={[TINTA, '#FE6701', '#9351FB', '#FD298E']} r={360} n={14} />
       <Lanca em={b(2.5)} de={{y: 260, escala: 0.6}} hz={2.4} amort={0.52} style={em(66, 890)}>

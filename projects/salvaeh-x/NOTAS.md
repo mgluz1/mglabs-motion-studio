@@ -12,6 +12,7 @@ Anúncio de 36 s, 1920×1080, 60 qps, para o perfil do Miguel no X.
 - **Interface:** recriada a partir do código do app, com os textos reais do campo de colar, dos filtros e do Salve AI.
 - **Som:** instrumental enviado pelo Miguel (ver `licencas.md`), trecho de 49,637 s a 85,8 s, a 145,97 BPM. O logo entra na virada da música (batida 24) e o vídeo acaba onde ela esvazia. Efeitos bem baixos por cima. Tempos por cena em `cenas` e `marcas` no `props.json`.
 
+- **Bolha:** a pedido do Miguel (parecia tremer). Ela se amassava de uma vez a cada batida (4,7 px em um quadro) e flutuava em `left/top`, que anda em degraus. Agora é uma membrana: ondula devagar, reage aos adesivos com uma onda que se dissipa e flutua em `transform`, sem pulso de batida.
 - **Fecho:** selo "Em 2027" e "Me siga para não perder o lançamento.", sem link, a pedido do Miguel. Textos em `fecho.cta` e `fecho.apoio`.
 
 ## Exemplos ilustrativos

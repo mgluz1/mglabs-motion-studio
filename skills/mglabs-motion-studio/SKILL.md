@@ -45,6 +45,7 @@ Composições: `<Template>-vertical` (9:16), `-retrato` (4:5), `-quadrado` (1:1)
 ## Qualidade
 
 - Movimento com intenção: curvas e atrasos da marca, uma ideia por cena; nunca entrada linear.
+- Sem tremor: flutuação contínua sempre em `transform` (em `left/top` o navegador arredonda para pixel inteiro e a peça anda em degraus), e nada de pulso seco de batida em peça grande; use `suave()` de `useBatida` ou um toque com mola.
 - Com música, corte na batida (`animations/beat.ts`). No Vida em Rascunho, câmera parada e corte seco.
 - Interface real dos produtos; molduras de aparelho em CSS.
 - Sem cara de IA: nada de gradiente roxo genérico, emoji decorativo, texto de enchimento ou partícula sem motivo.
