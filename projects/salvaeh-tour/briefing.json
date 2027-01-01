@@ -3,7 +3,7 @@
   "objetivo": "Tour profissional pelo site do salvaeh, mostrando rolagem, cliques e animações reais",
   "tipo": "tour-site",
   "marca": "salvaeh",
-  "entradas": {"url": "https://salvaeh.vercel.app/", "repo": "repositório privado do salvaeh, servido localmente"},
+  "entradas": {"url": "<endereço do site>", "repo": "repositório privado do salvaeh, servido localmente"},
   "formatos": ["horizontal"],
   "props": "props.json",
   "trilha": null,

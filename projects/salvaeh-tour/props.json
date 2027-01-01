@@ -1,6 +1,6 @@
 {
   "marca": "salvaeh", "bpm": 145.97, "trilha": "audio/gerado/salvaeh-tour.wav", "batidas": 152,
-  "endereco": "salvaeh.vercel.app", "tomadas": "captures/salvaeh-tour", "tela": {"largura": 1440, "altura": 800},
+  "endereco": "Salvou? Agora você acha.", "barra": "salvaeh", "fecho": "Em 2027", "tomadas": "captures/salvaeh-tour", "tela": {"largura": 1440, "altura": 800},
   "abre": 8, "sai": 124, "volta": 133, "retoma": 120, "fecha": 142,
   "celulares": ["celular-b", "celular-a", "celular-c"],
   "camera": [

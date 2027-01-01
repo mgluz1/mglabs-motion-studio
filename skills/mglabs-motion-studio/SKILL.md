@@ -35,7 +35,7 @@ Briefing → pesquisa → direção criativa → roteiro → storyboard → sele
 | `SaasDemo` | Demo de SaaS: clique, foco, zoom, notificação | `produto`, `desafio`, `passos` (captura, clique e foco em fração 0..1), `aviso` |
 | `ProdutoCinematico` | Comercial de produto físico em 3D | `nome`, `linhas`, `assinatura`, `aviso`, `corLiquido`, `corTampa` |
 | `Narrativa2D` | História em rabisco, planos parados | `planos` (plano, seg, texto, fala, poses) |
-| `TourSite` | Tour de site real com rolagem, cliques e câmera (só 16:9) | `endereco`, `tomadas`, `camera`, `fundos`; antes, grave com `capture/tour.mjs` e um `roteiro.json` |
+| `TourSite` | Tour de site real com rolagem, cliques e câmera (só 16:9) | `endereco` (sem link divulgado, use uma frase do site com `barra` e `fecho`), `tomadas`, `camera`, `fundos`; antes, grave com `capture/tour.mjs` e um `roteiro.json` |
 | `SiteShowcase` | Site simples em 16 s | `titulo`, `capturaDesktop`, `capturaMobile`, `destaques`, `chamada` |
 | `KineticTeaser` | Frases e teaser | `frases`, `fecho` |
 | `LogoReveal` | Vinheta de logo | `texto` ou `imagem`, `assinatura` |

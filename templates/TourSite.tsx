@@ -17,7 +17,11 @@ export const tourSiteSchema = z.object({
   bpm: z.number(),
   trilha: z.string().nullable(),
   batidas: z.number(),
+  /** O que é digitado na abertura. Endereço só se o site já foi divulgado; senão, uma frase do site com `barra` e `fecho`. */
   endereco: z.string(),
+  /** Texto da barra da janela e da pílula final. Sem eles, o endereço fica nos três lugares, com cadeado. */
+  barra: z.string().optional(),
+  fecho: z.string().optional(),
   /** Pasta em assets/ com desktop.mp4, desktop.json e as tomadas de celular. */
   tomadas: z.string(),
   tela: z.object({largura: z.number(), altura: z.number()}),
@@ -116,9 +120,10 @@ const Janela: React.FC<{p: Props; brand: Brand; trilho: Trilho; b: (n: number) =
             {['#F0685A', '#F2B93B', '#4CC26A'].map((q) => <span key={q} style={{width: 14, height: 14, borderRadius: 99, background: q}} />)}
           </div>
           <div style={{display: 'flex', alignItems: 'center', justifyContent: 'center', gap: letra * 0.42, height: barra * 0.64, minWidth: lerp(0, 560, m), borderRadius: 99, background: `rgba(255,255,255,${m})`, fontFamily: familia(brand, 'corpo'), fontWeight: 560, fontSize: letra, letterSpacing: '-0.02em', color: TINTA, whiteSpace: 'pre'}}>
-            <svg width={letra * 0.72} height={letra * 0.72} viewBox="0 0 24 24" fill="none" stroke="#017F4F" strokeWidth={2.8} strokeLinecap="round" strokeLinejoin="round"><rect x="4" y="11" width="16" height="10" rx="2.5" /><path d="M8 11V7a4 4 0 0 1 8 0v4" /></svg>
-            <span>{digitado}{f < b(5.6) && <span style={{color: brand.cores.primaria, opacity: digitado.length < p.endereco.length || f % 36 < 20 ? 1 : 0}}>|</span>}</span>
+            {!p.barra && <svg width={letra * 0.72} height={letra * 0.72} viewBox="0 0 24 24" fill="none" stroke="#017F4F" strokeWidth={2.8} strokeLinecap="round" strokeLinejoin="round"><rect x="4" y="11" width="16" height="10" rx="2.5" /><path d="M8 11V7a4 4 0 0 1 8 0v4" /></svg>}
+            <span style={{opacity: p.barra ? interpolate(m, [0.15, 0.4], [1, 0], clamp) : 1}}>{f >= b(p.fecha) && p.fecho ? p.fecho : digitado}{f < b(5.6) && <span style={{color: brand.cores.primaria, opacity: digitado.length < p.endereco.length || f % 36 < 20 ? 1 : 0}}>|</span>}</span>
           </div>
+          {p.barra && <span style={{position: 'absolute', left: 0, right: 0, textAlign: 'center', fontFamily: familia(brand, 'corpo'), fontWeight: 620, fontSize: 21, letterSpacing: '-0.02em', color: TINTA, opacity: interpolate(m, [0.6, 0.95], [0, 1], clamp)}}>{p.barra}</span>}
         </div>
         <div style={{position: 'absolute', left: 0, top: barra, width: larg, height: Math.max(0, alt - barra), overflow: 'hidden', background: CREME}}>
           <div style={{position: 'absolute', left: (larg - JL) / 2, top: 0, width: JL, height: tela.altura * k, opacity: conteudo}}>
@@ -162,7 +167,8 @@ export const TourSite: React.FC<Props> = (p) => {
   const trilho = useTrilho(`${p.tomadas}/desktop.json`);
   const qb = (60 / p.bpm) * TOUR_FPS;
   const b = (n: number) => Math.round(n * qb);
-  const pulso = Math.exp(-(f % qb) / (qb * 0.2));
+  // Curva sem salto: o mascote grande respira na batida, não treme.
+  const pulso = ((1 + Math.cos((Math.PI * f) / qb)) / 2) ** 1.5;
   const passos = p.fundos.flatMap(([q, cor], i) => (i ? [[b(q) - 16, p.fundos[i - 1][1]], [b(q) + 16, cor]] : [[-1, cor]])) as [number, string][];
   const fundo = interpolateColors(f, passos.map((x) => x[0]), passos.map((x) => x[1]));
   // A luz do fundo some nas seções escuras: a janela se funde com a noite da página.

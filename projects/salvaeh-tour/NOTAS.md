@@ -25,7 +25,11 @@ Vídeo de 62 s, 1920×1080, 60 qps.
 ## Refazer
 
 ```bash
-node capture/tour.mjs https://salvaeh.vercel.app/ projects/salvaeh-tour/roteiro.json
+node capture/tour.mjs <endereço do site> projects/salvaeh-tour/roteiro.json
 node scripts/render.mjs TourSite projects/salvaeh-tour/props.json --formatos horizontal --crf 16
 node scripts/export.mjs renders/salvaeh-tour/TourSite-horizontal.mp4 social
 ```
+
+## Sem o link
+
+O Miguel ainda não divulgou o site: o endereço não aparece no vídeo nem deve entrar neste repositório, que é público. A abertura digita a frase da página, a barra mostra só o nome e o fecho usa "Em 2027", já aprovado no anúncio do X.
