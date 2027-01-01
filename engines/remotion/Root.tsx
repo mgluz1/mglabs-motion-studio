@@ -22,6 +22,8 @@ import exemploLogo from '../../projects/exemplo-logo/props.json';
 import {AnuncioAdesivo, anuncioAdesivoSchema, anuncioFrames, ANUNCIO_FPS} from '../../templates/AnuncioAdesivo';
 import {StoryAdesivo} from '../../templates/StoryAdesivo';
 import {TourSite, tourSiteSchema, tourFrames, TOUR_FPS} from '../../templates/TourSite';
+import {TourNarrado, tourNarradoSchema, narradoFrames, NARRADO_FPS} from '../../templates/TourNarrado';
+import exemploNarrado from '../../projects/exemplo-narrado/props.json';
 import salvaehTour from '../../projects/salvaeh-tour/props.json';
 import salvaehStory from '../../projects/salvaeh-story/props.json';
 import salvaehX from '../../projects/salvaeh-x/props.json';
@@ -42,6 +44,10 @@ export const Root: React.FC = () => (
     <Composition id="TourSite-horizontal" component={TourSite} schema={tourSiteSchema} defaultProps={salvaehTour as never}
       calculateMetadata={({props}) => ({durationInFrames: tourFrames(props)})}
       durationInFrames={tourFrames({bpm: 120, batidas: 120})} fps={TOUR_FPS} width={1920} height={1080} />
+    {/* Explicação de site com narração; os textos do cliente ficam em projects/privado/. */}
+    <Composition id="TourNarrado-horizontal" component={TourNarrado} schema={tourNarradoSchema} defaultProps={exemploNarrado as never}
+      calculateMetadata={({props}) => ({durationInFrames: narradoFrames(props)})}
+      durationInFrames={narradoFrames({duracao: 60})} fps={NARRADO_FPS} width={1920} height={1080} />
     {Object.entries(FORMATOS).map(([nome, f]) => (
       <React.Fragment key={nome}>
         <Composition

@@ -36,6 +36,7 @@ Briefing → pesquisa → direção criativa → roteiro → storyboard → sele
 | `ProdutoCinematico` | Comercial de produto físico em 3D | `nome`, `linhas`, `assinatura`, `aviso`, `corLiquido`, `corTampa` |
 | `Narrativa2D` | História em rabisco, planos parados | `planos` (plano, seg, texto, fala, poses) |
 | `TourSite` | Tour de site real com rolagem, cliques e câmera (só 16:9) | `endereco` (sem link divulgado, use uma frase do site com `barra` e `fecho`), `tomadas`, `camera`, `fundos`; antes, grave com `capture/tour.mjs` e um `roteiro.json` |
+| `TourNarrado` | Explicação de site ou app com narração, legenda e etapas (16:9) | `voz`, `legendas` (tempos por palavra), `camera`, `etapas`, `conversa`, `lista`, `fotoNaPagina` |
 | `SiteShowcase` | Site simples em 16 s | `titulo`, `capturaDesktop`, `capturaMobile`, `destaques`, `chamada` |
 | `KineticTeaser` | Frases e teaser | `frases`, `fecho` |
 | `LogoReveal` | Vinheta de logo | `texto` ou `imagem`, `assinatura` |
@@ -46,6 +47,8 @@ Composições: `<Template>-vertical` (9:16), `-retrato` (4:5), `-quadrado` (1:1)
 
 - Movimento com intenção: curvas e atrasos da marca, uma ideia por cena; nunca entrada linear.
 - Cada cena nasce de um elemento da anterior, um elemento guia o olhar do início ao fim e as durações variam (rajada, depois pausa).
+- Com narração: grave a voz primeiro, tire o tempo de cada palavra e prenda cliques, câmera e legenda a esses tempos. Transcreva o arquivo de áudio à parte para conferir números. Legenda de até 46 caracteres, em uma linha.
+- Gravação de site de cliente: `somenteLeitura: true` no roteiro, para não enviar formulário nem abrir link externo. Confira se o site no ar é igual ao repositório.
 - Sem tremor: flutuação contínua sempre em `transform` (em `left/top` o navegador arredonda para pixel inteiro e a peça anda em degraus), e nada de pulso seco de batida em peça grande; use `suave()` de `useBatida` ou um toque com mola.
 - Com música, corte na batida (`animations/beat.ts`). No Vida em Rascunho, câmera parada e corte seco.
 - Interface real dos produtos; molduras de aparelho em CSS.

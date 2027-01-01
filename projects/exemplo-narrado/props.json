@@ -1,0 +1,51 @@
+{
+ "marca": "mglabs",
+ "voz": "private/exemplo/voz.wav",
+ "foto": "private/exemplo/foto.jpg",
+ "logo": "private/exemplo/logo.webp",
+ "folga": 0.8,
+ "duracao": 20,
+ "abertura": {
+  "titulo": "[CONFIRMAR]",
+  "enfase": "[CONFIRMAR]",
+  "apoio": "[CONFIRMAR]"
+ },
+ "fecho": {
+  "titulo": "[CONFIRMAR]",
+  "enfase": "[CONFIRMAR]",
+  "endereco": "[CONFIRMAR]",
+  "nota": "[CONFIRMAR]"
+ },
+ "tomadas": "captures/exemplo-narrado",
+ "tela": {
+  "largura": 1440,
+  "altura": 800
+ },
+ "fotoNaPagina": [
+  776,
+  214,
+  492
+ ],
+ "abre": 7.0,
+ "fecha": 14,
+ "camera": [
+  [
+   0,
+   1,
+   720,
+   400
+  ]
+ ],
+ "etapas": [],
+ "conversa": null,
+ "lista": null,
+ "legendas": [
+  [
+   {
+    "texto": "[CONFIRMAR]",
+    "inicio": 0.2,
+    "fim": 3
+   }
+  ]
+ ]
+}

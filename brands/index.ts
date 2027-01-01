@@ -2,6 +2,7 @@ import mglabs from './mglabs.json';
 import salvaeh from './salvaeh.json';
 import vida from './vida-em-rascunho.json';
 import adv from './adv-controller.json';
+import belocorp from './belocorp-adriana.json';
 import orvalho from './demo-orvalho.json';
 
 export type Bezier = [number, number, number, number];
@@ -31,6 +32,7 @@ export const BRANDS: Record<string, Brand> = {
   salvaeh: salvaeh as Brand,
   'vida-em-rascunho': vida as Brand,
   'adv-controller': adv as Brand,
+  'belocorp-adriana': belocorp as Brand,
   'demo-orvalho': orvalho as Brand,
 };
 

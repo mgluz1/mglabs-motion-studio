@@ -52,6 +52,7 @@ Tudo aqui é código nosso, determinístico (depende só de `useCurrentFrame()`)
 | `StoryAdesivo` | igual ao `AnuncioAdesivo`, só `-vertical`, 60 qps | O mesmo anúncio redesenhado em pé, com as mesmas props. `itens[].imagem` e `aspecto` usam capas reais; `cenas` e `marcas` encaixam na música | `projects/salvaeh-story` |
 | `SaasDemo` | 2,8 s + 4,4 s por passo + 3,2 s | Demo de SaaS com clique, foco, zoom e notificação | `projects/demo-controller` |
 | `ProdutoCinematico` | 18 s | Comercial de produto físico em 3D | `projects/teste-perfume` |
+| `TourNarrado` | `duracao` | Explicação de site com voz: retrato que entra na página, câmera na janela, legenda por palavra | `projects/exemplo-narrado` |
 | `Narrativa2D` | soma dos planos | História em rabisco, planos parados, corte seco | `projects/teste-narrativa` |
 | `KineticTeaser` | 1,8 s por frase + 2,5 s | Frases, teaser, manifesto | `projects/exemplo-mglabs` |
 | `LogoReveal` | 3,2 s | Vinheta de abertura ou fecho | `projects/exemplo-logo` |

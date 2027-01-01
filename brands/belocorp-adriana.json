@@ -1,0 +1,76 @@
+{
+  "id": "belocorp-adriana",
+  "nome": "Adriana Belocorp",
+  "fonte": "Tokens de src/index.css e REDESIGN.md em mgluz1/adrianabelocorp e site publicado (conferido em 01/01/2027).",
+  "status": "confirmado",
+  "cores": {
+    "fundo": "#FBF7F5",
+    "superficie": "#FFFFFF",
+    "texto": "#30232B",
+    "secundario": "#70616A",
+    "primaria": "#7B2D50",
+    "primaria2": "#A84C6B",
+    "destaque": "#F0E0E5",
+    "fio": "#D8C4CD",
+    "escuro": "#2E1A25",
+    "noEscuro": "#FBF7F5"
+  },
+  "fontes": {
+    "corpo": {
+      "familia": "Inter",
+      "arquivo": "fonts/belocorp/inter.woff2",
+      "licenca": "OFL-1.1"
+    },
+    "titulo": {
+      "familia": "Fraunces",
+      "arquivo": "fonts/belocorp/fraunces.woff2",
+      "licenca": "OFL-1.1"
+    },
+    "enfase": {
+      "familia": "Fraunces",
+      "arquivo": "fonts/belocorp/fraunces-italic.woff2",
+      "estilo": "italic",
+      "licenca": "OFL-1.1"
+    },
+    "mono": {
+      "familia": "Inter",
+      "arquivo": "fonts/belocorp/inter.woff2",
+      "licenca": "OFL-1.1"
+    }
+  },
+  "movimento": {
+    "ritmo": [
+      0.2,
+      0.75,
+      0.23,
+      1
+    ],
+    "entrada": [
+      0.16,
+      1,
+      0.3,
+      1
+    ],
+    "flip": [
+      0.45,
+      0.04,
+      0.15,
+      1
+    ],
+    "atrasoPorItemMs": 70,
+    "saidaMs": [
+      500,
+      700
+    ]
+  },
+  "textura": "liso",
+  "logo": null,
+  "marca": null,
+  "assinatura": "@adrianalhuz",
+  "regras": [
+    "Ameixa #7B2D50 só em ação e destaque; fundo marfim.",
+    "Logo e foto vêm do site da Adriana e ficam em assets/private/; não redesenhar.",
+    "Nada de promessa: valores são estimativa, e entrada, taxas, carência e liberação dependem do contrato.",
+    "A Belocorp não é clínica nem hospital."
+  ]
+}

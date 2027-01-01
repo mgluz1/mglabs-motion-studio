@@ -6,7 +6,9 @@
 // Uso: node capture/tour.mjs <url> <roteiro.json> [--tomada desktop] [--partes 4] [--quadros 0,300,900 --folha pasta]
 // Saída: assets/captures/<projeto>/<tomada>.mp4 e <tomada>.json (cursor, cliques e rolagem por quadro)
 //
-// Ações do roteiro (tempo em batidas): {em, ate, rola: y, curva?} · {em, ate, vai: seletor|[x,y]} · {em, clica: true}
+// Ações do roteiro (tempo em batidas; com bpm 60, em segundos): {em, ate, rola: y, curva?} · {em, ate, vai: seletor|[x,y], ponto?: [fx,fy]}
+// · {em, clica: true} · {em, aperta: true} e {em, solta: true} (arrastar) · {em, ate, digita: texto} · {em, tecla: "Enter"}
+// "somenteLeitura": true no roteiro bloqueia envio de formulário, links externos e qualquer pedido que não seja GET.
 import {chromium} from 'playwright-core';
 import {spawn, execFileSync} from 'node:child_process';
 import {once} from 'node:events';
@@ -32,9 +34,17 @@ const curvas = {
 
 async function gravar(nome, de, ate, destino, avulsos) {
   const T = R.tomadas[nome];
-  const browser = await chromium.launch({executablePath: findChrome(), headless: true});
+  const browser = await chromium.launch({executablePath: findChrome(), headless: true, args: [`--force-device-scale-factor=${T.escala}`]}) // sem isto o Chrome novo ignora a escala e grava em 1x;
   const ctx = await browser.newContext({viewport: {width: T.largura, height: T.altura}, deviceScaleFactor: T.escala, isMobile: !!T.celular, hasTouch: !!T.celular, locale: 'pt-BR'});
   if (R.cookies) await ctx.addCookies(R.cookies.map((c) => ({...c, url})));
+  if (R.somenteLeitura) {
+    await ctx.route('**/*', (r) => (r.request().method() === 'GET' ? r.continue() : r.abort()));
+    await ctx.addInitScript(() => {
+      addEventListener('submit', (e) => { e.preventDefault(); e.stopImmediatePropagation(); }, true);
+      addEventListener('click', (e) => { const a = e.target.closest?.('a[href]'); if (a && a.origin !== location.origin) e.preventDefault(); }, true);
+      window.open = () => null;
+    });
+  }
   await ctx.addInitScript(relogio);
   const page = await ctx.newPage();
   await page.goto(url, {waitUntil: 'load', timeout: 60000});
@@ -48,10 +58,12 @@ async function gravar(nome, de, ate, destino, avulsos) {
   if (y) { await page.evaluate(() => __tour.css(true)); for (let k = 1; k <= 60; k++) await passo(1, (y * k) / 60); await passo(100, y); }
   else await page.evaluate(() => __tour.css(true));
 
+  const dpr = await page.evaluate(() => devicePixelRatio);
+  if (dpr !== T.escala) throw new Error(`Escala ${dpr} em vez de ${T.escala}: a gravação sairia sem nitidez`);
   let [cx, cy] = T.cursor ?? [0, 0];
   const cdp = await ctx.newCDPSession(page);
   const foto = async () => Buffer.from((await cdp.send('Page.captureScreenshot', {format: 'jpeg', quality: 95, optimizeForSpeed: true})).data, 'base64');
-  const ff = destino && spawn('ffmpeg', ['-v', 'error', '-y', '-f', 'image2pipe', '-c:v', 'mjpeg', '-r', String(R.fps), '-i', '-', '-vf', 'scale=out_color_matrix=bt709:out_range=tv,format=yuv420p', '-c:v', 'libx264', '-preset', 'veryfast', '-crf', '14', '-g', '20', '-bf', '0', '-colorspace', 'bt709', '-color_primaries', 'bt709', '-color_trc', 'bt709', '-color_range', 'tv', destino], {stdio: ['pipe', 'inherit', 'inherit']});
+  const ff = destino && spawn('ffmpeg', ['-v', 'error', '-y', '-f', 'image2pipe', '-c:v', 'mjpeg', '-r', String(R.fps), '-i', '-', '-vf', 'scale=in_range=pc:in_color_matrix=bt601:out_color_matrix=bt709:out_range=tv:flags=accurate_rnd+full_chroma_int+bicubic,format=yuv420p', '-c:v', 'libx264', '-preset', 'veryfast', '-crf', '14', '-g', '20', '-bf', '0', '-colorspace', 'bt709', '-color_primaries', 'bt709', '-color_trc', 'bt709', '-color_range', 'tv', destino], {stdio: ['pipe', 'inherit', 'inherit']});
   const trilho = [];
   const ativas = new Map();
   for (let f = 0; f < ate; f++) {
@@ -63,7 +75,10 @@ async function gravar(nome, de, ate, destino, avulsos) {
         if (f === ini + 5) await page.mouse.up();
         continue;
       }
+      if (a.aperta || a.solta) { if (f === ini) { await page.mouse[a.aperta ? 'down' : 'up'](); clique = !!a.aperta; } continue; }
+      if (a.tecla) { if (f === ini) await page.keyboard.press(a.tecla); continue; }
       const fim = q(a.ate);
+      if (a.digita) { const n = a.digita.length; for (let k = 0; k < n; k++) if (f === ini + Math.round((k * (fim - ini)) / n)) await page.keyboard.type(a.digita[k]); continue; }
       if (f < ini || f > fim) continue;
       const t = (f - ini) / (fim - ini);
       if (a.rola !== undefined) {
@@ -76,7 +91,8 @@ async function gravar(nome, de, ate, destino, avulsos) {
         if (typeof alvo === 'string') {
           const c = await page.locator(alvo).first().boundingBox();
           if (!c) throw new Error(`Alvo não encontrado: ${alvo}`);
-          alvo = [c.x + c.width * 0.55, c.y + c.height * 0.6];
+          const [fx, fy] = a.ponto ?? [0.55, 0.6];
+          alvo = [c.x + c.width * fx, c.y + c.height * fy];
         }
         const e = curvas.mao(t);
         const arco = Math.sin(Math.PI * e) * Math.min(40, Math.hypot(alvo[0] - ox, alvo[1] - oy) * 0.08);
